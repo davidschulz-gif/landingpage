@@ -121,6 +121,12 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
               link: '/ai-floor-plan-generator',
               icon: LayoutGrid,
             },
+            {
+              title: tNav('solutions.threeDView.title'),
+              description: tNav('solutions.threeDView.description'),
+              link: '/3d-view',
+              icon: Box,
+            },
             { title: locale === 'de' ? 'FÜR BAUPRODUKTANBIETER' : 'FOR BUILDING PRODUCT SUPPLIERS', isSection: true },
             {
               title: tNav('solutions.research.title'),
@@ -234,6 +240,12 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
             description: tNav('solutions.floorPlan.description'),
             link: '/ai-floor-plan-generator',
             icon: LayoutGrid,
+          },
+          {
+            title: tNav('solutions.threeDView.title'),
+            description: tNav('solutions.threeDView.description'),
+            link: '/3d-view',
+            icon: Box,
           },
           {
             title: tNav('solutions.overviewOfFeatures.title'),

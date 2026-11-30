@@ -52,6 +52,10 @@
         "bilderFlatrate": {
           "title": "Bilder-Flatrate",
           "description": "Persönliche Visualisierungs-Flat für Architektur"
+        },
+        "threeDView": {
+          "title": "3D-Ansicht & Schnittstellen",
+          "description": "Revit, Archicad, Rhino & SketchUp im 3D-WebGL-Viewport streamen"
         }
       },
       "community": {

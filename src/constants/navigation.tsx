@@ -10,6 +10,12 @@ export const navItems = [
         link: '/create',
       },
       {
+        title: '3D View & Integrations',
+        description:
+          'Stream Revit, Archicad, Rhino & SketchUp models into a real-time 3D viewport',
+        link: '/3d-view',
+      },
+      {
         title: 'Edit',
         description:
           'Transform and modify existing designs with intelligent editing tools',

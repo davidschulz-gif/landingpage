@@ -52,6 +52,10 @@
         "bilderFlatrate": {
           "title": "Image Flat Rate",
           "description": "Personal visualization flat rate for architecture"
+        },
+        "threeDView": {
+          "title": "3D View & Integrations",
+          "description": "Stream Revit, Archicad, Rhino & SketchUp models into a real-time 3D viewport"
         }
       },
       "community": {
