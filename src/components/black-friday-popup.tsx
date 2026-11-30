@@ -11,6 +11,9 @@ const PROMO_CODE = 'BF'
 const STORAGE_DISMISSED_KEY = 'typus_bf_popup_dismissed_until'
 const COOLDOWN_HOURS = 12
 
+// Set to true to activate the promo popup; set to false to completely disable it.
+const IS_PROMO_ACTIVE = false
+
 /**
  * Calculates target Friday 23:59:59.999 local time.
  */
@@ -24,6 +27,8 @@ function getFridayEOD(referenceDate: Date = new Date()): Date {
 }
 
 export default function BlackFridayPopup() {
+  if (!IS_PROMO_ACTIVE) return null
+
   const locale = useLocale()
   const isDe = locale === 'de'
   const pathname = usePathname()
