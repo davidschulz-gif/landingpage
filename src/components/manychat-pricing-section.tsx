@@ -1168,7 +1168,7 @@ export function ManyChatPricingSection({
       name: 'PRO',
       fetchedData: proFetchedData,
       popular: true,
-      badgeTextKey: profBillingCycle === 'yearly' ? 'bestOffer' : 'mostPopular',
+      badgeTextKey: 'mostPopular',
       features: baseProPlan.features.map(f => ({
         ...f,
         text: mapFeatureText(f),
@@ -2904,14 +2904,16 @@ function PricingCard({
       }}
     >
       {/* Top-Right Blue Ribbon Badge */}
-      {isFeatured && (
+      {(isFeatured || plan.badgeTextKey) && (
         <div
           className="absolute top-0 right-0 px-4 py-1.5 bg-blue-600 text-white text-[10px] sm:text-xs  uppercase tracking-widest rounded-bl-2xl z-30"
           style={{ fontFamily: 'Arial' }}
         >
           {plan.planType === 'PRO' || plan.name === 'PRO' || (plan as any).id === 'pro'
+            ? (locale === 'de' ? 'AM BELIEBTESTEN' : 'MOST POPULAR')
+            : (plan.name === 'TEAM' || plan.planType === 'TEAM' || (plan as any).id === 'business'
             ? (locale === 'de' ? 'BESTES ANGEBOT' : 'BEST OFFER')
-            : (plan.badgeTextKey ? t(plan.badgeTextKey) : (locale === 'de' ? 'EMPFEHLUNG' : 'RECOMMENDED'))}
+              : (plan.badgeTextKey ? t(plan.badgeTextKey) : (locale === 'de' ? 'EMPFEHLUNG' : 'RECOMMENDED')))}
         </div>
       )}
 
