@@ -327,7 +327,7 @@ export function ManyChatPricingSection({
   showBillingToggle = false,
 }: { 
   isStandalone?: boolean
-  showOnly?: 'regular' | 'educational' | 'all' | 'floorplan' | 'agent'
+  showOnly?: 'regular' | 'educational' | 'all' | 'floorplan' | 'agent' | '3d' | 'threeD'
   verificationToken?: string
   showBillingToggle?: boolean
 }) {
@@ -371,6 +371,7 @@ export function ManyChatPricingSection({
   const [floorPlans, setFloorPlans] = useState<any[]>([]);
   const [agentPlans, setAgentPlans] = useState<any[]>([]);
   const [agentBillingCycle, setAgentBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
+  const [threeDPlans, setThreeDPlans] = useState<any[]>([]);
   const [planCurrency, setPlanCurrency] = useState<'eur' | 'usd'>('eur');
   const [isVat, setIsVat] = useState<boolean>(true);
   const [locationContinent, setLocationContinent] = useState<string | null>(null);
@@ -511,6 +512,7 @@ export function ManyChatPricingSection({
           const isEdu = resData.isEducational ?? false
           const isFP = resData.isFloorPlan ?? false
           const isAgent = resData.isAgent ?? false
+          const is3D = resData.is3D ?? false
 
           // Find the price ID from fetched plans (will be set once plans load)
           // We set the plan info now; priceId will be filled in after plans load
@@ -521,6 +523,7 @@ export function ManyChatPricingSection({
             isEducational: isEdu,
             isFloorPlan: isFP,
             isAgent: isAgent,
+            is3D: is3D,
           }
           setSelectedPlanForModal(reconstructedPlan)
 
@@ -811,6 +814,7 @@ export function ManyChatPricingSection({
       isEducational: isEdu,
       isFloorPlan: plan.isFloorPlan ? true : false,
       isAgent: plan.isAgent ? true : false,
+      is3D: plan.is3D ? true : false,
       eligiblePromoCode: code || null
     })
     setIsModalOpen(true)
@@ -854,6 +858,7 @@ export function ManyChatPricingSection({
           isEducational: selectedPlanForModal.isEducational ? true : false,
           isFloorPlan: selectedPlanForModal.isFloorPlan ? true : false,
           isAgent: selectedPlanForModal.isAgent ? true : false,
+          is3D: selectedPlanForModal.is3D ? true : false,
           plan: selectedPlanForModal.planType?.toLowerCase(),
           billing: selectedPlanForModal.billingCycle?.toLowerCase(),
           language: locale,
@@ -1050,6 +1055,7 @@ export function ManyChatPricingSection({
           isEducational: activePlan.isEducational,
           isFloorPlan: activePlan.isFloorPlan ? true : false,
           isAgent: activePlan.isAgent ? true : false,
+          is3D: activePlan.is3D ? true : false,
           promoCode: activePlan.eligiblePromoCode || null,
           currency: planCurrency,
           cancelUrl: window.location.href,
@@ -1184,6 +1190,7 @@ export function ManyChatPricingSection({
       ...baseBusinessPlan,
       name: 'TEAM',
       fetchedData: businessFetchedData,
+      badgeTextKey: 'bestOffer',
       features: baseBusinessPlan.features.map(f => ({
         ...f,
         text: mapFeatureText(f),
@@ -1275,6 +1282,7 @@ export function ManyChatPricingSection({
       setEducationalPlans(plansData?.educationalPlans);
       setFloorPlans(plansData?.floorPlans || []);
       setAgentPlans(plansData?.agentPlans || []);
+      setThreeDPlans(plansData?.threeDPlans || []);
       setPlanCurrency(plansData?.currency);
       if (plansData?.location?.isVat !== undefined) {
         setIsVat(plansData.location.isVat);
@@ -1731,7 +1739,213 @@ export function ManyChatPricingSection({
     },
   };
 
-  const renderAgentSection = () => {
+const threeDStaticData: Record<string, { description: string; features: string[]; isPopular?: boolean }> = {
+    PRO: {
+      description: locale === 'de' ? 'Ideal für Architekten & 3D-Visualisierer' : 'For Architects & 3D Visualizers',
+      isPopular: false,
+      features: [
+        locale === 'de' ? '2.000 3D-View Credits / Monat' : '2,000 3D-View Credits / month',
+        'Speckle AI & Arch3D Studio Rendering',
+        'Revit, Rhino, SketchUp, Blender & IFC Support',
+        locale === 'de' ? 'Fotorealistische 4K-Renderings' : 'Photorealistic 4K Renderings',
+        locale === 'de' ? 'Eigenständiges 3D-Credit-Guthaben' : 'Dedicated 3D Credit Balance',
+        locale === 'de' ? 'Unabhängig von Architektur-Plänen' : 'Independent of Architecture Plans',
+      ],
+    },
+    TEAM: {
+      description: locale === 'de' ? 'Für Architekturbüros & Teams' : 'For Architecture Studios & Teams',
+      isPopular: true,
+      features: [
+        locale === 'de' ? '10.000 3D-View Credits / Monat' : '10,000 3D-View Credits / month',
+        locale === 'de' ? 'Alle Funktionen aus 3D PRO enthalten' : 'All features from 3D PRO included',
+        locale === 'de' ? 'Priorisierte Multi-View GPU Cloud-Queue' : 'Priority Multi-View GPU Cloud Queue',
+        locale === 'de' ? 'Parallele BIM-Modell-Verarbeitung' : 'Concurrent BIM Model Processing',
+        locale === 'de' ? 'Team-Kollaboration & Multi-Seat Workflow' : 'Team Collaboration & Multi-Seat Workflow',
+        locale === 'de' ? 'Eigenständiges 3D-Credit-Guthaben' : 'Dedicated 3D Credit Balance',
+      ],
+    },
+  };
+
+  const renderThreeDSection = () => {
+    const currencySymbol = planCurrency === 'eur' ? '€' : '$';
+    const displayPlans = threeDPlans.length > 0 ? threeDPlans : [
+      {
+        planType: 'PRO',
+        name: '3D PRO',
+        description: 'For Architects & 3D Visualizers',
+        credits: 2000,
+        prices: { monthly: 4900 },
+        stripePrices: {},
+        is3D: true,
+      },
+      {
+        planType: 'TEAM',
+        name: '3D TEAM',
+        description: 'For Architecture Studios & Teams',
+        credits: 10000,
+        prices: { monthly: 9900 },
+        stripePrices: {},
+        is3D: true,
+      },
+    ];
+
+    return (
+      <>
+        <div className='text-center mb-8 sm:mb-12'>
+          <h2 className='heading-primary'>{locale === 'de' ? '3D-View' : '3D-View'}</h2>
+        </div>
+        <div className='flex flex-col xl:flex-row justify-center items-start w-full gap-6 mb-4 px-4 xl:px-0 max-w-[1298px] mx-auto'>
+          {displayPlans.map((plan: any) => {
+            const staticData = threeDStaticData[plan.planType] || {};
+            const monthlyPrice = plan.prices?.monthly ? plan.prices.monthly / 100 : (plan.planType === 'PRO' ? 49 : 99);
+            const priceId = plan.stripePrices?.MONTHLY;
+
+            const priceInfo = {
+              mainPrice: `${currencySymbol}${monthlyPrice}`,
+              period: '/month',
+              billingInfo: t('billedMonthly'),
+              stripePriceId: priceId,
+            };
+
+            const isThreeDFeatured = Boolean(staticData.isPopular || plan.planType === 'TEAM');
+
+            return (
+              <div
+                key={plan.planType}
+                className={`flex h-auto lg:h-[700px] mb-4 flex-col p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group rounded-2xl w-full max-w-sm mx-auto ${
+                  isThreeDFeatured
+                    ? 'card-featured-red-border shadow-md hover:shadow-xl'
+                    : 'border border-neutral-300/90 dark:border-neutral-800 shadow-sm hover:shadow-xl'
+                }`}
+                style={{
+                  backgroundColor: '#ffffff',
+                  color: '#000000',
+                  fontFamily: 'Arial',
+                  border: isThreeDFeatured ? '2px solid #2563eb' : '1px solid rgba(212, 212, 216, 0.9)',
+                }}
+              >
+                {/* Top-Right Blue Ribbon Badge */}
+                {isThreeDFeatured && (
+                  <div
+                    className="absolute top-0 right-0 px-4 py-1.5 bg-blue-600 text-white text-[10px] sm:text-xs uppercase tracking-widest rounded-bl-2xl z-30"
+                    style={{ fontFamily: 'Arial' }}
+                  >
+                    {locale === 'de' ? 'EMPFEHLUNG' : 'RECOMMENDED'}
+                  </div>
+                )}
+
+                {/* 4 Corner Small Square Fills */}
+                <span className={`absolute -top-1 -left-1 w-1.5 h-1.5 pointer-events-none select-none z-20 ${isThreeDFeatured ? 'bg-blue-600' : 'bg-black dark:bg-white'}`} />
+                <span className={`absolute -top-1 -right-1 w-1.5 h-1.5 pointer-events-none select-none z-20 ${isThreeDFeatured ? 'bg-blue-600' : 'bg-black dark:bg-white'}`} />
+                <span className={`absolute -bottom-1 -left-1 w-1.5 h-1.5 pointer-events-none select-none z-20 ${isThreeDFeatured ? 'bg-blue-600' : 'bg-black dark:bg-white'}`} />
+                <span className={`absolute -bottom-1 -right-1 w-1.5 h-1.5 pointer-events-none select-none z-20 ${isThreeDFeatured ? 'bg-blue-600' : 'bg-black dark:bg-white'}`} />
+
+                <div className='flex flex-col items-center text-center justify-center mb-4 relative pt-1'>
+                  <div className='flex items-center justify-center gap-2 mb-1'>
+                    <span
+                      className='text-xl sm:text-2xl uppercase tracking-wider block text-black'
+                      style={{ fontFamily: 'Arial' }}
+                    >
+                      {plan.name || `3D ${plan.planType}`}
+                    </span>
+                  </div>
+
+                  <span className='text-[11px] font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-3 inline-block max-w-[90%] text-center leading-tight'>
+                    {staticData.description || plan.description}
+                  </span>
+
+                  <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
+                    <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
+                    <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
+                  </div>
+
+                  <div className='mb-3'>
+                    <div className='flex items-baseline justify-center gap-1'>
+                      <span
+                        className='text-3xl sm:text-4xl font-normal tracking-tight text-black'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {currencySymbol}{monthlyPrice}
+                      </span>
+                      <span
+                        className='text-xs sm:text-sm text-gray-500'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {locale === 'de' ? '/Monat' : '/month'}
+                      </span>
+                    </div>
+                    <div className='space-y-1 text-[11px] text-gray-500 mt-3 text-center'>
+                      <div style={{ fontFamily: 'Arial' }}>
+                        {t('billedMonthly')}
+                      </div>
+                      {isVat && (
+                        <div style={{ fontFamily: 'Arial' }}>
+                          {t('plusVat')}
+                        </div>
+                      )}
+                      <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
+                        {locale === 'de' ? '3 Tage 0,00 €, danach Monatsabo' : '3 days €0.00, then monthly'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className='px-4 flex-1 flex flex-col justify-start mb-4 overflow-y-auto no-scrollbar'>
+                  <ul className='space-y-4'>
+                    {(staticData.features || []).map((feature: string, idx: number) => (
+                      <li key={idx} className='flex items-start text-[11px] text-gray-600 font-medium leading-relaxed'>
+                        <Check className='mr-3 h-[18px] w-[18px] text-emerald-500 shrink-0' strokeWidth={2} />
+                        <span
+                          className='text-[10px] tracking-wider text-gray-900 uppercase'
+                          style={{ fontFamily: 'Arial' }}
+                        >
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className='mt-auto pt-4'>
+                  <button
+                    className={`w-full py-2.5 px-4 rounded-full text-center text-xs uppercase tracking-wider transition-all duration-200 inline-block font-semibold cursor-pointer ${
+                      isThreeDFeatured
+                        ? 'border border-black bg-transparent text-black hover:bg-black hover:text-white shadow-sm'
+                        : 'border border-neutral-900 dark:border-white text-neutral-900 dark:text-white hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black bg-transparent'
+                    }`}
+                    style={{
+                      fontFamily: 'Arial',
+                      ...(isThreeDFeatured ? { backgroundColor: 'transparent', color: '#000000', borderColor: '#000000' } : {}),
+                    }}
+                    onClick={() => handleSubscribe(
+                      {
+                        planType: plan.planType,
+                        billingCycle: 'monthly',
+                        isEducational: false,
+                        isFloorPlan: false,
+                        isAgent: false,
+                        is3D: true,
+                        name: plan.name,
+                        fetchedData: plan,
+                      },
+                      priceInfo,
+                      false,
+                      true
+                    )}
+                  >
+                    {locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial'}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </>
+    );
+  };
+
+
+    const renderAgentSection = () => {
     const currencySymbol = planCurrency === 'eur' ? '€' : '$';
     const displayPlans = agentPlans.length > 0 ? agentPlans : [
       {
@@ -1977,8 +2191,11 @@ export function ManyChatPricingSection({
         {/* AI Agent Section */}
         {showOnly === 'agent' && renderAgentSection()}
 
+        {/* 3D View Section */}
+        {(showOnly === '3d' || showOnly === 'threeD') && renderThreeDSection()}
+
         {/* Professional Section */}
-        {showOnly !== 'educational' && showOnly !== 'floorplan' && showOnly !== 'agent' && (
+        {showOnly !== 'educational' && showOnly !== 'floorplan' && showOnly !== 'agent' && showOnly !== '3d' && showOnly !== 'threeD' && (
           <>
             <div className='text-center mb-6 relative z-40 max-w-4xl mx-auto'>
               {/* Countdown Timer */}
@@ -2878,7 +3095,6 @@ function PricingCard({
 
   const isFeatured = Boolean(
     plan.popular || 
-    plan.badgeTextKey ||
     (plan as any).isPopular ||
     (plan as any).planType === 'PRO' || 
     plan.name === 'PRO' || 
@@ -2912,7 +3128,7 @@ function PricingCard({
           {plan.planType === 'PRO' || plan.name === 'PRO' || (plan as any).id === 'pro'
             ? (locale === 'de' ? 'AM BELIEBTESTEN' : 'MOST POPULAR')
             : (plan.name === 'TEAM' || plan.planType === 'TEAM' || (plan as any).id === 'business'
-            ? (locale === 'de' ? 'BESTES ANGEBOT' : 'BEST OFFER')
+              ? (locale === 'de' ? 'BESTES ANGEBOT' : 'BEST OFFER')
               : (plan.badgeTextKey ? t(plan.badgeTextKey) : (locale === 'de' ? 'EMPFEHLUNG' : 'RECOMMENDED')))}
         </div>
       )}

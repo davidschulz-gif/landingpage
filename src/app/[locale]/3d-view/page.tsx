@@ -219,13 +219,21 @@ export default function ThreeDViewLandingPage() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              <Link
+                href={`/${locale}/pricing/3d`}
+                className="px-8 py-4 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 font-bold text-sm flex items-center gap-2 shadow-xl hover:shadow-2xl transition"
+              >
+                <Box className="w-4 h-4 text-blue-600" />
+                <span>{isDe ? '3D Pläne ab €49' : '3D Plans from €49'}</span>
+              </Link>
+
               <a
                 href={`${appUrl}/arch-3d`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center gap-2 shadow-xl hover:shadow-2xl transition"
               >
-                <span>{isDe ? 'Jetzt 3D Studio Kostenlos Starten' : 'Start 3D Studio Free'}</span>
+                <span>{isDe ? 'Jetzt 3D Studio Starten' : 'Start 3D Studio'}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
