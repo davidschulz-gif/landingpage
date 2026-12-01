@@ -3007,9 +3007,29 @@ function PricingCard({
             )}
             {plan.planType !== 'TEST' && plan.id !== 'enterprise' && (
               <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
-                {locale === 'de'
-                  ? '3 Tage 0,00 €, danach ' + (priceInfo.period === '/month' ? 'Monatsabo' : 'Jahresabo')
-                  : '3 days €0.00, then ' + (priceInfo.period === '/month' ? 'monthly' : 'yearly')}
+                {(() => {
+                  const activeCycle = plan.billingCycle || (isYearly ? 'yearly' : 'monthly');
+                  if (locale === 'de') {
+                    const cycleLabel =
+                      activeCycle === 'yearly'
+                        ? 'Jahresabo'
+                        : activeCycle === 'sixMonthly'
+                          ? '6-Monats-Abo'
+                          : activeCycle === 'threeMonthly'
+                            ? '3-Monats-Abo'
+                            : 'Monatsabo';
+                    return `3 Tage 0,00 €, danach ${cycleLabel}`;
+                  }
+                  const cycleLabel =
+                    activeCycle === 'yearly'
+                      ? 'yearly'
+                      : activeCycle === 'sixMonthly'
+                        ? '6-monthly'
+                        : activeCycle === 'threeMonthly'
+                          ? '3-monthly'
+                          : 'monthly';
+                  return `3 days ${currencySymbol}0.00, then ${cycleLabel}`;
+                })()}
               </div>
             )}
           </div>

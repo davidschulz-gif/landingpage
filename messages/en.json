@@ -210,6 +210,7 @@
     "serviceOfferTitle": "SERVICE OFFER",
     "educationOfferTitle": "ACADEMIC",
     "floorPlanOfferTitle": "FLOOR PLAN",
+    "threeDOfferTitle": "3D-VIEW",
     "agentOfferTitle": "AI AGENT",
     "features": {
       "createAccount": "CREATE A FREE ACCOUNT",
