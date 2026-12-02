@@ -1200,11 +1200,7 @@ export function ManyChatPricingSection({
       billingCycle: profBillingCycle
     }
 
-    if (profBillingCycle === 'yearly') {
-      return [ proPlan, businessPlan ]
-    }
-
-    return [ testPlan, proPlan, businessPlan ]
+    return [ proPlan, businessPlan ]
   }
 
   // Get translated Education plans
@@ -3101,6 +3097,12 @@ function PricingCard({
     (plan as any).id === 'pro'
   );
 
+  const isTeamPlan = Boolean(
+    plan.name === 'TEAM' ||
+    (plan as any).planType === 'TEAM' ||
+    (plan as any).id === 'business'
+  );
+
   if (plan.id === 'test' && plan.billingCycle === 'yearly') {
     return null
   }
@@ -3110,24 +3112,30 @@ function PricingCard({
       className={`flex ${plan.planType === 'ENTERPRISE' ? 'min-h-[480px]' : 'min-h-[700px]'} mb-4 flex-col p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group rounded-2xl ${
         isFeatured
           ? 'card-featured-red-border shadow-md hover:shadow-xl'
-          : 'border border-neutral-300/90 dark:border-neutral-800 shadow-sm hover:shadow-xl'
+          : isTeamPlan
+            ? 'shadow-md hover:shadow-xl'
+            : 'border border-neutral-300/90 dark:border-neutral-800 shadow-sm hover:shadow-xl'
       }`}
       style={{
         backgroundColor: '#ffffff',
         color: '#000000',
         fontFamily: 'Arial',
-        border: isFeatured ? '2px solid #000000' : '1px solid rgba(212, 212, 216, 0.9)',
+        border: isFeatured
+          ? '2px solid #000000'
+          : isTeamPlan
+            ? '2px solid #059669'
+            : '1px solid rgba(212, 212, 216, 0.9)',
       }}
     >
-      {/* Top-Right Blue Ribbon Badge */}
+      {/* Top-Right Ribbon Badge */}
       {(isFeatured || plan.badgeTextKey) && (
         <div
-          className="absolute top-0 right-0 px-4 py-1.5 bg-blue-600 text-white text-[10px] sm:text-xs  uppercase tracking-widest rounded-bl-2xl z-30"
-          style={{ fontFamily: 'Arial' }}
+          className={`absolute top-0 right-0 px-4 py-1.5 ${isTeamPlan ? 'bg-emerald-600' : 'bg-blue-600'} text-white text-[10px] sm:text-xs  uppercase tracking-widest rounded-bl-2xl z-30`}
+          style={{ fontFamily: 'Arial', backgroundColor: isTeamPlan ? '#059669' : '#2563eb' }}
         >
           {plan.planType === 'PRO' || plan.name === 'PRO' || (plan as any).id === 'pro'
             ? (locale === 'de' ? 'AM BELIEBTESTEN' : 'MOST POPULAR')
-            : (plan.name === 'TEAM' || plan.planType === 'TEAM' || (plan as any).id === 'business'
+            : (isTeamPlan
               ? (locale === 'de' ? 'BESTES ANGEBOT' : 'BEST OFFER')
               : (plan.badgeTextKey ? t(plan.badgeTextKey) : (locale === 'de' ? 'EMPFEHLUNG' : 'RECOMMENDED')))}
         </div>
