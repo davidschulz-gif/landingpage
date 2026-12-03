@@ -33,8 +33,8 @@ export function FlashSaleHeaderMarquee({
   // Avoid Next.js SSR hydration mismatches by initializing false on server
   const [internalVisible, setInternalVisible] = useState(true)
   const [marqueeMode, setMarqueeMode] = useState<'promo' | 'countdown' | 'expired'>('promo')
-  const [couponCode, setCouponCode] = useState(propCode || 'TYP50')
-  const [discountText, setDiscountText] = useState(propDiscountText || '70% RABATT')
+  const [couponCode, setCouponCode] = useState(propCode || 'T30')
+  const [discountText, setDiscountText] = useState(propDiscountText || (isDe ? '30% RABATT' : '30% OFF'))
   const [timeLeft, setTimeLeft] = useState<number>(24 * 60 * 60) // 24 hours (86400s)
   const [copied, setCopied] = useState(false)
 
@@ -44,7 +44,7 @@ export function FlashSaleHeaderMarquee({
 
   // 1. Initial client-side restoration from localStorage
   useEffect(() => {
-    const codeToCheck = propCode || 'TYP50'
+    const codeToCheck = propCode || 'T30'
 
     if (forceExpired || isCouponExpired(codeToCheck)) {
       setInternalVisible(true)
@@ -69,7 +69,7 @@ export function FlashSaleHeaderMarquee({
       setCouponCode(active.code)
     } else if (propIsVisible && propCode) {
       // If parent explicitly set isVisible=true with a specific code, activate with 24h timer
-      const textToUse = propDiscountText || '70% RABATT'
+      const textToUse = propDiscountText || (isDe ? '30% RABATT' : '30% OFF')
       const record = saveCouponActivation(codeToCheck, textToUse)
 
       if (record.isExpired) {
@@ -88,7 +88,7 @@ export function FlashSaleHeaderMarquee({
       // Default state before code is entered: for anyone visiting the page
       setInternalVisible(true)
       setMarqueeMode('promo')
-      setCouponCode(propCode || 'TYP50')
+      setCouponCode(propCode || 'T30')
     }
   }, [propIsVisible, propCode, propDiscountText, forceExpired])
 
@@ -185,8 +185,8 @@ export function FlashSaleHeaderMarquee({
       }
 
       if (e.detail.isApplied) {
-        const code = e.detail.code || 'TYP50'
-        const text = e.detail.discountText || '50% RABATT'
+        const code = e.detail.code || 'T30'
+        const text = e.detail.discountText || (isDe ? '30% RABATT' : '30% OFF')
 
         if (isCouponExpired(code)) {
           setMarqueeMode('expired')
@@ -269,7 +269,7 @@ export function FlashSaleHeaderMarquee({
     if (marqueeMode === 'promo') {
       try {
         if (typeof navigator !== 'undefined' && navigator.clipboard) {
-          navigator.clipboard.writeText('TYP50')
+          navigator.clipboard.writeText('T30')
           setCopied(true)
           setTimeout(() => setCopied(false), 2500)
         }
@@ -292,8 +292,8 @@ export function FlashSaleHeaderMarquee({
   const isPromo = marqueeMode === 'promo'
 
   // Promo messages (default before code is entered)
-  const messagePromoDE = 'TEMPORÄRE AKTION • CODE: TYP50'
-  const messagePromoEN = 'TEMPORARY PROMOTION • CODE: TYP50'
+  const messagePromoDE = 'TEMPORÄRE AKTION • 30% RABATT • CODE: T30'
+  const messagePromoEN = 'TEMPORARY PROMOTION • 30% OFF • CODE: T30'
 
   // Active reservation messages (after code is entered)
   const messageActiveDE = 'Begrenzte Plätze verfügbar. Dieser Platz ist für 24 Stunden für Sie reserviert.'
@@ -365,7 +365,7 @@ export function FlashSaleHeaderMarquee({
             >
               <Tag className="w-4 h-4 text-[#FF3F34] shrink-0" />
               <span className="text-[#FF3F34]">
-                {copied ? (isDe ? 'KOPIERT!' : 'COPIED!') : 'CODE: TYP50'}
+                {copied ? (isDe ? 'KOPIERT!' : 'COPIED!') : 'CODE: T30'}
               </span>
             </button>
           ) : marqueeMode === 'countdown' ? (

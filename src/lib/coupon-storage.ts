@@ -216,7 +216,7 @@ export function getCouponActivation(code?: string | null): CouponActivationRecor
 
   return {
     code: normalized,
-    discountText: record.discountText || '50% RABATT',
+    discountText: record.discountText || '30% OFF',
     activatedAt: record.activatedAt,
     expiresAt: record.expiresAt,
     cooldownUntil: record.cooldownUntil || (record.expiresAt + TWO_DAYS_COOLDOWN_MS),
@@ -233,7 +233,7 @@ export function getCouponActivation(code?: string | null): CouponActivationRecor
  */
 export function saveCouponActivation(
   code: string,
-  discountText: string = '50% RABATT',
+  discountText: string = '30% OFF',
   discount?: any
 ): CouponActivationRecord {
   const normalized = normalizeCouponCode(code)
@@ -244,7 +244,7 @@ export function saveCouponActivation(
     const existing = getCouponRecord(normalized)
     return {
       code: normalized,
-      discountText: discountText || existing?.discountText || '50% RABATT',
+      discountText: discountText || existing?.discountText || '30% OFF',
       activatedAt: existing?.activatedAt || now - TWENTY_FOUR_HOURS_MS,
       expiresAt: existing?.expiresAt || now,
       cooldownUntil: existing?.cooldownUntil || now + TWO_DAYS_COOLDOWN_MS,
@@ -274,7 +274,7 @@ export function saveCouponActivation(
 
   const record: CouponActivationRecord = {
     code: normalized,
-    discountText: discountText || existing?.discountText || '50% RABATT',
+    discountText: discountText || existing?.discountText || '30% OFF',
     activatedAt,
     expiresAt,
     cooldownUntil,

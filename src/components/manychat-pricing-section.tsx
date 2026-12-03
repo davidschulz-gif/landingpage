@@ -418,7 +418,7 @@ export function ManyChatPricingSection({
       }
 
       const discountText = activeDiscount.type === 'percentage'
-        ? `${activeDiscount.value}% RABATT`
+        ? `${activeDiscount.value}% ${locale === 'de' ? 'RABATT' : 'OFF'}`
         : `-${activeDiscount.value / 100} ${activeDiscount.currency?.toUpperCase() || 'EUR'}`
 
       // Persist activation to localStorage: starts 24h timer once, or reuses original valid timer
