@@ -4,26 +4,26 @@ import { useMediaQuery } from '../hooks/use-media-query'
 
 const ALL_IMAGES = [
   // Top Cluster (More horizontal, premium renders)
-  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/low-aerial-modern-residential.jpg', mobile: false, desktop: { width: 325, height: 175, x: 325, y: -325, rotate: 0, delay: 0.3 } },
+  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/low-aerial-modern-residential.jpg', mobile: false, desktop: { width: 315, height: 175, x: 370, y: -325, rotate: 0, delay: 0.3 } },
 
   // Left Cluster
-  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/european-waterfront-residential-building.jpg', mobile: false, desktop: { width: 300, height: 200, x: -625, y: -150, rotate: -1, delay: 0.5 } },
-  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/berlin-modern-apartment.jpg', mobile: false, desktop: { width: 300, height: 175, x: -600, y: 25, rotate: -5, delay: 0.15 } },
-  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/brutalist-cliffside-concrete-house.jpg', mobile: false, desktop: { width: 300, height: 175, x: -550, y: 200, rotate: -5, delay: 0.1 } },
+  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/european-waterfront-residential-building.jpg', mobile: false, desktop: { width: 300, height: 195, x: -665, y: -150, rotate: -1, delay: 0.5 } },
+  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/berlin-modern-apartment.jpg', mobile: false, desktop: { width: 300, height: 175, x: -660, y: 20, rotate: -5, delay: 0.15 } },
+  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/brutalist-cliffside-concrete-house.jpg', mobile: false, desktop: { width: 300, height: 175, x: -665, y: 190, rotate: -5, delay: 0.1 } },
 
   // Right Cluster
-  { src: '/variation-8.jpg', mobile: false, desktop: { width: 325, height: 200, x: 350, y: -150, rotate: 1, delay: 0.5 } },
-  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/modern-coastal-green-facade.jpg', mobile: false, desktop: { width: 300, height: 175, x: 300, y: 25, rotate: 5, delay: 0.15 } },
+  { src: '/image_templates/arch-terracotta-townhouse.jpg', mobile: false, desktop: { width: 315, height: 195, x: 365, y: -150, rotate: 1, delay: 0.5 } },
+  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/modern-coastal-green-facade.jpg', mobile: false, desktop: { width: 300, height: 175, x: 360, y: 20, rotate: 5, delay: 0.15 } },
   // { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/mediterranean-coastal-apartment-terraces.jpg', mobile: false, desktop: { width: 300, height: 175, x: 300, y: 200, rotate: 5, delay: 0.15 } },
-  { src: '/kernal-zoom/image-22072.png', mobile: false, desktop: { width: 300, height: 175, x: 300, y: 200, rotate: 5, delay: 0.15 } },
+  { src: '/kernal-zoom/image-22072.png', mobile: false, desktop: { width: 300, height: 175, x: 365, y: 190, rotate: 5, delay: 0.15 } },
 
   // Lower/Grip clusters (Filling space)
   // { src: '/historic-building-renovation.png', mobile: false, desktop: { width: 220, height: 160, x: -250, y: 480, rotate: 3, delay: 0.6 } },
   // { src: '/mixed-use-development.png', mobile: false, desktop: { width: 240, height: 170, x: 250, y: 520, rotate: -6, delay: 0.7 } },
 
   // Grid images integrated
-  { src: 'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/low-aerial-courtyard-housing.jpg', mobile: false, desktop: { width: 325, height: 200, x: -650, y: -325, rotate: 0, delay: 0.3 } },
-] 
+  { src: '/image_templates/arch-curved-brick-building.jpg', mobile: false, desktop: { width: 315, height: 195, x: -685, y: -325, rotate: 0, delay: 0.3 } },
+]
 
 //  { src: '/variation-10.jpg', mobile: false, desktop: { width: 380, height: 260, x: 480, y: -420, rotate: 4, delay: 0.3 } },
 
@@ -58,7 +58,7 @@ export const FloatingCollage = () => {
   const displayImages = isDesktop ? ALL_IMAGES : ALL_IMAGES.filter(img => img.mobile)
 
   return (
-    <div className="absolute inset-x-0 top-0 h-[680px] pointer-events-none overflow-hidden z-0">
+    <div className="absolute inset-x-0 top-0 h-[740px] pointer-events-none overflow-hidden z-0">
       {/* Subtle Grid Background for that designer look */}
       <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
         style={{ backgroundImage: 'radial-gradient(circle, currentColor 1px, transparent 1px)', backgroundSize: '40px 40px' }} />

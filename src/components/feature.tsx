@@ -23,7 +23,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
         {
             title: t('features.upscale.title'),
             subtitle: t('features.upscale.subtitle'),
-            image: '/image_templates/RenderEnhancer.webp',
+            image: '/image_templates/arch-monochrome-grid-facade.jpg',
             icon: <Maximize className="w-5 h-5" />,
             cta: t('features.upscale.cta'),
             link: '/upscale',
@@ -33,7 +33,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
         {
             title: t('features.video.title'),
             subtitle: t('features.video.subtitle'),
-            image: '/image_templates/UrbanContext.webp',
+            image: '/image_templates/arch-beige-loggia-building.jpg',
             icon: <Video className="w-5 h-5" />,
             cta: t('features.video.cta'),
             link: '/generate-video',

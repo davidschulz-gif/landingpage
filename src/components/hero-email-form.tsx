@@ -178,7 +178,7 @@ export default function HeroEmailForm({ showFeatures = true, onSuccess }: HeroEm
       </div>
       
       {showFeatures && (
-        <div className='mt-6 flex flex-wrap items-center justify-center gap-2 w-full max-w-4xl mx-auto'>
+        <div className='mt-6 flex flex-wrap items-center justify-center gap-2 w-full max-w-2xl mx-auto'>
           {[
             t('features.caseStudies'),
             t('features.exclusiveOffers'),

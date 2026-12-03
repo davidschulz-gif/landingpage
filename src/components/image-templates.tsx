@@ -70,7 +70,7 @@ export const ImageTemplates: React.FC = () => {
         {
             title: t('items.commercial.title'),
             description: t('items.commercial.description'),
-            thumbnail: MediaBucketUrl + 'cover_images/commercial-adaptive-reuse.jpg',
+            thumbnail: '/image_templates/arch-curved-brick-building.jpg',
         },
         {
             title: t('items.industrial.title'),
@@ -80,17 +80,17 @@ export const ImageTemplates: React.FC = () => {
         {
             title: t('items.interiorFamily.title'),
             description: t('items.interiorFamily.description'),
-            thumbnail: MediaBucketUrl + 'cover_images/interior-family-living-room.jpg',
+            thumbnail: '/image_templates/arch-beige-loggia-building.jpg',
         },
         {
             title: t('items.interiorKitchen.title'),
             description: t('items.interiorKitchen.description'),
-            thumbnail: MediaBucketUrl + 'cover_images/interior-maximalist-kitchen.jpg',
+            thumbnail: '/image_templates/arch-terracotta-townhouse.jpg',
         },
         {
             title: t('items.landscape.title'),
             description: t('items.landscape.description'),
-            thumbnail: MediaBucketUrl + 'cover_images/landscape-elevated-garden-walkway.jpg',
+            thumbnail: '/image_templates/arch-meadow-shingled-house.jpg',
         },
         {
             title: t('items.publicCoastal.title'),
@@ -100,7 +100,7 @@ export const ImageTemplates: React.FC = () => {
         {
             title: t('items.residentialConcrete.title'),
             description: t('items.residentialConcrete.description'),
-            thumbnail: MediaBucketUrl + 'cover_images/residential-concrete-pavilion.jpg',
+            thumbnail: '/image_templates/arch-monochrome-grid-facade.jpg',
         },
         {
             title: t('items.residentialForest.title'),
@@ -115,7 +115,7 @@ export const ImageTemplates: React.FC = () => {
         {
             title: t('items.publicWaterfront.title'),
             description: t('items.publicWaterfront.description'),
-            thumbnail: MediaBucketUrl + 'cover_images/waterfront-cultural-centre.jpg',
+            thumbnail: '/image_templates/arch-meadow-timber-house.jpg',
         },
     ]
 
