@@ -9,16 +9,20 @@ interface OfficeLogo {
 }
 
 const OFFICE_LOGOS: OfficeLogo[] = [
-  { src: '/logo/offices/herbertarchitekten.png', alt: 'herbertarchitekten', className: 'h-6 sm:h-7' },
-  { src: '/logo/offices/kessler-architektur.png', alt: 'KESSLER² Architektur Bauabwicklung', className: 'h-8 sm:h-10' },
-  { src: '/logo/offices/mk-plan.png', alt: 'mk plan²', className: 'h-10 sm:h-12' },
-  { src: '/logo/offices/re-buero-stadtentwicklung.png', alt: 'Büro für resiliente Raum- und Stadtentwicklung', className: 'h-11 sm:h-14' },
-  { src: '/logo/offices/upa-architekten.png', alt: 'upa Unnewehr Packbauer Architekten', className: 'h-8 sm:h-10' },
-  { src: '/logo/offices/kraftwerk.png', alt: 'KRAFT:WERK', className: 'h-6 sm:h-7' },
-  { src: '/logo/offices/gaeher-architektur.png', alt: 'gäher architektur', className: 'h-9 sm:h-11' },
-  { src: '/logo/offices/lohse-architekten.png', alt: 'Lohse Architekten', className: 'h-6 sm:h-7' },
-  { src: '/logo/offices/klaiber-oettle.png', alt: 'Klaiber + Oettle Architekten Ingenieure', className: 'h-9 sm:h-11' },
-  { src: '/logo/offices/meier-partner.png', alt: 'm+p meier+partner architekten', className: 'h-10 sm:h-12' },
+  { src: '/logo/offices/herbert.png', alt: 'herbertarchitekten', className: 'h-5 sm:h-6' },
+  { src: '/logo/offices/kessler.png', alt: 'KESSLER² Architektur Bauabwicklung', className: 'h-7 sm:h-9' },
+  { src: '/logo/offices/mk.png', alt: 'mk plan²', className: 'h-9 sm:h-11' },
+  { src: '/logo/offices/e.png', alt: 'RE Büro für resiliente Raum- und Stadtentwicklung', className: 'h-10 sm:h-12' },
+  { src: '/logo/offices/unnewehr.png', alt: 'upa Unnewehr Packbauer Architekten', className: 'h-7 sm:h-9' },
+  { src: '/logo/offices/kraft.png', alt: 'KRAFT:WERK', className: 'h-5 sm:h-6' },
+  { src: '/logo/offices/gaeher.png', alt: 'gäher architektur', className: 'h-8 sm:h-10' },
+  { src: '/logo/offices/lohse.png', alt: 'Lohse Architekten', className: 'h-6 sm:h-7' },
+  { src: '/logo/offices/KLAIBER%20OETTLE%20Architektenlogo.png', alt: 'Klaiber + Oettle Architekten Ingenieure', className: 'h-8 sm:h-10' },
+  { src: '/logo/offices/mp.png', alt: 'm+p meier+partner architekten', className: 'h-9 sm:h-11' },
+  { src: '/logo/offices/schober.png', alt: 'Eidenhardt + Schober Architektur PartGmbB', className: 'h-9 sm:h-11' },
+  { src: '/logo/offices/sra.png', alt: 'SRA Schiffers Roelofs Architekten', className: 'h-7 sm:h-8' },
+  { src: '/logo/offices/stiller.png', alt: 'stiller | architekten', className: 'h-5 sm:h-6' },
+  { src: '/logo/offices/strasser.png', alt: 'R—STRASSER', className: 'h-5 sm:h-6' },
 ]
 
 export function OfficeLogosSlideshow({ className = '' }: { className?: string }) {
@@ -59,7 +63,7 @@ export function OfficeLogosSlideshow({ className = '' }: { className?: string })
                 src={logo.src}
                 alt={logo.alt}
                 loading='lazy'
-                className={`${logo.className || 'h-8 sm:h-10'} w-auto max-w-[180px] object-contain opacity-80 hover:opacity-100 transition-opacity duration-200`}
+                className={`${logo.className || 'h-8 sm:h-10'} w-auto max-w-[180px] object-contain mix-blend-multiply opacity-85 hover:opacity-100 transition-opacity duration-200`}
               />
             </div>
           ))}
@@ -76,7 +80,7 @@ export function OfficeLogosSlideshow({ className = '' }: { className?: string })
           }
         }
         .office-logos-track {
-          animation: office-logos-scroll 36s linear infinite;
+          animation: office-logos-scroll 45s linear infinite;
           will-change: transform;
         }
       `}</style>
