@@ -205,6 +205,13 @@ const ImageTemplates = dynamic(
   }
 )
 
+const FacadeMaterialSlideshow = dynamic(
+  () => import('@/components/facade-material-slideshow').then(mod => mod.FacadeMaterialSlideshow),
+  {
+    loading: () => <div className='h-96 bg-gray-100 animate-pulse' />,
+  }
+)
+
 const SolutionSection = dynamic(
   () => import('@/components/solution-section').then(mod => mod.SolutionSection),
   {
@@ -478,6 +485,15 @@ export default function Home() {
           viewport={{ once: true, margin: '-100px' }}
         >
           <ImageTemplates />
+        </Reveal>
+
+        {/* Facade Material Variations Slide */}
+        <Reveal
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+        >
+          <FacadeMaterialSlideshow />
         </Reveal>
 
         {/* Solution Section */}
