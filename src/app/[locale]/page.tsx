@@ -6,6 +6,7 @@ import { NavbarDemo } from '@/components/adaptive-navbar-2'
 import { MainHero } from '@/components/main-hero'
 import { TrustedBySection } from '@/components/trusted-by-section'
 import { IntegrationsMarquee } from '@/components/integrations-marquee'
+import { OfficeLogosSlideshow } from '@/components/office-logos-slideshow'
 // import { ToastProvider } from '@/components/providers/toast-provider'
 // import { SplashScreen } from '@/components/splash-screen'
 // import { VideoShowcaseSection } from '@/components/video-showcase-section'
@@ -439,6 +440,9 @@ export default function Home() {
             title={locale === 'de' ? 'Das sagen führende Architekten & Planer' : 'What Leading Architects & Designers Say'}
           />
         </div>
+
+        {/* Architecture Office Logos Slideshow */}
+        <OfficeLogosSlideshow />
 
         {/* 3D Integrations Marquee */}
         <IntegrationsMarquee />

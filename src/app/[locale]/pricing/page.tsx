@@ -16,6 +16,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { CornerSquares } from '@/components/common/corner-squares'
 import { TestimonialMontageVideo } from '@/components/testimonial-montage-video'
+import { OfficeLogosSlideshow } from '@/components/office-logos-slideshow'
 
 const ComparisonSection = dynamic(
     () => import('@/components/comparison-section').then(mod => mod.ComparisonSection),
@@ -125,6 +126,9 @@ function PricingContent() {
                         autoPlay={false}
                     />
                 </div>
+
+                {/* Architecture Office Logos Slideshow */}
+                <OfficeLogosSlideshow className='relative z-20 mb-2' />
 
                 {/* Only show the tab toggle if there is no token (token auto-selects the plan) */}
                 {!token && (
