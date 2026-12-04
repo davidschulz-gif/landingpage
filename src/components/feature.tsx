@@ -1,16 +1,17 @@
+'use client'
+
 import { useTranslations } from 'next-intl';
 import React from 'react';
-// import { Button } from '@/components/ui/button';
-// import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Layers, Maximize, Video, Zap } from 'lucide-react';
+import { Layers, Maximize, Play, Video, Zap } from 'lucide-react';
 
 export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disableHeading = false }) => {
     const t = useTranslations('FeatureShowcase');
-    // const navigate = useNavigate();
 
     const features = [
         {
+            id: 'edit',
             title: t('features.edit.title'),
             subtitle: t('features.edit.subtitle'),
             image: '/image_templates/MaterialSwap.webp',
@@ -21,6 +22,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
             className: "md:col-span-2 md:row-span-1"
         },
         {
+            id: 'upscale',
             title: t('features.upscale.title'),
             subtitle: t('features.upscale.subtitle'),
             image: '/image_templates/arch-monochrome-grid-facade.jpg',
@@ -31,6 +33,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
             className: "md:col-span-1 md:row-span-1"
         },
         {
+            id: 'video',
             title: t('features.video.title'),
             subtitle: t('features.video.subtitle'),
             image: '/image_templates/arch-beige-loggia-building.jpg',
@@ -38,9 +41,11 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
             cta: t('features.video.cta'),
             link: '/generate-video',
             badge: t('features.video.badge'),
-            className: "md:col-span-1 md:row-span-1"
+            className: "md:col-span-1 md:row-span-1",
+            animatedVideo: true,
         },
         {
+            id: 'workflow',
             title: t('features.workflow.title'),
             subtitle: t('features.workflow.subtitle'),
             image: '/image_templates/Modern-Multi-Level-House.webp',
@@ -57,9 +62,6 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
             <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-20">
                 {!disableHeading && (
                     <div className="text-center space-y-4">
-                        {/* <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">
-                            {t('title')}
-                        </h2> */}
                         <p className="text-2xl md:text-3xl text-gray-900 max-w-5xl mx-auto font-light break-words">
                             {t('subtitle')}
                         </p>
@@ -75,13 +77,57 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                             )}
                         >
                             <div className="relative h-full min-h-[350px] overflow-hidden">
-                                <img
-                                    src={feature.image}
-                                    alt={feature.title}
-                                    loading='lazy'
-                                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                {feature.animatedVideo ? (
+                                    <>
+                                        <motion.img
+                                            src={feature.image}
+                                            alt={feature.title}
+                                            loading="lazy"
+                                            animate={{
+                                                scale: [1.06, 1.18, 1.12, 1.06],
+                                                x: ['-2%', '2.5%', '-1%', '-2%'],
+                                                y: ['2%', '-2.5%', '1%', '2%'],
+                                            }}
+                                            transition={{
+                                                duration: 12,
+                                                repeat: Infinity,
+                                                ease: 'easeInOut',
+                                            }}
+                                            className="absolute inset-0 w-full h-full object-cover will-change-transform"
+                                        />
+                                        {/* Subtle sunlit camera sweep */}
+                                        <motion.div
+                                            aria-hidden="true"
+                                            animate={{
+                                                x: ['-120%', '140%'],
+                                                opacity: [0, 0.28, 0],
+                                            }}
+                                            transition={{
+                                                duration: 6,
+                                                repeat: Infinity,
+                                                repeatDelay: 2,
+                                                ease: 'easeInOut',
+                                            }}
+                                            className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 pointer-events-none"
+                                        />
+                                    </>
+                                ) : (
+                                    <img
+                                        src={feature.image}
+                                        alt={feature.title}
+                                        loading='lazy'
+                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                    />
+                                )}
+
+                                <div
+                                    className={cn(
+                                        "absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-500",
+                                        feature.animatedVideo
+                                            ? "from-black/75 via-black/15 opacity-70 group-hover:opacity-80"
+                                            : "opacity-40 group-hover:opacity-60"
+                                    )}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
 
                                 {/* Badge */}
                                 <div className="absolute top-8 left-8 bg-white/10 backdrop-blur-xl px-4 py-2 rounded-full border border-white/20 flex items-center gap-2 z-20">
@@ -91,6 +137,31 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                                     <span className="text-[10px] font-black text-white uppercase tracking-[0.2em]">{feature.badge}</span>
                                 </div>
 
+                                {/* Live Motion / Play Indicator + Timeline Bar for Video Card */}
+                                {feature.animatedVideo && (
+                                    <>
+                                        <div className="absolute top-8 right-8 z-20 flex items-center gap-2 bg-black/35 backdrop-blur-xl px-3 py-2 rounded-full border border-white/20">
+                                            <span className="relative flex h-2 w-2">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+                                            </span>
+                                            <Play className="w-3 h-3 text-white fill-white" />
+                                        </div>
+
+                                        <div className="absolute inset-x-10 bottom-5 z-20 h-[2px] rounded-full bg-white/25 overflow-hidden">
+                                            <motion.div
+                                                animate={{ scaleX: [0, 1] }}
+                                                transition={{
+                                                    duration: 12,
+                                                    repeat: Infinity,
+                                                    ease: 'linear',
+                                                }}
+                                                className="h-full w-full origin-left bg-white/90 rounded-full"
+                                            />
+                                        </div>
+                                    </>
+                                )}
+
                                 {/* Content */}
                                 <div className="absolute inset-0 p-10 flex flex-col justify-end space-y-4 z-10 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                                     <div className="p-8 pt-0 mt-auto">
@@ -99,16 +170,6 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                                             {feature.subtitle}
                                         </p>
                                     </div>
-
-                                    {/* <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                                        <Button
-                                            onClick={() => navigate(feature.link)}
-                                            className="bg-white text-black hover:bg-gray-100 rounded-2xl py-6 px-8 text-sm font-bold transition-all flex items-center gap-3 shadow-xl"
-                                        >
-                                            {feature.cta}
-                                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                                        </Button>
-                                    </div> */}
                                 </div>
                             </div>
                         </div>
