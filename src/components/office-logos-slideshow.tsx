@@ -9,20 +9,20 @@ interface OfficeLogo {
 }
 
 const OFFICE_LOGOS: OfficeLogo[] = [
-  { src: '/logo/offices/herbert.png', alt: 'herbertarchitekten', className: 'h-5 sm:h-6' },
-  { src: '/logo/offices/kessler.png', alt: 'KESSLER² Architektur Bauabwicklung', className: 'h-7 sm:h-9' },
-  { src: '/logo/offices/mk.png', alt: 'mk plan²', className: 'h-9 sm:h-11' },
-  { src: '/logo/offices/e.png', alt: 'RE Büro für resiliente Raum- und Stadtentwicklung', className: 'h-10 sm:h-12' },
-  { src: '/logo/offices/unnewehr.png', alt: 'upa Unnewehr Packbauer Architekten', className: 'h-7 sm:h-9' },
-  { src: '/logo/offices/kraft.png', alt: 'KRAFT:WERK', className: 'h-5 sm:h-6' },
-  { src: '/logo/offices/gaeher.png', alt: 'gäher architektur', className: 'h-8 sm:h-10' },
-  { src: '/logo/offices/lohse.png', alt: 'Lohse Architekten', className: 'h-6 sm:h-7' },
-  { src: '/logo/offices/KLAIBER%20OETTLE%20Architektenlogo.png', alt: 'Klaiber + Oettle Architekten Ingenieure', className: 'h-8 sm:h-10' },
-  { src: '/logo/offices/mp.png', alt: 'm+p meier+partner architekten', className: 'h-9 sm:h-11' },
-  { src: '/logo/offices/schober.png', alt: 'Eidenhardt + Schober Architektur PartGmbB', className: 'h-9 sm:h-11' },
-  { src: '/logo/offices/sra.png', alt: 'SRA Schiffers Roelofs Architekten', className: 'h-7 sm:h-8' },
-  { src: '/logo/offices/stiller.png', alt: 'stiller | architekten', className: 'h-5 sm:h-6' },
-  { src: '/logo/offices/strasser.png', alt: 'R—STRASSER', className: 'h-5 sm:h-6' },
+  { src: '/logo/offices/herbert.png', alt: 'herbertarchitekten', className: 'h-7 sm:h-8' },
+  { src: '/logo/offices/kessler.png', alt: 'KESSLER² Architektur Bauabwicklung', className: 'h-9 sm:h-11' },
+  { src: '/logo/offices/mk.png', alt: 'mk plan²', className: 'h-12 sm:h-14' },
+  { src: '/logo/offices/e.png', alt: 'RE Büro für resiliente Raum- und Stadtentwicklung', className: 'h-12 sm:h-16' },
+  { src: '/logo/offices/unnewehr.png', alt: 'upa Unnewehr Packbauer Architekten', className: 'h-9 sm:h-11' },
+  { src: '/logo/offices/kraft.png', alt: 'KRAFT:WERK', className: 'h-7 sm:h-8' },
+  { src: '/logo/offices/gaeher.png', alt: 'gäher architektur', className: 'h-10 sm:h-12' },
+  { src: '/logo/offices/lohse.png', alt: 'Lohse Architekten', className: 'h-8 sm:h-9' },
+  { src: '/logo/offices/KLAIBER%20OETTLE%20Architektenlogo.png', alt: 'Klaiber + Oettle Architekten Ingenieure', className: 'h-10 sm:h-12' },
+  { src: '/logo/offices/mp.png', alt: 'm+p meier+partner architekten', className: 'h-12 sm:h-14' },
+  { src: '/logo/offices/schober.png', alt: 'Eidenhardt + Schober Architektur PartGmbB', className: 'h-12 sm:h-14' },
+  { src: '/logo/offices/sra.png', alt: 'SRA Schiffers Roelofs Architekten', className: 'h-9 sm:h-11' },
+  { src: '/logo/offices/stiller.png', alt: 'stiller | architekten', className: 'h-7 sm:h-8' },
+  { src: '/logo/offices/strasser.png', alt: 'R—STRASSER', className: 'h-7 sm:h-8' },
 ]
 
 export function OfficeLogosSlideshow({ className = '' }: { className?: string }) {
@@ -37,7 +37,7 @@ export function OfficeLogosSlideshow({ className = '' }: { className?: string })
   return (
     <section
       aria-label={title}
-      className={`w-full max-w-7xl mx-auto px-4 py-6 sm:py-8 overflow-hidden select-none ${className}`}
+      className={`relative z-20 w-full max-w-7xl mx-auto px-4 py-6 sm:py-8 overflow-hidden select-none ${className}`}
     >
       <p
         className='text-center text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-neutral-500 mb-5 sm:mb-6'
@@ -63,7 +63,7 @@ export function OfficeLogosSlideshow({ className = '' }: { className?: string })
                 src={logo.src}
                 alt={logo.alt}
                 loading='lazy'
-                className={`${logo.className || 'h-8 sm:h-10'} w-auto max-w-[180px] object-contain mix-blend-multiply opacity-85 hover:opacity-100 transition-opacity duration-200`}
+                className={`${logo.className || 'h-10 sm:h-12'} w-auto max-w-[230px] object-contain mix-blend-multiply opacity-85 hover:opacity-100 transition-opacity duration-200`}
               />
             </div>
           ))}

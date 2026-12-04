@@ -440,6 +440,9 @@ export default function Home() {
         {/* Hero Section */}
         <MainHero />
 
+        {/* Architecture Office Logos Slideshow */}
+        <OfficeLogosSlideshow />
+
         {/* Hero Testimonial Showcase Video with Playlist Slider */}
         <div className='w-full max-w-5xl mx-auto px-4 pt-2 pb-8 md:pb-12 relative z-20'>
           <TestimonialMontageVideo
@@ -447,9 +450,6 @@ export default function Home() {
             title={locale === 'de' ? 'Das sagen führende Architekten & Planer' : 'What Leading Architects & Designers Say'}
           />
         </div>
-
-        {/* Architecture Office Logos Slideshow */}
-        <OfficeLogosSlideshow />
 
         {/* 3D Integrations Marquee */}
         <IntegrationsMarquee />
