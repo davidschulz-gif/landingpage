@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Layers, Maximize, Play, Video, Zap } from 'lucide-react';
+import { ExternalLink, Layers, Maximize, Play, Video, Zap } from 'lucide-react';
 
 export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disableHeading = false }) => {
     const t = useTranslations('FeatureShowcase');
@@ -18,6 +18,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
             icon: <Layers className="w-5 h-5" />,
             cta: t('features.edit.cta'),
             link: '/edit',
+            externalUrl: 'https://www.instagram.com/reel/DgcBdECBazQ/',
             badge: t('features.edit.badge'),
             className: "md:col-span-2 md:row-span-1"
         },
@@ -68,11 +69,24 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                     </div>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {features.map((feature, index) => (
-                        <div
+                    {features.map((feature, index) => {
+                        const CardWrapper: React.ElementType = feature.externalUrl ? 'a' : 'div';
+                        const wrapperProps = feature.externalUrl
+                            ? {
+                                href: feature.externalUrl,
+                                target: '_blank',
+                                rel: 'noopener noreferrer',
+                                'aria-label': `${feature.title} - Video`,
+                              }
+                            : {};
+
+                        return (
+                        <CardWrapper
                             key={index}
+                            {...wrapperProps}
                             className={cn(
                                 "group relative bg-white rounded-[40px] overflow-hidden border border-gray-100 shadow-sm hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.1)] transition-all duration-700 flex flex-col",
+                                feature.externalUrl && "cursor-pointer",
                                 feature.className
                             )}
                         >
@@ -137,6 +151,15 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                                     <span className="text-[10px] font-black text-white uppercase tracking-[0.2em]">{feature.badge}</span>
                                 </div>
 
+                                {/* External Video Reel Link Badge */}
+                                {feature.externalUrl && (
+                                    <div className="absolute top-8 right-8 z-20 flex items-center gap-2 bg-black/35 group-hover:bg-black/55 backdrop-blur-xl px-3.5 py-2 rounded-full border border-white/20 transition-colors duration-300">
+                                        <Play className="w-3 h-3 text-white fill-white" />
+                                        <span className="text-[10px] font-bold text-white uppercase tracking-[0.15em]">Video</span>
+                                        <ExternalLink className="w-3 h-3 text-white/80" />
+                                    </div>
+                                )}
+
                                 {/* Live Motion / Play Indicator + Timeline Bar for Video Card */}
                                 {feature.animatedVideo && (
                                     <>
@@ -172,8 +195,9 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        </CardWrapper>
+                        );
+                    })}
                 </div>
             </div>
         </section>

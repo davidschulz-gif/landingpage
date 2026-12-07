@@ -30,7 +30,8 @@ const teamMembers = [
     name: 'ADA VON KAYSER',
     image: '/team/adavkayser.png',
     subtext: "zeigt Ihnen die App in einem Video Call.",
-    linkedin: 'https://www.linkedin.com/in/adavkayser/'
+    linkedin: '#',
+    // linkedin: 'https://www.linkedin.com/in/adavkayser/'
   },
   // {
   //   id: 'bjarne',
