@@ -1586,10 +1586,6 @@ export function ManyChatPricingSection({
                   <span className='text-[11px] font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-3 inline-block max-w-[90%] text-center leading-tight'>
                     {staticData.description || plan.description}
                   </span>
-                  <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
-                    <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
-                    <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
-                  </div>
 
                   <div className='mb-3'>
                     <div className='flex items-baseline justify-center gap-1'>
@@ -1609,9 +1605,6 @@ export function ManyChatPricingSection({
                     <div className='space-y-1 text-[11px] text-gray-500 mt-3 text-center'>
                       <div style={{ fontFamily: 'Arial' }}>
                         {t('billedMonthly')}
-                      </div>
-                      <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
-                        {locale === 'de' ? '3 Tage 0,00 €, danach Monatsabo' : '3 days €0.00, then monthly'}
                       </div>
                     </div>
                   </div>
@@ -1658,7 +1651,7 @@ export function ManyChatPricingSection({
                       true
                     )}
                   >
-                    {locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial'}
+                    {locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test'}
                   </button>
                 </div>
               </div>
@@ -1850,11 +1843,6 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                     {staticData.description || plan.description}
                   </span>
 
-                  <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
-                    <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
-                    <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
-                  </div>
-
                   <div className='mb-3'>
                     <div className='flex items-baseline justify-center gap-1'>
                       <span
@@ -1879,9 +1867,6 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                           {t('plusVat')}
                         </div>
                       )}
-                      <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
-                        {locale === 'de' ? '3 Tage 0,00 €, danach Monatsabo' : '3 days €0.00, then monthly'}
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1929,7 +1914,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                       true
                     )}
                   >
-                    {locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial'}
+                    {locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test'}
                   </button>
                 </div>
               </div>
@@ -2077,10 +2062,12 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                   <span className='text-[11px] font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-3 inline-block max-w-[90%] text-center leading-tight'>
                     {staticData.description || plan.description}
                   </span>
-                  <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
-                    <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
-                    <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
-                  </div>
+                  {isYearlyMode && (
+                    <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
+                      <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
+                      <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
+                    </div>
+                  )}
 
                   <div className='mb-3'>
                     <div className='flex items-baseline justify-center gap-1'>
@@ -2102,9 +2089,11 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                       <div style={{ fontFamily: 'Arial' }}>
                         {priceInfo.billingInfo}
                       </div>
-                      <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
-                        {locale === 'de' ? '3 Tage 0,00 €, danach regulär abrechnen' : '3 days €0.00, then regular billing'}
-                      </div>
+                      {isYearlyMode && (
+                        <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
+                          {locale === 'de' ? '3 Tage 0,00 €, danach regulär abrechnen' : '3 days €0.00, then regular billing'}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -2157,7 +2146,9 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                       true
                     )}
                   >
-                    {locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial'}
+                    {isYearlyMode
+                      ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial')
+                      : (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test')}
                   </button>
                 </div>
               </div>
@@ -3103,6 +3094,11 @@ function PricingCard({
     (plan as any).id === 'business'
   );
 
+  const activeCycle = plan.billingCycle || (isYearly ? 'yearly' : 'monthly');
+  const isEducationalCard = !isProfessional || Boolean(plan.fetchedData?.isEducational);
+  const isMonthlyCycle = String(activeCycle).toLowerCase() === 'monthly';
+  const hasTrial = !isEducationalCard && !isMonthlyCycle && plan.planType !== 'TEST' && plan.id !== 'enterprise';
+
   if (plan.id === 'test' && plan.billingCycle === 'yearly') {
     return null
   }
@@ -3164,7 +3160,7 @@ function PricingCard({
           </span>
         )}
 
-        {plan.planType !== 'TEST' && plan.id !== 'enterprise' && (
+        {hasTrial && (
           <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
             <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
             <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
@@ -3231,10 +3227,9 @@ function PricingCard({
                 {t('plusVat')}
               </div>
             )}
-            {plan.planType !== 'TEST' && plan.id !== 'enterprise' && (
+            {hasTrial && (
               <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
                 {(() => {
-                  const activeCycle = plan.billingCycle || (isYearly ? 'yearly' : 'monthly');
                   if (locale === 'de') {
                     const cycleLabel =
                       activeCycle === 'yearly'
@@ -3324,7 +3319,11 @@ function PricingCard({
             className='w-full py-2.5 px-4 rounded-full border border-black text-black hover:bg-black hover:text-white text-center text-xs uppercase tracking-wider transition-all duration-200 shadow-sm inline-block font-semibold cursor-pointer bg-transparent'
             style={{ fontFamily: 'Arial' }}
           >
-            {plan.planType !== 'TEST' && plan.id !== 'enterprise' ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial') : t('subscribe')}
+            {hasTrial
+              ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial')
+              : isMonthlyCycle
+                ? (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test')
+                : t('subscribe')}
           </Button>
         ) : (
           <Button
@@ -3332,7 +3331,11 @@ function PricingCard({
             className='w-full py-2.5 px-4 rounded-full border border-neutral-900 dark:border-white text-neutral-900 dark:text-white text-center text-xs uppercase tracking-wider hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-200 inline-block font-semibold cursor-pointer bg-transparent'
             style={{ fontFamily: 'Arial' }}
           >
-            {plan.planType !== 'TEST' && plan.id !== 'enterprise' ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial') : t('subscribe')}
+            {hasTrial
+              ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial')
+              : isMonthlyCycle
+                ? (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test')
+                : t('subscribe')}
           </Button>
         )}
       </div>
