@@ -14,7 +14,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
             id: 'edit',
             title: t('features.edit.title'),
             subtitle: t('features.edit.subtitle'),
-            image: '/image_templates/MaterialSwap.webp',
+            videoSrc: '/videos/edit-regions-preview.mp4',
             icon: <Layers className="w-5 h-5" />,
             cta: t('features.edit.cta'),
             link: '/edit',
@@ -91,7 +91,18 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                             )}
                         >
                             <div className="relative h-full min-h-[350px] overflow-hidden">
-                                {feature.animatedVideo ? (
+                                {feature.videoSrc ? (
+                                    <video
+                                        src={feature.videoSrc}
+                                        autoPlay
+                                        loop
+                                        muted
+                                        playsInline
+                                        preload="auto"
+                                        aria-label={feature.title}
+                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                                    />
+                                ) : feature.animatedVideo ? (
                                     <>
                                         <motion.img
                                             src={feature.image}
@@ -127,7 +138,7 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                                     </>
                                 ) : (
                                     <img
-                                        src={feature.image}
+                                        src={feature.image || ''}
                                         alt={feature.title}
                                         loading='lazy'
                                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
