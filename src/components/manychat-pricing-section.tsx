@@ -325,11 +325,13 @@ export function ManyChatPricingSection({
   showOnly = 'all',
   verificationToken,
   showBillingToggle = false,
+  embedded = false,
 }: { 
   isStandalone?: boolean
   showOnly?: 'regular' | 'educational' | 'all' | 'floorplan' | 'agent' | '3d' | 'threeD'
   verificationToken?: string
   showBillingToggle?: boolean
+  embedded?: boolean
 }) {
   const t = useTranslations('Pricing')
   const containerRef = useRef<HTMLDivElement>(null)
@@ -2162,7 +2164,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
   return (
     <section
       ref={containerRef}
-      className='min-h-screen relative pt-0 pb-20'
+      className={embedded ? 'relative py-16 md:py-24 border-b border-neutral-200 dark:border-neutral-800' : 'min-h-screen relative pt-0 pb-20'}
       style={{ backgroundColor: '#FFFFFF' }}
       id='pricing'
     >
@@ -2530,7 +2532,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
           </div>
         </div>
 
-        <TestimonialsSection />
+        {!embedded && <TestimonialsSection />}
 
         {/* Education Section */}
         {showOnly === 'all' && renderEducationSection()}
@@ -2734,7 +2736,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
           </motion.div>
         )}
       </AnimatePresence>
-      <FloatingBuzzer triggerPopup={false} />
+      {!embedded && <FloatingBuzzer triggerPopup={false} />}
 
       {showOrderModal && pendingOrderData && (
         <OrderOverviewModal

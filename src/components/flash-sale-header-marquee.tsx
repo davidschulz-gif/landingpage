@@ -46,7 +46,7 @@ export function FlashSaleHeaderMarquee({
   useEffect(() => {
     const codeToCheck = propCode || 'T30'
 
-    if (forceExpired || isCouponExpired(codeToCheck)) {
+    if (forceExpired) {
       setInternalVisible(true)
       setMarqueeMode('expired')
       setCouponCode(codeToCheck)
@@ -63,10 +63,6 @@ export function FlashSaleHeaderMarquee({
       setDiscountText(active.discountText)
       const diff = Math.max(0, Math.floor((active.expiresAt - Date.now()) / 1000))
       setTimeLeft(diff)
-    } else if (active && isCouponExpired(active.code)) {
-      setInternalVisible(true)
-      setMarqueeMode('expired')
-      setCouponCode(active.code)
     } else if (propIsVisible && propCode) {
       // If parent explicitly set isVisible=true with a specific code, activate with 24h timer
       const textToUse = propDiscountText || (isDe ? '30% RABATT' : '30% OFF')
@@ -74,7 +70,7 @@ export function FlashSaleHeaderMarquee({
 
       if (record.isExpired) {
         setInternalVisible(true)
-        setMarqueeMode('expired')
+        setMarqueeMode(record.code.toUpperCase() === 'T30' ? 'expired' : 'promo')
         setCouponCode(record.code)
       } else {
         setInternalVisible(true)
@@ -85,7 +81,7 @@ export function FlashSaleHeaderMarquee({
         setTimeLeft(diff)
       }
     } else {
-      // Default state before code is entered: for anyone visiting the page
+      // Default state before code is entered (even if T30 previously expired; expired banner only shows on T30 entry attempt)
       setInternalVisible(true)
       setMarqueeMode('promo')
       setCouponCode(propCode || 'T30')
@@ -101,7 +97,7 @@ export function FlashSaleHeaderMarquee({
 
       if (isCouponExpired(currentCode)) {
         markCouponAsExpired(currentCode)
-        setMarqueeMode('expired')
+        setMarqueeMode('promo')
         setTimeLeft(0)
 
         if (typeof window !== 'undefined') {
@@ -112,6 +108,7 @@ export function FlashSaleHeaderMarquee({
                 code: currentCode,
                 discountText: '',
                 expired: true,
+                autoExpired: true,
               },
             })
           )
@@ -124,7 +121,7 @@ export function FlashSaleHeaderMarquee({
       if (!record) {
         // Expired or missing
         markCouponAsExpired(currentCode)
-        setMarqueeMode('expired')
+        setMarqueeMode('promo')
         setTimeLeft(0)
 
         if (typeof window !== 'undefined') {
@@ -135,6 +132,7 @@ export function FlashSaleHeaderMarquee({
                 code: currentCode,
                 discountText: '',
                 expired: true,
+                autoExpired: true,
               },
             })
           )
@@ -145,9 +143,9 @@ export function FlashSaleHeaderMarquee({
       const diff = Math.max(0, Math.floor((record.expiresAt - Date.now()) / 1000))
 
       if (diff <= 0) {
-        // 24-hour period has expired! Switch to expired banner & dispatch event
+        // 24-hour period has expired! Clear active discount and revert to promo until T30 is re-entered
         markCouponAsExpired(record.code)
-        setMarqueeMode('expired')
+        setMarqueeMode('promo')
         setTimeLeft(0)
 
         if (typeof window !== 'undefined') {
@@ -158,6 +156,7 @@ export function FlashSaleHeaderMarquee({
                 code: record.code,
                 discountText: '',
                 expired: true,
+                autoExpired: true,
               },
             })
           )
@@ -178,9 +177,17 @@ export function FlashSaleHeaderMarquee({
       if (!e.detail) return
 
       if (e.detail.expired) {
-        setMarqueeMode('expired')
-        setInternalVisible(true)
-        if (e.detail.code) setCouponCode(e.detail.code)
+        if (e.detail.autoExpired) {
+          setMarqueeMode('promo')
+          setInternalVisible(true)
+          return
+        }
+        const enteredCode = (e.detail.code || '').trim().toUpperCase()
+        if (enteredCode === 'T30') {
+          setMarqueeMode('expired')
+          setInternalVisible(true)
+          setCouponCode('T30')
+        }
         return
       }
 
@@ -189,7 +196,7 @@ export function FlashSaleHeaderMarquee({
         const text = e.detail.discountText || (isDe ? '30% RABATT' : '30% OFF')
 
         if (isCouponExpired(code)) {
-          setMarqueeMode('expired')
+          setMarqueeMode(code.trim().toUpperCase() === 'T30' ? 'expired' : 'promo')
           setInternalVisible(true)
           setCouponCode(code)
           return
@@ -199,7 +206,7 @@ export function FlashSaleHeaderMarquee({
         const record = saveCouponActivation(code, text, e.detail.discount)
 
         if (record.isExpired) {
-          setMarqueeMode('expired')
+          setMarqueeMode(record.code.toUpperCase() === 'T30' ? 'expired' : 'promo')
           setInternalVisible(true)
           setCouponCode(record.code)
         } else {
@@ -219,13 +226,6 @@ export function FlashSaleHeaderMarquee({
 
     const handleStorageEvent = (e: StorageEvent) => {
       if (e.key === null || e.key.includes('typus_')) {
-        const currentCode = activeCodeRef.current
-        if (isCouponExpired(currentCode)) {
-          setMarqueeMode('expired')
-          setInternalVisible(true)
-          return
-        }
-
         const active = getActiveCoupon()
         if (active && !isCouponExpired(active.code)) {
           setMarqueeMode('countdown')
@@ -234,9 +234,6 @@ export function FlashSaleHeaderMarquee({
           setDiscountText(active.discountText)
           const diff = Math.max(0, Math.floor((active.expiresAt - Date.now()) / 1000))
           setTimeLeft(diff)
-        } else if (active && isCouponExpired(active.code)) {
-          setMarqueeMode('expired')
-          setInternalVisible(true)
         } else {
           setMarqueeMode('promo')
           setInternalVisible(true)
@@ -378,7 +375,7 @@ export function FlashSaleHeaderMarquee({
           ) : (
             <div className="shrink-0 flex items-center gap-2 bg-white text-[#FF3F34] px-3.5 py-1 rounded-full text-xs sm:text-sm font-sans font-bold tracking-wider uppercase shadow-xs">
               <AlertCircle className="w-4 h-4 text-[#FF3F34] shrink-0" />
-              <span className="text-[#FF3F34]">{isDe ? 'KEINE PLÄTZE FREI' : 'ALL SPOTS TAKEN'}</span>
+              <span className="text-[#FF3F34]">{isDe ? 'KEIN RABATT VERFÜGBAR' : 'NO DISCOUNT AVAILABLE'}</span>
             </div>
           )}
         </div>

@@ -28,10 +28,10 @@ export const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000 // 24 hours (86,400,000 
 export const TWO_DAYS_COOLDOWN_MS = 2 * 24 * 60 * 60 * 1000 // 2 days (172,800,000 ms)
 
 export const EXPIRED_COUPON_MESSAGE_DE =
-  'Keine Plätze mehr verfügbar. Versuchen Sie es in einigen Tagen noch einmal. Gelegentlich werden Plätze vorübergehend frei.'
+  'Kein Rabatt verfügbar. Versuchen Sie es in einigen Tagen noch einmal. Gelegentlich werden rabattierte Plätze vorübergehend frei.'
 
 export const EXPIRED_COUPON_MESSAGE_EN =
-  'No spots available anymore. Please try again in a few days. Occasionally spots become temporarily available.'
+  'No discount available. Please try again in a few days. Occasionally discounted spots become temporarily available.'
 
 /**
  * Normalizes a coupon code to uppercase trimmed string.

@@ -12,6 +12,7 @@ import { ThreeDFeaturesGrid } from '@/components/3d-view/three-d-features-grid'
 import { ThreeDWorkflowSection } from '@/components/3d-view/three-d-workflow-section'
 import { ThreeDComparisonSection } from '@/components/3d-view/three-d-comparison-section'
 import { ThreeDFaqSection } from '@/components/3d-view/three-d-faq-section'
+import { ManyChatPricingSection } from '@/components/manychat-pricing-section'
 import { CornerSquares } from '@/components/common/corner-squares'
 import { appUrl } from '@/lib/constants'
 import {
@@ -20,6 +21,7 @@ import {
   Globe,
   Sparkles,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Calendar,
   Zap,
@@ -34,7 +36,7 @@ export default function ThreeDViewLandingPage() {
   const isDe = locale === 'de'
   const [isClient, setIsClient] = useState(false)
 
-  const CALENDAR_URL = 'https://calendar.app.google/q85ip5B1L6vwHs1w7'
+  const CALENDAR_URL = 'https://calendar.app.google/DT1AnWNC7GQvDfJk8'
 
   useEffect(() => {
     setIsClient(true)
@@ -66,7 +68,7 @@ export default function ThreeDViewLandingPage() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="text-center max-w-4xl mx-auto space-y-6"
+              className="text-center max-w-5xl mx-auto space-y-6"
             >
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 shadow-2xs">
@@ -78,7 +80,7 @@ export default function ThreeDViewLandingPage() {
 
               {/* Main Headline */}
               <h1
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
+                className="max-w-4xl mx-auto text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
                 style={{ fontFamily: 'Arial, sans-serif' }}
               >
                 {isDe ? (
@@ -131,6 +133,16 @@ export default function ThreeDViewLandingPage() {
                 >
                   <Calendar className="w-4 h-4" />
                   <span>{isDe ? 'Demo buchen' : 'Book a Demo'}</span>
+                </a>
+
+                <a
+                  href={`${appUrl}/guides/${isDe ? '3d-modell-mit-ki-rendern' : 'render-3d-model-ai'}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-bold text-sm border border-neutral-300 dark:border-neutral-700 transition flex items-center gap-2"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>{isDe ? 'Schritt für Schritt Anleitung' : 'Step-by-Step Guide'}</span>
                 </a>
               </div>
 
@@ -188,6 +200,9 @@ export default function ThreeDViewLandingPage() {
 
         {/* ── COMPREHENSIVE SOFTWARE INTEGRATIONS ─────────────────── */}
         <SoftwareIntegrationsSection locale={locale} />
+
+        {/* ── 3D PRICING PLANS ────────────────────────────────────── */}
+        <ManyChatPricingSection isStandalone={true} showOnly="3d" embedded={true} />
 
         {/* ── DEEP-DIVE CAPABILITIES GRID ──────────────────────────── */}
         <ThreeDFeaturesGrid locale={locale} />
