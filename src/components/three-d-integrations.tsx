@@ -1,8 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useTranslations } from 'next-intl'
-import { Link2, Sliders, ShieldCheck } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
+import { ArrowRight, Box, Link2, Sliders, ShieldCheck } from 'lucide-react'
 
 export const renderLogo = (hasLogo: string, customClassName?: string) => {
   const sizeClass = customClassName || "w-14 h-14"
@@ -226,6 +227,8 @@ const IntegrationCard = ({
 
 export const ThreeDIntegrations = () => {
   const t = useTranslations('Integrations')
+  const locale = useLocale()
+  const isDe = locale === 'de'
 
   const benefits = [
     { key: 'planning', icon: Link2 },
@@ -305,6 +308,48 @@ export const ThreeDIntegrations = () => {
               infoIcon={platform.infoIcon}
             />
           ))}
+
+
+
+         
+        </div>
+
+        <div className="mt-8 lg:mt-12" >
+         {/* 3D View Page CTA Card filling remaining grid row */}
+          <Link
+            href="/3d-view"
+            className="block h-full sm:col-span-1 md:col-span-1 lg:col-span-3 group"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="relative h-full  text-white border border-neutral-800 rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden"
+            >
+              <div className="space-y-1.5 relative z-10">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-400">
+                  <Box className="w-3.5 h-3.5" />
+                  <span>TYPUS 3D-VIEW</span>
+                </div>
+                <h3 className="text-base sm:text-lg  tracking-tight font-bold text-neutral-900 dark:text-white font-sans">
+                  {isDe
+                    ? '3D-Ansicht & Live-Viewport entdecken'
+                    : 'Explore 3D View & Live Viewport'}
+                </h3>
+                <p className="text-neutral-400 text-xs sm:text-[13px] leading-snug font-sans max-w-xl">
+                  {isDe
+                    ? 'CAD- & BIM-Modelle direkt im Browser visualisieren, mit Google 3D Tiles verorten und fotorealistisch rendern.'
+                    : 'Visualize CAD & BIM models directly in your browser, geolocate with Google 3D Tiles, and render photorealistically.'}
+                </p>
+              </div>
+
+              <span className="relative z-10 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black group-hover:bg-blue-600 group-hover:text-white text-xs font-bold uppercase tracking-wider transition-colors shrink-0">
+                <span>{isDe ? 'Zur 3D-Ansicht' : 'Explore 3D View'}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </motion.div>
+          </Link>
         </div>
       </div>
     </section>
