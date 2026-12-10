@@ -336,7 +336,7 @@ export function ManyChatPricingSection({
   const t = useTranslations('Pricing')
   const containerRef = useRef<HTMLDivElement>(null)
   const [isYearly, setIsYearly] = useState(true)
-  const [profBillingCycle, setProfBillingCycle] = useState<'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly'>(showBillingToggle ? 'yearly' : 'monthly')
+  const [profBillingCycle, setProfBillingCycle] = useState<'yearly'>('yearly')
   const locale = useLocale();
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
 
@@ -366,7 +366,7 @@ export function ManyChatPricingSection({
   }, [])
 
   useEffect(() => {
-    setProfBillingCycle(showBillingToggle ? 'yearly' : 'monthly')
+    setProfBillingCycle('yearly')
   }, [showBillingToggle])
   const [plans, setPlans] = useState<any>();
   const [educationalPlans, setEducationalPlans] = useState<any>();
@@ -782,7 +782,7 @@ export function ManyChatPricingSection({
           body: JSON.stringify({
             code: code,
             discount: discount,
-            billingCycle: plan.billingCycle || (isEdu ? (isYearly ? 'YEARLY' : 'MONTHLY') : 'MONTHLY'),
+            billingCycle: plan.billingCycle || (isEdu ? (isYearly ? 'YEARLY' : 'MONTHLY') : 'YEARLY'),
             planType: plan.planType,
             isEducational: isEdu
           }),
@@ -811,7 +811,7 @@ export function ManyChatPricingSection({
 
     setSelectedPlanForModal({
       planType: plan.planType,
-      billingCycle: plan.billingCycle || (isEdu ? (isYearly ? 'YEARLY' : 'MONTHLY') : 'MONTHLY'),
+      billingCycle: plan.billingCycle || (isEdu ? (isYearly ? 'YEARLY' : 'MONTHLY') : 'YEARLY'),
       priceId: priceInfo.stripePriceId,
       isEducational: isEdu,
       isFloorPlan: plan.isFloorPlan ? true : false,
@@ -2214,37 +2214,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                 <Lottie animationData={HandDrawnArrow} loop={true} />
               </div> */}
 
-          {/* Billing Toggle — only shown when ?disscountPlans=true */}
-          {showBillingToggle && (
-          <div className='flex justify-center mt-8 mb-2'>
-            <div className='p-1 bg-transparent border border-neutral-300 dark:border-neutral-700 rounded-full inline-flex relative flex-wrap justify-center gap-1 sm:gap-0'>
-              {/* (['monthly', 'threeMonthly', 'sixMonthly', 'yearly'] as const).map((cycle) => ( */}
-              {(['monthly', 'yearly'] as const).map((cycle) => (
-                <button
-                  key={cycle}
-                  onClick={() => setProfBillingCycle(cycle)}
-                  className={`relative z-10 px-3 sm:px-5 py-1.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider rounded-full transition-colors duration-300 ${profBillingCycle === cycle ? 'text-black dark:text-white' : 'text-neutral-500 hover:text-neutral-700'}`}
-                >
-                  {profBillingCycle === cycle && (
-                    <span
-                      className='absolute inset-0 bg-white dark:bg-neutral-800 rounded-full border border-neutral-300 dark:border-neutral-600 shadow-xs'
-                      style={{ zIndex: -1 }}
-                    />
-                  )}
-                  <span className='relative'>
-                    {cycle === 'yearly' ? (
-                      <span className='flex items-center gap-2'>
-                        {t('yearlyBilling')}
-                      </span>
-                    ) : (
-                      t('monthlyBilling')
-                    )}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-          )}
+          {/* Monthly billing removed for Professional plans — yearly only */}
 
           {/* Promo Code Input on Page */}
           <div className='w-full max-w-md mx-auto mt-8 mb-10'>
@@ -2823,7 +2793,7 @@ function PricingCard({
 
       // SOLO, PRO, TEAM
       if (profPlan.planType === 'PRO' || profPlan.planType === 'SOLO' || profPlan.planType === 'TEAM') {
-        const billingCycle = profPlan.billingCycle || 'monthly'
+        const billingCycle = profPlan.billingCycle || 'yearly'
 
         let mainPrice = ''
         let billingInfo = ''

@@ -292,9 +292,8 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
           {
             title: tNav('community.tutorials.title'),
             description: tNav('community.tutorials.description'),
-            link: 'https://www.youtube.com/@typus_ai',
-            target: '_blank',
-            icon: Youtube,
+            link: '/tutorials',
+            icon: Play,
           },
           {
             title: tNav('community.press.title'),
@@ -383,6 +382,10 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
       {
         name: locale === 'de' ? 'FORSCHUNG' : 'RESEARCH',
         link: '/research',
+      },
+      {
+        name: 'TUTORIALS',
+        link: '/tutorials',
       },
     ]
   }
@@ -850,13 +853,13 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
           </div>
           {translatedNavItems.map((item, idx) => (
             <div key={`mobile-item-${idx}`} className='space-y-4 pb-5 border-b border-gray-100 dark:border-neutral-800 last:border-0 last:pb-0'>
-              <a
+              <Link
                 href={item.link}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className='block relative text-gray-900 dark:text-white font-bold text-[13px] tracking-[0.1em] uppercase'
               >
                 {item.name}
-              </a>
+              </Link>
               
               {item.submenu && (
                 <div className='flex flex-col gap-2 pl-2'>

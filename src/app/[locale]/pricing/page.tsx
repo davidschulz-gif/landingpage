@@ -70,8 +70,7 @@ function PricingContent() {
     const locale = useLocale();
     const searchParams = useSearchParams()
     const token = searchParams.get('token')
-    // const showBillingToggle = searchParams.get('disscountPlans') === 'true'
-    const showBillingToggle = true
+    const showBillingToggle = false
     const [viewMode, setViewMode] = useState<'app' | 'education' | 'floorplan' | 'agent' | '3d'>('app')
 
     useEffect(() => {

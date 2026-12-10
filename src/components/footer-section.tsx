@@ -49,7 +49,7 @@ export function FooterSection() {
       // { name: t('links.bilderFlatrate'), href: '/done-for-you' },
     ],
     community: [
-      { name: t('links.tutorials'), href: '#tutorials' },
+      { name: t('links.tutorials'), href: `/${locale}/tutorials` },
       { name: t('links.press'), href: '#press' },
       { name: t('links.reviews'), href: '#reviews' },
       { name: t('links.instagram'), href: '#instagram' },
