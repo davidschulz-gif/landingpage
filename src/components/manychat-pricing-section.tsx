@@ -29,8 +29,8 @@ import {
   getActiveCoupon,
   removeCouponActivation,
   isCouponExpired,
-  EXPIRED_COUPON_MESSAGE_DE,
-  EXPIRED_COUPON_MESSAGE_EN,
+  hasAvailableDiscountSlots,
+  formatDiscountLabel,
 } from '@/lib/coupon-storage'
 import BookingDemoClassFormForPricingPage from './demo-class-boooking-form-for-pricing-page'
 
@@ -411,18 +411,15 @@ export function ManyChatPricingSection({
     if (activeDiscount && activeCode) {
       const normalizedCode = activeCode.trim().toUpperCase()
 
-      // If expired, reject activation
-      if (isCouponExpired(normalizedCode)) {
+      // If expired or no slots left, reject activation
+      if (isCouponExpired(normalizedCode) || !hasAvailableDiscountSlots(activeDiscount)) {
         setProfPromoDiscount(null)
         setEduPromoDiscount(null)
-        const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
-        setProfPromoError(expiredMsg)
+        setProfPromoError(tModal('promoCodeError'))
         return
       }
 
-      const discountText = activeDiscount.type === 'percentage'
-        ? `${activeDiscount.value}% ${locale === 'de' ? 'RABATT' : 'OFF'}`
-        : `-${activeDiscount.value / 100} ${activeDiscount.currency?.toUpperCase() || 'EUR'}`
+      const discountText = formatDiscountLabel(activeDiscount, locale === 'de')
 
       // Persist activation to localStorage: starts 24h timer once, or reuses original valid timer
       saveCouponActivation(normalizedCode, discountText, activeDiscount)
@@ -448,8 +445,7 @@ export function ManyChatPricingSection({
         setProfPromoSuccess(null)
         setEduPromoDiscount(null)
         setEduPromoSuccess(null)
-        const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
-        setProfPromoError(expiredMsg)
+        setProfPromoError(tModal('promoCodeError'))
       } else if (e.detail?.code) {
         const normalized = e.detail.code.trim().toUpperCase()
         if (normalized === 'BF') {
@@ -567,7 +563,7 @@ export function ManyChatPricingSection({
     if (urlPromoCode) {
       const normalized = urlPromoCode.trim().toUpperCase()
       if (isCouponExpired(normalized)) {
-        const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
+        const expiredMsg = tModal('promoCodeError')
         setProfPromoError(expiredMsg)
         setEduPromoError(expiredMsg)
         if (typeof window !== 'undefined') {
@@ -586,14 +582,10 @@ export function ManyChatPricingSection({
         setEduPromoCode(urlPromoCode)
       }
     } else {
-      // Restore active, unexpired coupon from localStorage
+      // Restore active, unexpired coupon code from localStorage and re-verify against backend
       const active = getActiveCoupon()
       if (active && !isCouponExpired(active.code)) {
         setProfPromoCode(active.code)
-        if (active.discount) {
-          setProfPromoDiscount(active.discount)
-          setProfPromoSuccess(tModal('promoCodeSuccess'))
-        }
       }
     }
 
@@ -620,7 +612,7 @@ export function ManyChatPricingSection({
 
     // CHECK IF THIS COUPON IS EXPIRED IN LOCALSTORAGE
     if (isCouponExpired(normalized)) {
-      const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
+      const expiredMsg = tModal('promoCodeError')
       setError(expiredMsg)
       setDiscount(null)
       setSuccess(null)
@@ -683,13 +675,27 @@ export function ManyChatPricingSection({
 
       const data = await response.json()
 
-      if (response.ok && data.valid) {
+      if (response.ok && data.valid && hasAvailableDiscountSlots(data.discount)) {
         setDiscount(data.discount)
         setSuccess(tModal('promoCodeSuccess'))
       } else {
-        const errorMsg = data.message || tModal('promoCodeError');
+        removeCouponActivation(normalized)
+        const errorMsg = (data.valid && !hasAvailableDiscountSlots(data.discount))
+          ? tModal('promoCodeError')
+          : (data.message || tModal('promoCodeError'));
         setError(errorMsg)
         toast.error(errorMsg)
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(
+            new CustomEvent('typus-coupon-applied', {
+              detail: {
+                isApplied: false,
+                code: normalized,
+                expired: true,
+              },
+            })
+          )
+        }
       }
     } catch (error) {
       const errorMsg = tModal('promoCodeError');
@@ -706,8 +712,7 @@ export function ManyChatPricingSection({
     if (profPromoCode && profPromoCode.trim().length >= 2 && !profPromoDiscount && !profPromoError && !isVerifyingPromo) {
       const normalized = profPromoCode.trim().toUpperCase()
       if (isCouponExpired(normalized)) {
-        const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
-        setProfPromoError(expiredMsg)
+        setProfPromoError(tModal('promoCodeError'))
         if (typeof window !== 'undefined') {
           window.dispatchEvent(
             new CustomEvent('typus-coupon-applied', {
@@ -733,8 +738,7 @@ export function ManyChatPricingSection({
     if (eduPromoCode && eduPromoCode.trim().length >= 2 && !eduPromoDiscount && !eduPromoError && !isVerifyingPromo) {
       const normalized = eduPromoCode.trim().toUpperCase()
       if (isCouponExpired(normalized)) {
-        const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
-        setEduPromoError(expiredMsg)
+        setEduPromoError(tModal('promoCodeError'))
         if (typeof window !== 'undefined') {
           window.dispatchEvent(
             new CustomEvent('typus-coupon-applied', {
@@ -769,7 +773,7 @@ export function ManyChatPricingSection({
     }
 
     if (code && isCouponExpired(code)) {
-      const expiredMsg = locale === 'de' ? EXPIRED_COUPON_MESSAGE_DE : EXPIRED_COUPON_MESSAGE_EN
+      const expiredMsg = tModal('promoCodeError')
       setError(expiredMsg)
       toast.error(expiredMsg)
       if (isEdu) setEduPromoDiscount(null)
@@ -2374,7 +2378,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
           </div>
         </div>
 
-          {profBillingCycle === 'yearly' && (
+          {profBillingCycle === 'yearly' && !profPromoDiscount && (
           <div className="flex justify-center mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide shadow-xs">
               <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
@@ -3193,7 +3197,7 @@ function PricingCard({
   const activeCycle = plan.billingCycle || (isYearly ? 'yearly' : 'monthly');
   const isEducationalCard = !isProfessional || Boolean(plan.fetchedData?.isEducational);
   const isMonthlyCycle = String(activeCycle).toLowerCase() === 'monthly';
-  const hasTrial = !isEducationalCard && !isMonthlyCycle && plan.planType !== 'TEST' && plan.id !== 'enterprise';
+  const hasTrial = !isEducationalCard && !isMonthlyCycle && !isEligibleForPromo && plan.planType !== 'TEST' && plan.id !== 'enterprise';
 
   if (plan.id === 'test' && plan.billingCycle === 'yearly') {
     return null
@@ -3289,7 +3293,7 @@ function PricingCard({
           </div>
         )}
 
-        {plan.planType !== 'TEST' && plan.id !== 'enterprise' && isCardYearly && (
+        {hasTrial && isCardYearly && (
           <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
             <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
             <span>{locale === 'de' ? '7 Tage kostenlos testen' : '7-Day Free Trial'}</span>

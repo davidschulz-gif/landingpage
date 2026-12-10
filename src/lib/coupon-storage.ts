@@ -34,6 +34,34 @@ export const EXPIRED_COUPON_MESSAGE_EN =
   'No discount available. Please try again in a few days. Occasionally discounted spots become temporarily available.'
 
 /**
+ * Checks whether a backend discount object is active and still has redeemable slots.
+ */
+export function hasAvailableDiscountSlots(discount?: any): boolean {
+  if (!discount) return false
+  if (typeof discount.value !== 'number' || discount.value <= 0) return false
+  if (typeof discount.maxRedemptions === 'number' && discount.maxRedemptions > 0) {
+    const redeemed = typeof discount.timesRedeemed === 'number' ? discount.timesRedeemed : 0
+    if (redeemed >= discount.maxRedemptions) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
+ * Formats a backend discount object into a concise display label (e.g. "30% RABATT" / "30% OFF").
+ */
+export function formatDiscountLabel(discount: any, isDe: boolean): string {
+  if (!discount) return ''
+  if (discount.type === 'percentage') {
+    return `${discount.value}% ${isDe ? 'RABATT' : 'OFF'}`
+  }
+  const amount = typeof discount.value === 'number' ? discount.value / 100 : discount.value
+  const currency = (discount.currency || 'EUR').toUpperCase()
+  return `-${amount} ${currency}`
+}
+
+/**
  * Normalizes a coupon code to uppercase trimmed string.
  */
 export function normalizeCouponCode(code?: string | null): string {

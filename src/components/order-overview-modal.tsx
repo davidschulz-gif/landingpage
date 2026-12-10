@@ -18,7 +18,8 @@ interface OrderOverviewModalProps {
 export function OrderOverviewModal({ planId, locale, checkoutData, onClose }: OrderOverviewModalProps) {
   const isEducational = Boolean(checkoutData?.isEducational)
   const isMonthly = planId.toLowerCase().endsWith('-monthly') || String(checkoutData?.billingCycle || '').toUpperCase() === 'MONTHLY'
-  const isEligibleForTrial = !isEducational && !isMonthly && !checkoutData?.isFloorPlan && !checkoutData?.is3D
+  const hasAppliedPromo = Boolean(checkoutData?.promoCode && String(checkoutData.promoCode).trim())
+  const isEligibleForTrial = !isEducational && !isMonthly && !checkoutData?.isFloorPlan && !checkoutData?.is3D && !hasAppliedPromo
   const data = getOrderPageData(planId, locale, isEducational)
   
   const [checked1, setChecked1] = useState(false)
@@ -304,7 +305,7 @@ export function OrderOverviewModal({ planId, locale, checkoutData, onClose }: Or
                   className={`w-full sm:w-auto px-12 py-5 text-sm font-bold uppercase tracking-widest rounded transition-all flex items-center justify-center mx-auto ${allChecked && !isSubmitting ? 'bg-transparent text-black border border-[#e5e7eb] hover:bg-black/5 hover:-translate-y-1' : 'bg-gray-100 text-gray-400 border border-[#e5e7eb] cursor-not-allowed'}`}
                   style={{ fontFamily: 'Arial' }}
                 >
-                  {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : data.finishOrderTitle}
+                  {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : (isEligibleForTrial ? data.finishOrderTitle : (locale === 'de' ? 'Zahlungspflichtig bestellen' : 'Confirm & Proceed to Payment'))}
                 </button>
 
                 <div className="mt-8 text-xs text-gray-500 max-w-lg mx-auto bg-gray-50 p-4 rounded-lg border border-gray-100">

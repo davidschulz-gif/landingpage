@@ -53,7 +53,6 @@ function OrderContent() {
   const planId = `${planParam.toLowerCase()}-${billingParam.toLowerCase()}`
   const data = getOrderPageData(planId, locale, isEducationalParam)
   const isThreeDParam = searchParams.get('is3D') === 'true' || searchParams.get('view') === '3d' || searchParams.get('viewMode') === '3d'
-  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam
 
   // Consents & Checkboxes
   const [checked1, setChecked1] = useState(false)
@@ -94,6 +93,8 @@ function OrderContent() {
   // Promo code
   const [promoCode, setPromoCode] = useState(urlPromoCode)
   const [promoDiscount, setPromoDiscount] = useState<any>(null)
+  const hasAppliedPromo = Boolean(promoDiscount || (promoCode && promoCode.trim()))
+  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam && !hasAppliedPromo
 
   useEffect(() => {
     fetchPlans()
@@ -236,6 +237,9 @@ function OrderContent() {
       const res = await response.json()
       if (response.ok && res.valid) {
         setPromoDiscount(res.discount)
+      } else {
+        setPromoDiscount(null)
+        setPromoCode('')
       }
     } catch (e) {
       console.error('Promo validation error:', e)
