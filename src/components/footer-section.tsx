@@ -50,6 +50,7 @@ export function FooterSection() {
     ],
     community: [
       { name: t('links.tutorials'), href: `/${locale}/tutorials` },
+      { name: 'Nano Banana 3 Blog', href: `/${locale}/blog/nano-banana-3-for-architecture` },
       { name: t('links.press'), href: '#press' },
       { name: t('links.reviews'), href: '#reviews' },
       { name: t('links.instagram'), href: '#instagram' },

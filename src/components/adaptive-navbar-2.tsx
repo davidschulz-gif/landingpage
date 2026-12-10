@@ -296,6 +296,14 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
             icon: Play,
           },
           {
+            title: 'Nano Banana 3 Blog',
+            description: locale === 'de'
+              ? 'KI-Architekturvisualisierung mit Nano Banana 3 & Speckle 3D'
+              : 'AI architectural visualization with Nano Banana 3 & Speckle 3D',
+            link: '/blog/nano-banana-3-for-architecture',
+            icon: Sparkles,
+          },
+          {
             title: tNav('community.press.title'),
             description: tNav('community.press.description'),
             link: '/#press',
@@ -386,6 +394,10 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
       {
         name: 'TUTORIALS',
         link: '/tutorials',
+      },
+      {
+        name: 'NANO BANANA 3',
+        link: '/blog/nano-banana-3-for-architecture',
       },
     ]
   }
