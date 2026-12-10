@@ -27,6 +27,8 @@ export default function OrderPage() {
 
   const planParam = searchParams.get('plan') || 'pro'
   const billingParam = searchParams.get('billing') || 'monthly'
+  const rawSeatsParam = Number(searchParams.get('seats') || 0)
+  const seatsParam = rawSeatsParam > 0 ? rawSeatsParam : (planParam.toUpperCase() === 'TEAM' ? 10 : planParam.toUpperCase() === 'PRO' ? 2 : 1)
   const urlPromoCode = searchParams.get('promoCode') || ''
 
   const planId = `${planParam.toLowerCase()}-${billingParam.toLowerCase()}`
@@ -115,14 +117,16 @@ export default function OrderPage() {
   // Resolve stripe price ID once plans are loaded
   useEffect(() => {
     if (plans.length > 0) {
-      const targetPlan = plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase())
+      const targetPlan =
+        plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase() && Number(p.seats || 1) === seatsParam) ||
+        plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase())
       if (targetPlan) {
         const stripePrices = targetPlan.stripePrices || {}
         const mappedPriceId = billingParam.toLowerCase() === 'yearly' ? stripePrices.YEARLY : stripePrices.MONTHLY
         setStripePriceId(mappedPriceId || '')
       }
     }
-  }, [plans, planParam, billingParam])
+  }, [plans, planParam, billingParam, seatsParam])
 
   // Validate URL promo code if present
   useEffect(() => {
@@ -283,6 +287,7 @@ export default function OrderPage() {
         email: userEmail.trim(),
         planType: planParam.toUpperCase(),
         billingCycle: billingParam.toUpperCase(),
+        seats: seatsParam,
         isEducational: false,
         promoCode: promoDiscount ? promoCode.trim() : null,
         currency: planCurrency,

@@ -43,6 +43,8 @@ function OrderContent() {
 
   const planParam = searchParams.get('plan') || 'pro'
   const billingParam = searchParams.get('billing') || 'monthly'
+  const rawSeatsParam = Number(searchParams.get('seats') || 0)
+  const seatsParam = rawSeatsParam > 0 ? rawSeatsParam : (planParam.toUpperCase() === 'TEAM' ? 10 : planParam.toUpperCase() === 'PRO' ? 2 : 1)
   const urlPromoCode = searchParams.get('promoCode') || ''
   const isEducationalParam = searchParams.get('isEducational') === 'true'
   const isAgentParam = searchParams.get('isAgent') === 'true' || searchParams.get('view') === 'agent' || searchParams.get('viewMode') === 'agent'
@@ -81,6 +83,7 @@ function OrderContent() {
 
   // Plan Prices & Stripe IDs
   const [plans, setPlans] = useState<any[]>([])
+  const [selectedPlanMeta, setSelectedPlanMeta] = useState<any>(null)
   const [stripePriceId, setStripePriceId] = useState('')
   const [isVat, setIsVat] = useState(true)
   const [locationContinent, setLocationContinent] = useState<string | null>(null)
@@ -189,14 +192,17 @@ function OrderContent() {
   // Resolve stripe price ID once plans are loaded
   useEffect(() => {
     if (plans.length > 0) {
-      const targetPlan = plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase())
+      const targetPlan =
+        plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase() && Number(p.seats || 1) === seatsParam) ||
+        plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase())
       if (targetPlan) {
+        setSelectedPlanMeta(targetPlan)
         const stripePrices = targetPlan.stripePrices || {}
         const mappedPriceId = billingParam.toLowerCase() === 'yearly' ? stripePrices.YEARLY : stripePrices.MONTHLY
         setStripePriceId(mappedPriceId || '')
       }
     }
-  }, [plans, planParam, billingParam])
+  }, [plans, planParam, billingParam, seatsParam])
 
   // Validate URL promo code or active coupon from localStorage
   useEffect(() => {
@@ -265,6 +271,7 @@ function OrderContent() {
           isEducational: isEducationalParam,
           plan: planParam,
           billing: billingParam,
+          seats: seatsParam,
           language: locale
         }),
       })
@@ -388,6 +395,7 @@ function OrderContent() {
         email: emailToUse,
         planType: planParam.toUpperCase(),
         billingCycle: billingParam.toUpperCase(),
+        seats: seatsParam,
         isEducational: isEducationalParam,
         isFloorPlan: isFloorPlanParam,
         isAgent: isAgentParam,
@@ -519,19 +527,40 @@ function OrderContent() {
                     <div className="space-y-4 text-sm text-gray-700">
                       <div>
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.product}</span>
-                        <span className="font-bold text-base">{data.offer}</span>
+                        <span className="font-bold text-base">
+                          {selectedPlanMeta && Number(selectedPlanMeta.seats || 1) > 1
+                            ? `Typus AI ${selectedPlanMeta.planType} (${selectedPlanMeta.seats} ${locale === 'de' ? 'Zugänge' : 'Seats'})`
+                            : data.offer}
+                        </span>
                       </div>
                       <div>
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.price}</span>
-                        <span className="font-bold text-lg text-black">{data.pricingMain}</span>
+                        <span className="font-bold text-lg text-black">
+                          {selectedPlanMeta && Number(selectedPlanMeta.seats || 1) > 1
+                            ? (() => {
+                                const isYr = billingParam.toLowerCase() === 'yearly';
+                                const cents = isYr ? selectedPlanMeta.prices?.yearly : selectedPlanMeta.prices?.monthly;
+                                const total = cents ? cents / 100 : null;
+                                const sym = planCurrency === 'eur' ? '€' : '$';
+                                if (!total) return data.pricingMain;
+                                return isYr
+                                  ? `${sym}${total.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} / ${locale === 'de' ? 'Jahr (Jährlich abgerechnet)' : 'year (Billed yearly)'}`
+                                  : `${sym}${total.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} / ${locale === 'de' ? 'Monat (Monatlich abgerechnet)' : 'month (Billed monthly)'}`;
+                              })()
+                            : data.pricingMain}
+                        </span>
                         <ul className="text-xs text-gray-600 mt-1 space-y-1 list-disc pl-4">
                           {data.pricingList.map((item, idx) => <li key={idx}>{item}</li>)}
                         </ul>
                       </div>
-                      {data.includedCreditsMain && (
+                      {(selectedPlanMeta?.credits || data.includedCreditsMain) && (
                         <div>
                           <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.credits}</span>
-                          <span className="font-semibold">{data.includedCreditsMain}</span>
+                          <span className="font-semibold">
+                            {selectedPlanMeta?.credits
+                              ? `${selectedPlanMeta.credits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} Credits / ${locale === 'de' ? 'Monat' : 'month'}`
+                              : data.includedCreditsMain}
+                          </span>
                         </div>
                       )}
                       <div>
@@ -544,18 +573,21 @@ function OrderContent() {
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.paymentMethod}</span>
                         <span className="font-semibold">{tPreview.stripePayment}</span>
                       </div>
-                      {isEligibleForTrial && (
+                      {isEligibleForTrial && (() => {
+                        const trialDays = billingParam.toLowerCase() === 'yearly' ? 7 : 3;
+                        return (
                         <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-xl">
                           <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs sm:text-sm uppercase tracking-wide">
                             <Check className="w-4 h-4 text-emerald-600 stroke-[3] shrink-0" />
-                            <span>{locale === 'de' ? '3 Tage kostenlose Testphase inklusive' : '3-Day Free Trial Included'}</span>
+                            <span>{locale === 'de' ? `${trialDays} Tage kostenlose Testphase inklusive` : `${trialDays}-Day Free Trial Included`}</span>
                           </div>
                           <div className="mt-2 text-xs text-emerald-800 space-y-1">
                             <p><strong>{locale === 'de' ? 'Heute fällig:' : 'Due today:'}</strong> {locale === 'de' ? '0,00 €' : '€0.00'}</p>
-                            <p>{locale === 'de' ? 'Die reguläre Abbuchung erfolgt erst nach Ablauf der 3 Tage. Sie können jederzeit vor Ablauf der Testphase ohne Kosten kündigen.' : 'Regular billing begins only after the 3-day trial expires. You can cancel anytime during the trial with no charges.'}</p>
+                            <p>{locale === 'de' ? `Die reguläre Abbuchung erfolgt erst nach Ablauf der ${trialDays} Tage. Sie können jederzeit vor Ablauf der Testphase ohne Kosten kündigen.` : `Regular billing begins only after the ${trialDays}-day trial expires. You can cancel anytime during the trial with no charges.`}</p>
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -575,7 +607,7 @@ function OrderContent() {
                     className="w-full sm:w-auto px-12 py-5 text-sm bg-transparent border border-[#e5e7eb] text-black uppercase tracking-widest rounded hover:bg-black/5 transition-all flex items-center justify-center hover:-translate-y-1 disabled:bg-gray-100 disabled:text-gray-400 disabled:border-[#e5e7eb] disabled:cursor-not-allowed"
                     style={{ fontFamily: 'Arial' }}
                   >
-                    {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : (isEligibleForTrial ? (locale === 'de' ? '3 Tage kostenlos testen & zahlen' : 'Start 3-Day Free Trial & Pay') : tPreview.confirmAndPay)}
+                    {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : (isEligibleForTrial ? (billingParam.toLowerCase() === 'yearly' ? (locale === 'de' ? '7 Tage kostenlos testen & zahlen' : 'Start 7-Day Free Trial & Pay') : (locale === 'de' ? '3 Tage kostenlos testen & zahlen' : 'Start 3-Day Free Trial & Pay')) : tPreview.confirmAndPay)}
                   </button>
                 </div>
               </div>
@@ -595,7 +627,7 @@ function OrderContent() {
                   {isEligibleForTrial && (
                     <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-full uppercase tracking-wider">
                       <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />
-                      <span>{locale === 'de' ? 'Inklusive 3 Tage kostenloser Testphase (Heute: 0,00 €)' : 'Includes 3-Day Free Trial (Today: €0.00)'}</span>
+                      <span>{billingParam.toLowerCase() === 'yearly' ? (locale === 'de' ? 'Inklusive 7 Tage kostenloser Testphase (Heute: 0,00 €)' : 'Includes 7-Day Free Trial (Today: €0.00)') : (locale === 'de' ? 'Inklusive 3 Tage kostenloser Testphase (Heute: 0,00 €)' : 'Includes 3-Day Free Trial (Today: €0.00)')}</span>
                     </div>
                   )}
                   <ul className="space-y-2 mb-4">

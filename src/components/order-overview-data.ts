@@ -968,14 +968,14 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
       pricingTitle: isDe ? 'Vergütung' : 'Remuneration',
       pricingMain: isDe ? '€119,17 / Monat' : '€119.17 / month',
       pricingList: isDe ? [
-          'Inklusive 3 Tage kostenloser Testphase (Heute: 0,00 €)',
+          'Inklusive 7 Tage kostenloser Testphase (Heute: 0,00 €)',
         'Jährliche Abrechnung: €1.430 / Jahr',
         'Regulärer Monatspreis: €149 / Monat (jährlich rabattiert)',
         'Ersparnis: ca. 20 % (€358 pro Jahr)',
         'Zuzüglich 19 % gesetzlicher Umsatzsteuer',
         'Mindestvertragslaufzeit: 12 Monate'
       ] : [
-          'Includes 3-day free trial (Today: €0.00)',
+          'Includes 7-day free trial (Today: €0.00)',
         'Annual billing: €1,430 / year',
         'Regular monthly price: €149 / month (annual discount)',
         'Savings: approx. 20% (€358 per year)',
@@ -1131,7 +1131,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
         'Knowledge of and consent to the Terms and Conditions'
       ],
       agbLink: agbLink,
-      finishOrderTitle: isDe ? '3 Tage kostenlos testen & bestellen' : 'Start 3-Day Free Trial & Order',
+      finishOrderTitle: isDe ? '7 Tage kostenlos testen & bestellen' : 'Start 7-Day Free Trial & Order',
       checkboxes: [
         isDe ? 'Abschluss eines kostenpflichtigen SaaS-Abonnements (PRO)' : 'Conclusion of a paid SaaS subscription (PRO)',
         isDe ? 'Mindestvertragslaufzeit von 12 Monaten' : 'Minimum contract term of 12 months',
@@ -1324,7 +1324,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
       pricingTitle: isDe ? 'Vergütung' : 'Remuneration',
       pricingMain: isDe ? '€239,17 / Monat (jährlich abgerechnet)' : '€239.17 / month (billed annually)',
       pricingList: isDe ? [
-          'Inklusive 3 Tage kostenloser Testphase (Heute: 0,00 €)',
+          'Inklusive 7 Tage kostenloser Testphase (Heute: 0,00 €)',
         '€2.870 / Jahr Gesamtbetrag',
         'Regulärer Monatspreis: €299 (monatliche Alternative)',
         'Ersparnis: ca. 20 % (€718 pro Jahr)',
@@ -1332,7 +1332,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
         'Mindestvertragslaufzeit: 12 Monate',
         'Abrechnung erfolgt jährlich im Voraus'
       ] : [
-          'Includes 3-day free trial (Today: €0.00)',
+          'Includes 7-day free trial (Today: €0.00)',
         '€2,870 / year total amount',
         'Regular monthly price: €299 (monthly alternative)',
         'Savings: approx. 20% (€718 per year)',
@@ -1493,7 +1493,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
       agbDesc: isDe ? 'Mit Abschluss der Bestellung erklärt der Kunde:' : 'By completing the order, the customer declares:',
       agbList: null,
       agbLink: agbLink,
-      finishOrderTitle: isDe ? '3 Tage kostenlos testen & bestellen' : 'Start 3-Day Free Trial & Order',
+      finishOrderTitle: isDe ? '7 Tage kostenlos testen & bestellen' : 'Start 7-Day Free Trial & Order',
       checkboxes: [
         isDe ? 'Abschluss eines kostenpflichtigen SaaS-Abonnements (TEAM)' : 'Conclusion of a paid SaaS subscription (TEAM)',
         isDe ? 'Kenntnis der jährlichen Abrechnung und Mindestlaufzeit' : 'Knowledge of the annual billing and minimum term',
@@ -1692,7 +1692,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
       pricingTitle: isDe ? 'Vergütung' : 'Remuneration',
       pricingMain: isDe ? '€46,40 / Monat (jährlich abgerechnet)' : '€46.40 / month (billed annually)',
       pricingList: isDe ? [
-          'Inklusive 3 Tage kostenloser Testphase (Heute: 0,00 €)',
+          'Inklusive 7 Tage kostenloser Testphase (Heute: 0,00 €)',
         '€556,80 / Jahr Gesamtbetrag',
         'Regulärer Monatspreis: €59 (monatliche Alternative)',
         'Ersparnis: ca. 21 % (€151,20 pro Jahr)',
@@ -1700,7 +1700,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
         'Mindestvertragslaufzeit: 12 Monate',
         'Abrechnung erfolgt jährlich im Voraus'
       ] : [
-          'Includes 3-day free trial (Today: €0.00)',
+          'Includes 7-day free trial (Today: €0.00)',
         '€556.80 / year total amount',
         'Regular monthly price: €59 (monthly alternative)',
         'Savings: approx. 21% (€151.20 per year)',
@@ -1861,7 +1861,7 @@ export function getOrderPageData(planId: string, locale: string, isEducational: 
       agbDesc: isDe ? 'Mit der Bestellung bestätigen Sie:' : 'By ordering, you confirm:',
       agbList: null,
       agbLink: agbLink,
-      finishOrderTitle: isDe ? '3 Tage kostenlos testen & bestellen' : 'Start 3-Day Free Trial & Order',
+      finishOrderTitle: isDe ? '7 Tage kostenlos testen & bestellen' : 'Start 7-Day Free Trial & Order',
       checkboxes: [
         isDe ? 'Ich schließe ein kostenpflichtiges Abonnement über 556,80 € / Jahr ab' : 'I am taking out a paid subscription for €556.80 / year',
         isDe ? 'Ich akzeptiere die Mindestvertragslaufzeit von 12 Monaten' : 'I accept the minimum contract term of 12 months',

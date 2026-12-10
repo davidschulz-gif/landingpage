@@ -337,7 +337,8 @@ export function ManyChatPricingSection({
   const containerRef = useRef<HTMLDivElement>(null)
   const [isYearly, setIsYearly] = useState(true)
   const [profBillingCycle, setProfBillingCycle] = useState<'yearly'>('yearly')
-  const locale = useLocale();
+  const [proSeats, setProSeats] = useState<2 | 4 | 6>(2)
+  const locale = useLocale()
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
 
   useEffect(() => {
@@ -515,6 +516,10 @@ export function ManyChatPricingSection({
           const isFP = resData.isFloorPlan ?? false
           const isAgent = resData.isAgent ?? false
           const is3D = resData.is3D ?? false
+          const seats = Number(
+            resData.seats ||
+              (planType === 'TEAM' ? 10 : (planType === 'PRO' && !isEdu && !isFP && !isAgent && !is3D ? 2 : 1))
+          )
 
           // Find the price ID from fetched plans (will be set once plans load)
           // We set the plan info now; priceId will be filled in after plans load
@@ -522,6 +527,8 @@ export function ManyChatPricingSection({
             planType,
             billingCycle,
             priceId: null,
+            seats,
+            eligiblePromoCode: resData.promoCode || null,
             isEducational: isEdu,
             isFloorPlan: isFP,
             isAgent: isAgent,
@@ -813,6 +820,7 @@ export function ManyChatPricingSection({
       planType: plan.planType,
       billingCycle: plan.billingCycle || (isEdu ? (isYearly ? 'YEARLY' : 'MONTHLY') : 'YEARLY'),
       priceId: priceInfo.stripePriceId,
+      seats: plan.seats || priceInfo?.seatsCount || 1,
       isEducational: isEdu,
       isFloorPlan: plan.isFloorPlan ? true : false,
       isAgent: plan.isAgent ? true : false,
@@ -863,6 +871,8 @@ export function ManyChatPricingSection({
           is3D: selectedPlanForModal.is3D ? true : false,
           plan: selectedPlanForModal.planType?.toLowerCase(),
           billing: selectedPlanForModal.billingCycle?.toLowerCase(),
+          seats: selectedPlanForModal.seats || 1,
+          promoCode: selectedPlanForModal.eligiblePromoCode || null,
           language: locale,
         }),
       })
@@ -1058,6 +1068,7 @@ export function ManyChatPricingSection({
           isFloorPlan: activePlan.isFloorPlan ? true : false,
           isAgent: activePlan.isAgent ? true : false,
           is3D: activePlan.is3D ? true : false,
+          seats: activePlan.seats || 1,
           promoCode: activePlan.eligiblePromoCode || null,
           currency: planCurrency,
           cancelUrl: window.location.href,
@@ -1090,18 +1101,21 @@ export function ManyChatPricingSection({
     }
   }
 
-  // Helper to find fetched plan data
-  const findFetchedPlan = (planType: string, isEdu: boolean) => {
+  // Helper to find fetched plan data (supports multi-seat variants via seats)
+  const findFetchedPlan = (planType: string, isEdu: boolean, seats?: number) => {
     const source = isEdu ? educationalPlans : plans
-    return source?.find((p: any) => p.planType === planType)
+    if (!source) return undefined
+    if (seats) {
+      const exact = source.find((p: any) => p.planType === planType && Number(p.seats || 1) === seats)
+      if (exact) return exact
+    }
+    return source.find((p: any) => p.planType === planType)
   }
 
-  // Get translated Professional plans
+  // Get translated Professional plans with seat-based PRO (2/4/6) & TEAM (10)
   const getProfessionalPlans = () => {
-    // We display all 4 plans: SOLO, PRO, TEAM, and ENTERPRISE.
-    const soloFetchedData = findFetchedPlan('SOLO', false) as any
-    const proFetchedData = findFetchedPlan('PRO', false)
-    const businessFetchedData = findFetchedPlan('TEAM', false)
+    const proFetchedData = findFetchedPlan('PRO', false, proSeats)
+    const businessFetchedData = findFetchedPlan('TEAM', false, 10)
     
     const mapFeatureText = (f: any) => {
       if (typeof f === 'string') return f;
@@ -1169,35 +1183,90 @@ export function ManyChatPricingSection({
     //   billingCycle: profBillingCycle
     // }
 
-    // Pro
+    const proTierMap: Record<2 | 4 | 6, { monthlyTotal: number; yearlyTotal: number; credits: number; agentCredits: number }> = {
+      2: { monthlyTotal: 99, yearlyTotal: 891, credits: 2000, agentCredits: 1000 },
+      4: { monthlyTotal: 149, yearlyTotal: 1416, credits: 4000, agentCredits: 2000 },
+      6: { monthlyTotal: 177, yearlyTotal: 1584, credits: 6000, agentCredits: 3000 },
+    }
+    const activeProTier = proTierMap[proSeats]
+
+    // Pro (2, 4, or 6 seats)
     const baseProPlan = professionalPlans.find(p => p.id === 'pro') || professionalPlans[2]
     const proPlan = {
-      ...baseProPlan, 
+      ...baseProPlan,
       name: 'PRO',
+      seats: proSeats,
+      monthlyPrice: { eur: `€${activeProTier.monthlyTotal}`, usd: `${activeProTier.monthlyTotal}` },
+      yearlyPrice: { eur: `€${activeProTier.yearlyTotal}`, usd: `${activeProTier.yearlyTotal}` },
       fetchedData: proFetchedData,
       popular: true,
       badgeTextKey: 'mostPopular',
-      features: baseProPlan.features.map(f => ({
-        ...f,
-        text: mapFeatureText(f),
-        hasFeature: typeof f === 'object' ? f.hasFeature : true,
-      })),
+      features: baseProPlan.features.map(f => {
+        if (typeof f === 'object' && f.text.includes('2000 CREDITS')) {
+          return {
+            hasFeature: true,
+            text: `${activeProTier.credits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
+          }
+        }
+        if (typeof f === 'object' && (f.text.includes('1000 DRAFTY AI CREDITS') || f.text.includes('1000 AI AGENT CREDITS'))) {
+          return {
+            hasFeature: true,
+            text: `${activeProTier.agentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
+          }
+        }
+        if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
+          return {
+            hasFeature: true,
+            text: locale === 'de' ? `${proSeats} Zugänge im Team-Workspace` : `${proSeats} Seats • Shared Workspace`,
+          }
+        }
+        return {
+          ...f,
+          text: mapFeatureText(f),
+          hasFeature: typeof f === 'object' ? f.hasFeature : true,
+        }
+      }),
       targetAudience: t('plans.pro.targetAudience'),
       billingCycle: profBillingCycle
     }
 
-    // Business
+    // Team (10 seats)
     const baseBusinessPlan = professionalPlans.find(p => p.id === 'business') || professionalPlans[3]
     const businessPlan = {
       ...baseBusinessPlan,
       name: 'TEAM',
+      seats: 10,
+      monthlyPrice: { eur: '€199', usd: '$199' },
+      yearlyPrice: { eur: '€1788', usd: '$1788' },
+
+
       fetchedData: businessFetchedData,
       badgeTextKey: 'bestOffer',
-      features: baseBusinessPlan.features.map(f => ({
-        ...f,
-        text: mapFeatureText(f),
-        hasFeature: typeof f === 'object' ? f.hasFeature : true,
-      })),
+      features: baseBusinessPlan.features.map(f => {
+        if (typeof f === 'object' && f.text.includes('10000 CREDITS')) {
+          return {
+            hasFeature: true,
+            text: `${(10000).toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
+          }
+        }
+        if (typeof f === 'object' && (f.text.includes('5000 DRAFTY AI CREDITS') || f.text.includes('5000 AI AGENT CREDITS'))) {
+          return {
+            hasFeature: true,
+            text: `${(5000).toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
+          }
+        }
+        if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
+          return {
+            hasFeature: true,
+            text: locale === 'de' ? '10 Zugänge im Team-Workspace' : '10 Seats • Shared Workspace',
+          }
+        }
+        return {
+          ...f,
+          text: mapFeatureText(f),
+          hasFeature: typeof f === 'object' ? f.hasFeature : true,
+        }
+      }),
       targetAudience: t('plans.business.targetAudience'),
       billingCycle: profBillingCycle
     }
@@ -1316,7 +1385,12 @@ export function ManyChatPricingSection({
     const source = selectedPlanForModal.isEducational ? educationalPlans : plans
     if (!source) return
 
-    const targetPlan = source.find((p: any) => p.planType === selectedPlanForModal.planType)
+    const targetPlan =
+      source.find(
+        (p: any) =>
+          p.planType === selectedPlanForModal.planType &&
+          (!selectedPlanForModal.seats || Number(p.seats || 1) === Number(selectedPlanForModal.seats))
+      ) || source.find((p: any) => p.planType === selectedPlanForModal.planType)
     if (!targetPlan) return
 
     const stripePrices = targetPlan.stripePrices || {}
@@ -1845,6 +1919,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                     {staticData.description || plan.description}
                   </span>
 
+
                   <div className='mb-3'>
                     <div className='flex items-baseline justify-center gap-1'>
                       <span
@@ -1916,6 +1991,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                       true
                     )}
                   >
+                    {locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test'}
                     {locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test'}
                   </button>
                 </div>
@@ -2067,7 +2143,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                   {isYearlyMode && (
                     <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
                       <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
-                      <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
+                      <span>{locale === 'de' ? '7 Tage kostenlos testen' : '7-Day Free Trial'}</span>
                     </div>
                   )}
 
@@ -2093,7 +2169,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                       </div>
                       {isYearlyMode && (
                         <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
-                          {locale === 'de' ? '3 Tage 0,00 €, danach regulär abrechnen' : '3 days €0.00, then regular billing'}
+                          {locale === 'de' ? '7 Tage 0,00 €, danach regulär abrechnen' : '7 days €0.00, then regular billing'}
                         </div>
                       )}
                     </div>
@@ -2149,7 +2225,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                     )}
                   >
                     {isYearlyMode
-                      ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial')
+                      ? (locale === 'de' ? '7 Tage kostenlos testen' : 'Start 7-Day Free Trial')
                       : (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test')}
                   </button>
                 </div>
@@ -2298,12 +2374,14 @@ const threeDStaticData: Record<string, { description: string; features: string[]
           </div>
         </div>
 
+          {profBillingCycle === 'yearly' && (
           <div className="flex justify-center mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide shadow-xs">
               <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
-              <span>{locale === 'de' ? '3 Tage kostenlos testen – Für alle Pläne inklusive. Jederzeit kündbar.' : '3-day free trial – Included for all plans. Cancel anytime.'}</span>
+              <span>{locale === 'de' ? '7 Tage kostenlos testen – Für alle Pläne inklusive. Jederzeit kündbar.' : '7-day free trial – Included for all plans. Cancel anytime.'}</span>
             </div>
           </div>
+          )}
           <div className={`w-full ${currentProfPlans.length === 2 ? 'max-w-[1040px]' : 'max-w-[1400px]'} mx-auto px-4 mb-4`}>
             <div className={`grid grid-cols-1 ${currentProfPlans.length === 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-3 lg:grid-cols-4'} justify-center items-stretch gap-4`}>
               {currentProfPlans
@@ -2319,7 +2397,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                     </div>
                   )}
                   <PricingCard
-                    plan={plan as PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly' }}
+                    plan={plan as PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly'; seats?: number }}
                     isYearly={profBillingCycle === 'yearly'}
                     isProfessional={true}
                     isEurope={planCurrency === 'eur'}
@@ -2327,6 +2405,9 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                     onSubscribe={(plan, priceInfo, isEligible) => handleSubscribe(plan, priceInfo, false, isEligible)}
                     promoDiscount={profPromoDiscount}
                     isVat={isVat}
+                    selectedSeats={(plan as any).planType === 'PRO' ? proSeats : undefined}
+                    onSelectSeats={(plan as any).planType === 'PRO' ? setProSeats : undefined}
+
                   />
                 </div>
               ))}
@@ -2738,14 +2819,33 @@ type PlanType = ((typeof professionalPlans)[0] | (typeof educationPlans)[0]) & {
 }
 
 interface PricingCardProps {
-  plan: PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly' }
+  plan: PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly'; seats?: number }
   isYearly: boolean
   isProfessional: boolean
   isEurope: boolean
   currencySymbol: string
-  onSubscribe: (plan: PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly' }, priceInfo: any, isEligibleForPromo?: boolean) => void
+  onSubscribe: (plan: PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly'; seats?: number }, priceInfo: any, isEligibleForPromo?: boolean) => void
   promoDiscount?: any
   isVat?: boolean
+  selectedSeats?: 2 | 4 | 6
+  onSelectSeats?: (seats: 2 | 4 | 6) => void
+
+}
+
+const formatSeatAmount = (val: number, symbol: string) => {
+  const rounded3 = Math.round(val * 1000) / 1000
+  if (Math.round(rounded3 * 100) !== Math.round(rounded3 * 1000) / 10) {
+    return `${symbol}${rounded3.toFixed(3)}`
+  }
+  return `${symbol}${rounded3.toFixed(2)}`
+}
+
+const formatTotalAmount = (val: number, symbol: string, locale: string) => {
+  const isWhole = Math.abs(val - Math.round(val)) < 0.001
+  const formatted = isWhole
+    ? Math.round(val).toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')
+    : val.toFixed(2)
+  return `${symbol}${formatted}`
 }
 
 function PricingCard({
@@ -2757,9 +2857,14 @@ function PricingCard({
   onSubscribe,
   promoDiscount,
   isVat = true,
+  selectedSeats,
+  onSelectSeats,
 }: PricingCardProps) {
   const t = useTranslations('Pricing')
   const locale = useLocale()
+  const isCardYearly = isProfessional
+    ? ((plan as any).billingCycle ? (plan as any).billingCycle === 'yearly' : isYearly)
+    : isYearly
 
   // For professional plans, show pricing based on plan and billing cycle
   const getPriceDisplay = () => {
@@ -2811,11 +2916,20 @@ function PricingCard({
           mPriceVal = parseFloat(fallbackMPrice?.replace(/[^0-9.]/g, '') || '0')
         }
 
+        const seatsCount = Number(profPlan.seats || fetchedData?.seats || 1)
+        const isMultiSeat = seatsCount > 1
+
         if (billingCycle === 'monthly') {
           monthsCount = 1
           cyclePriceVal = mPriceVal
-          mainPrice = `${currencySymbol}${mPriceVal}`
-          billingInfo = t('billedMonthly')
+          mainPrice = isMultiSeat
+            ? formatSeatAmount(cyclePriceVal / seatsCount, currencySymbol)
+            : `${currencySymbol}${mPriceVal}`
+          billingInfo = isMultiSeat
+            ? (locale === 'de'
+                ? `Gesamt: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / Monat • Monatlich abgerechnet`
+                : `Total: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / month • Billed monthly`)
+            : t('billedMonthly')
           stripePriceId = (fetchedData ? fetchedData.stripePrices?.MONTHLY : profPlan.discount?.monthly?.stripePriceId) || ''
         } else if (billingCycle === 'threeMonthly') {
           monthsCount = 3
@@ -2827,8 +2941,8 @@ function PricingCard({
             cyclePriceVal = parseFloat(fallbackCyclePrice?.replace(/[^0-9.]/g, '') || '0')
             stripePriceId = profPlan.discount?.threeMonthly?.stripePriceId || ''
           }
-          mainPrice = `${currencySymbol}${Math.round((cyclePriceVal / 3) * 100) / 100}`
-          billingInfo = `${currencySymbol}${cyclePriceVal} ${t('billedEvery3Months')}`
+          mainPrice = formatSeatAmount(cyclePriceVal / (3 * seatsCount), currencySymbol)
+          billingInfo = `${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} ${t('billedEvery3Months')}`
         } else if (billingCycle === 'sixMonthly') {
           monthsCount = 6
           if (fetchedData && fetchedData.prices?.sixMonthly) {
@@ -2841,8 +2955,8 @@ function PricingCard({
             cyclePriceVal = parseFloat(fallbackCyclePrice?.replace(/[^0-9.]/g, '') || '0')
             stripePriceId = profPlan.discount?.sixMonthly?.stripePriceId || ''
           }
-          mainPrice = `${currencySymbol}${Math.round((cyclePriceVal / 6) * 100) / 100}`
-          billingInfo = `${currencySymbol}${cyclePriceVal} ${t('billedEvery6Months')}`
+          mainPrice = formatSeatAmount(cyclePriceVal / (6 * seatsCount), currencySymbol)
+          billingInfo = `${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} ${t('billedEvery6Months')}`
         } else {
           // yearly
           monthsCount = 12
@@ -2859,13 +2973,19 @@ function PricingCard({
             cyclePriceVal = parseFloat(fallbackCyclePrice?.replace(/[^0-9.]/g, '') || '0')
             stripePriceId = profPlan.discount?.yearly?.stripePriceId || ''
           }
-          mainPrice = `${currencySymbol}${Math.round((cyclePriceVal / 12) * 100) / 100}`
-          billingInfo = `${t('billedYearly')} (${currencySymbol}${cyclePriceVal}/year)`
+          mainPrice = isMultiSeat
+            ? formatSeatAmount(cyclePriceVal / (12 * seatsCount), currencySymbol)
+            : `${currencySymbol}${Math.round((cyclePriceVal / 12) * 100) / 100}`
+          billingInfo = isMultiSeat
+            ? (locale === 'de'
+                ? `Gesamt: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / Jahr • Jährlich abgerechnet`
+                : `Total: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / year • Billed yearly`)
+            : (locale === 'de'
+                ? `Gesamt: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / Jahr • Jährlich abgerechnet`
+                : `Total: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / year • Billed yearly`)
         }
 
         let originalCycleVal = mPriceVal * monthsCount
-        
-        // If it's a yearly plan and we have the true base price from the backend, use it!
         if (billingCycle === 'yearly' && fetchedData && fetchedData.originalPrices?.yearly) {
           originalCycleVal = fetchedData.originalPrices.yearly / 100
         }
@@ -2875,20 +2995,21 @@ function PricingCard({
           const discountPercentVal = Math.round((saveAmountVal / originalCycleVal) * 100)
 
           discount = {
-            originalCycle: `${currencySymbol}${originalCycleVal % 1 === 0 ? originalCycleVal : originalCycleVal.toFixed(2)}`,
+            originalCycle: formatTotalAmount(originalCycleVal, currencySymbol, locale),
             discountPercent: discountPercentVal,
-            saveAmount: `${currencySymbol}${saveAmountVal % 1 === 0 ? saveAmountVal : saveAmountVal.toFixed(2)}`,
+            saveAmount: formatTotalAmount(saveAmountVal, currencySymbol, locale),
             periodDiscountPercent: discountPercentVal,
-            periodSaveAmount: `${currencySymbol}${saveAmountVal % 1 === 0 ? saveAmountVal : saveAmountVal.toFixed(2)}`,
+            periodSaveAmount: formatTotalAmount(saveAmountVal, currencySymbol, locale),
             bestDeal: billingCycle === 'yearly' && profPlan.planType === 'TEAM',
           }
 
           if (billingCycle === 'yearly') {
-            const baseVal = (fetchedData && fetchedData.originalPrices?.yearly)
+            const basePerSeatVal = ((fetchedData && fetchedData.originalPrices?.yearly)
               ? (fetchedData.originalPrices.yearly / 100) / 12
-              : mPriceVal;
-            if (baseVal > (cyclePriceVal / 12)) {
-              (discount as any).originalPrice = `${currencySymbol}${baseVal % 1 === 0 ? baseVal : baseVal.toFixed(2)}`;
+              : mPriceVal) / seatsCount;
+            const currentPerSeatVal = (cyclePriceVal / 12) / seatsCount;
+            if (basePerSeatVal > currentPerSeatVal + 0.001) {
+              (discount as any).originalPrice = formatSeatAmount(basePerSeatVal, currencySymbol);
               (discount as any).isYearlyDefault = true;
             }
           }
@@ -2896,10 +3017,13 @@ function PricingCard({
 
         return {
           mainPrice: mainPrice,
-          period: '/month',
+          period: isMultiSeat
+            ? (locale === 'de' ? '/ Zugang / Monat' : '/ seat / month')
+            : '/month',
           billingInfo: billingInfo,
           discount: discount,
           stripePriceId,
+          seatsCount,
         }
       }
 
@@ -3127,15 +3251,48 @@ function PricingCard({
         </div>
         
         {(plan as any).targetAudience && (
-          <span className='text-[12px] font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-3 inline-block'>
+          <span className='text-[12px] font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-2.5 inline-block'>
             {(plan as any).targetAudience}
           </span>
         )}
 
-        {hasTrial && (
+        {/* Seat count selector (PRO 2/4/6) or badge (TEAM 10) */}
+        {isProfessional && (onSelectSeats || Number((plan as any).seats || 0) > 1) && (
+          <div className='w-full flex flex-col items-center gap-1 mb-3'>
+            {onSelectSeats ? (
+              <div className='inline-flex items-center p-1 bg-neutral-100 border border-neutral-200 rounded-full gap-1'>
+                {([2, 4, 6] as const).map((seatOption) => {
+                  const isActive = (selectedSeats ?? 2) === seatOption;
+
+                  return (
+                    <button
+                      key={seatOption}
+                      type='button'
+                      onClick={() => onSelectSeats(seatOption)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-black text-white shadow-xs'
+                          : 'text-neutral-600 hover:text-black hover:bg-white/70'
+                      }`}
+                      style={{ fontFamily: 'Arial' }}
+                    >
+                      {seatOption} {locale === 'de' ? 'Zugänge' : 'Seats'}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <span className='inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-600/30' style={{ fontFamily: 'Arial' }}>
+                {(plan as any).seats} {locale === 'de' ? 'Zugänge inklusive' : 'Seats included'}
+              </span>
+            )}
+          </div>
+        )}
+
+        {plan.planType !== 'TEST' && plan.id !== 'enterprise' && isCardYearly && (
           <div className='inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 shadow-xs' style={{ fontFamily: 'Arial' }}>
             <Check className='w-3.5 h-3.5 text-emerald-600 shrink-0 stroke-[3]' />
-            <span>{locale === 'de' ? '3 Tage kostenlos testen' : '3-Day Free Trial'}</span>
+            <span>{locale === 'de' ? '7 Tage kostenlos testen' : '7-Day Free Trial'}</span>
           </div>
         )}
 
@@ -3184,6 +3341,11 @@ function PricingCard({
               </div>
             )}
           </div>
+          {isProfessional && Number((plan as any).seats || 0) > 1 && priceInfo.mainPrice !== t('enterpriseCustom') && (
+            <div className='text-[11px] font-medium text-neutral-500 mt-1 text-center' style={{ fontFamily: 'Arial' }}>
+              {locale === 'de' ? 'Preis pro Zugang' : 'Price per seat'}
+            </div>
+          )}
 
           <div className='space-y-1 text-[11px] text-gray-500 mt-3 text-center'>
             <div style={{ fontFamily: 'Arial' }}>
@@ -3202,6 +3364,7 @@ function PricingCard({
             {hasTrial && (
               <div className='text-emerald-600 font-bold text-xs mt-1 text-center' style={{ fontFamily: 'Arial' }}>
                 {(() => {
+                  const trialDays = String(activeCycle).toLowerCase() === 'yearly' ? 7 : 3;
                   if (locale === 'de') {
                     const cycleLabel =
                       activeCycle === 'yearly'
@@ -3211,7 +3374,7 @@ function PricingCard({
                           : activeCycle === 'threeMonthly'
                             ? '3-Monats-Abo'
                             : 'Monatsabo';
-                    return `3 Tage 0,00 €, danach ${cycleLabel}`;
+                    return `${trialDays} Tage 0,00 €, danach ${cycleLabel}`;
                   }
                   const cycleLabel =
                     activeCycle === 'yearly'
@@ -3221,7 +3384,7 @@ function PricingCard({
                         : activeCycle === 'threeMonthly'
                           ? '3-monthly'
                           : 'monthly';
-                  return `3 days ${currencySymbol}0.00, then ${cycleLabel}`;
+                  return `${trialDays} days ${currencySymbol}0.00, then ${cycleLabel}`;
                 })()}
               </div>
             )}
@@ -3292,7 +3455,7 @@ function PricingCard({
             style={{ fontFamily: 'Arial' }}
           >
             {hasTrial
-              ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial')
+              ? (isCardYearly ? (locale === 'de' ? '7 Tage kostenlos testen' : 'Start 7-Day Free Trial') : (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial'))
               : isMonthlyCycle
                 ? (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test')
                 : t('subscribe')}
@@ -3304,7 +3467,7 @@ function PricingCard({
             style={{ fontFamily: 'Arial' }}
           >
             {hasTrial
-              ? (locale === 'de' ? '3 Tage kostenlos testen' : 'Start 3-Day Free Trial')
+              ? (isCardYearly ? (locale === 'de' ? '7 Tage kostenlos testen' : 'Start 7-Day Free Trial') : (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test'))
               : isMonthlyCycle
                 ? (locale === 'de' ? 'Monatstest starten' : 'Start Monthly Test')
                 : t('subscribe')}
