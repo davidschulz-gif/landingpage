@@ -8,6 +8,7 @@ const ROUTES: Array<{
   priority: number
 }> = [
   { path: '', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/blog', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/blog/nano-banana-3-for-architecture', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/3d-view', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/create', changeFrequency: 'weekly', priority: 0.85 },

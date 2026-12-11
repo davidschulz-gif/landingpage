@@ -21,7 +21,6 @@ import {
   Sliders,
   History,
   CheckCircle2,
-  ExternalLink,
 } from 'lucide-react'
 import { NavbarDemo } from '@/components/adaptive-navbar-2'
 import { FooterSection } from '@/components/footer-section'
@@ -29,7 +28,6 @@ import { ToastProvider } from '@/components/providers/toast-provider'
 import { CornerSquares } from '@/components/common/corner-squares'
 import { Compare } from '@/components/ui/compare'
 import { Link } from '@/i18n/navigation'
-import { appUrl } from '@/lib/constants'
 import {
   NANO_BANANA_3_CONTENT,
   type BenefitItem,
@@ -159,8 +157,6 @@ export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
   const content = NANO_BANANA_3_CONTENT[validLocale]
   const resolvedFaqs = faqs && faqs.length > 0 ? faqs : content.faqSection.items
 
-  const tryCreateHref = `${appUrl}/create`
-  const try3DStudioHref = `${appUrl}/speckle/projects`
   const compareConfigs = content.compareSection.tabs
   const activeCompare = compareConfigs[activeCompareTab]
 
@@ -181,7 +177,9 @@ export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
               Typus
             </Link>
             <span>/</span>
-            <span className='text-neutral-500'>Blog</span>
+            <Link href='/blog' className='transition-colors hover:text-black'>
+              Blog
+            </Link>
             <span>/</span>
             <span className='font-medium text-black'>{content.seo.breadcrumbCurrent}</span>
           </nav>
@@ -208,13 +206,13 @@ export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
             </p>
 
             <div className='mt-8 flex flex-wrap items-center justify-center gap-4'>
-              <a
-                href={tryCreateHref}
+              <Link
+                href='/pricing'
                 className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700'
               >
                 <span>{content.hero.primaryCta}</span>
                 <ArrowRight className='h-4 w-4' />
-              </a>
+              </Link>
               <Link
                 href='/3d-view'
                 className='inline-flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-[#f7f5f0] px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-200'
@@ -496,13 +494,13 @@ export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
                     {content.howToSection.browserCardText}
                   </p>
                 </div>
-                <a
-                  href={try3DStudioHref}
+                <Link
+                  href='/pricing'
                   className='mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-50'
                 >
                   <span>{content.howToSection.browserCardCta}</span>
-                  <ExternalLink className='h-3.5 w-3.5' />
-                </a>
+                  <ArrowRight className='h-3.5 w-3.5' />
+                </Link>
               </div>
             </div>
           </div>
@@ -744,19 +742,19 @@ export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
                 {content.finalCta.subtitle}
               </p>
               <div className='mt-8 flex flex-wrap items-center justify-center gap-4'>
-                <a
-                  href={tryCreateHref}
+                <Link
+                  href='/pricing'
                   className='inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500'
                 >
                   <span>{content.finalCta.primaryCta}</span>
                   <ArrowRight className='h-4 w-4' />
-                </a>
-                <a
-                  href={try3DStudioHref}
+                </Link>
+                <Link
+                  href='/pricing'
                   className='inline-flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800'
                 >
                   <span>{content.finalCta.secondaryCta}</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

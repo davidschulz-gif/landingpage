@@ -6,26 +6,20 @@ import { useParams } from 'next/navigation'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { CornerSquares } from './common/corner-squares'
+import { BLOG_ARTICLES, type BlogLocale } from '@/lib/blog-articles'
 
 export function BlogPromoSection() {
     const t = useTranslations('BlogPromo')
     const params = useParams()
-    const locale = params.locale as string
+    const locale = (params.locale as string) || 'de'
+    const lang: BlogLocale = locale === 'de' ? 'de' : 'en'
 
-    const stories = [
-        {
-            href: `/${locale}/ama-awards`,
-            image: "/artical-page/1.jpg",
-            title: t('ama.title'),
-            date: t('ama.date'),
-        },
-        {
-            href: `/${locale}/siegrist`,
-            image: "/siegrist/saint-aubin.jpg",
-            title: t('siegrist.title'),
-            date: t('siegrist.date'),
-        }
-    ]
+    const stories = BLOG_ARTICLES.map((article) => ({
+        href: `/${locale}${article.href}`,
+        image: article.image,
+        title: article.title[lang],
+        date: `${article.date[lang]} · ${article.readTime[lang]}`,
+    }))
 
     return (
         <section className="relative w-full max-w-4xl mx-auto px-4 py-10 md:py-14 space-y-5" id="success-stories">

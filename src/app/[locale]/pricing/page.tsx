@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslations, useLocale } from 'next-intl'
 import dynamic from 'next/dynamic'
 import { useState, useEffect, Suspense } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Check } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { CornerSquares } from '@/components/common/corner-squares'
@@ -69,6 +69,7 @@ function PricingContent() {
     const tHero = useTranslations('Hero')
     const locale = useLocale();
     const searchParams = useSearchParams()
+    const t = useTranslations('Pricing')
     const token = searchParams.get('token')
     const showBillingToggle = false
     const [viewMode, setViewMode] = useState<'app' | 'education' | 'floorplan' | 'agent' | '3d'>('app')
@@ -108,26 +109,6 @@ function PricingContent() {
                     </Link>
                 </div>
 
-                {/* Prominent Hero Testimonial Video Showcase */}
-                <div className='max-w-4xl mx-auto px-4 mt-4 mb-6 relative z-20'>
-                    <TestimonialMontageVideo
-                        badge={locale === 'de' ? 'KUNDENSTIMMEN' : 'WHAT ARCHITECTS SAY'}
-                        title={locale === 'de' ? 'Warum führende Architekten auf Typus setzen' : 'Why Leading Architects Choose Typus'}
-                    />
-                </div>
-
-                {/* Additional Video Section */}
-                <div className='max-w-4xl mx-auto px-4 mb-8 relative z-20'>
-                    <TestimonialMontageVideo
-                        videoUrl="https://typus-ai.s3.eu-central-1.amazonaws.com/landingpage/public/video/Typus_YT_Wer_jetzt_nicht_handelt.mp4"
-                        showBadge={false}
-                        showPlaylistSlider={false}
-                        autoPlay={false}
-                    />
-                </div>
-
-                {/* Architecture Office Logos Slideshow */}
-                <OfficeLogosSlideshow className='relative z-20 mb-2' />
 
                 {/* Only show the tab toggle if there is no token (token auto-selects the plan) */}
                 {!token && (
@@ -218,6 +199,187 @@ function PricingContent() {
                         </motion.div>
                     )}
                 </AnimatePresence>
+
+                  {/* Additional Video Section */}
+                <div className='max-w-4xl mx-auto px-4 mb-8 relative z-20'>
+                    <div className='relative w-full rounded-2xl md:rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-black shadow-2xl'>
+                        <CornerSquares />
+                        <div className='relative aspect-video w-full bg-black'>
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/yfo80BvvjsI"
+                                title="Typus AI Video"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                                loading="lazy"
+                                className="w-full h-full border-0"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Prominent Hero Testimonial Video Showcase */}
+                <div className='max-w-4xl mx-auto px-4 mt-4 mb-6 relative z-20'>
+                    <TestimonialMontageVideo
+                        badge={locale === 'de' ? 'KUNDENSTIMMEN' : 'WHAT ARCHITECTS SAY'}
+                        title={locale === 'de' ? 'Warum führende Architekten auf Typus setzen' : 'Why Leading Architects Choose Typus'}
+                    />
+                </div>
+
+              
+
+                {/* Architecture Office Logos Slideshow */}
+                <OfficeLogosSlideshow className='relative z-20 mb-2' />
+
+                
+        {/* Credit Deduction Overview & Status */}
+        <div className='w-full max-w-3xl mx-auto mt-4 mb-8 z-20 relative'>
+          <div className='border border-black/10 bg-white'>
+            <div className='border-b border-black/10 px-3 py-2'>
+              <h3
+                className='text-[11px]  text-black lowercase tracking-wider text-center'
+                style={{ fontFamily: 'Arial' }}
+              >
+                {t('creditDeduction.title')}
+              </h3>
+            </div>
+
+            <div className='grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/10'>
+              {/* Image Credits */}
+              <div className='px-4 py-3'>
+                <div className='flex items-center gap-1.5 mb-2'>
+                  <svg className='w-3.5 h-3.5 text-black flex-shrink-0' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.8}>
+                    <rect x='3' y='3' width='18' height='18' rx='2' strokeLinecap='round' strokeLinejoin='round' />
+                    <circle cx='8.5' cy='8.5' r='1.5' />
+                    <polyline points='21 15 16 10 5 21' strokeLinecap='round' strokeLinejoin='round' />
+                  </svg>
+                  <h4
+                    className='text-[10px]  tracking-wide text-black'
+                    style={{ fontFamily: 'Arial' }}
+                  >
+                    {t('creditDeduction.imageGeneration')}
+                  </h4>
+                </div>
+                <div className='space-y-0.5'>
+                  {[
+                    { label: t('creditDeduction.resolution1K'), credits: t('creditDeduction.credit1') },
+                    { label: t('creditDeduction.resolution2K'), credits: t('creditDeduction.credits3') },
+                    { label: t('creditDeduction.resolution4K'), credits: t('creditDeduction.credits5') },
+                  ].map(({ label, credits }) => (
+                    <div key={label} className='flex items-center justify-between py-1 border-b border-black/5 last:border-0'>
+                      <span
+                        className='text-[9px] font-medium text-gray-500'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        className='text-[9px]  text-black bg-gray-100 px-1.5 py-0.5 rounded-[2px]'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {credits}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Video Credits */}
+              <div className='px-4 py-3'>
+                <div className='flex items-center gap-1.5 mb-2'>
+                  <svg className='w-3.5 h-3.5 text-black flex-shrink-0' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.8}>
+                    <polygon points='23 7 16 12 23 17 23 7' strokeLinecap='round' strokeLinejoin='round' />
+                    <rect x='1' y='5' width='15' height='14' rx='2' strokeLinecap='round' strokeLinejoin='round' />
+                  </svg>
+                  <h4
+                    className='text-[10px]  tracking-wide text-black'
+                    style={{ fontFamily: 'Arial' }}
+                  >
+                    {t('creditDeduction.videoGeneration')}
+                  </h4>
+                </div>
+                <div className='space-y-0.5'>
+                  {[
+                    { label: '4s / 5s', credits: t('creditDeduction.credits25') },
+                    { label: '8s / 10s', credits: t('creditDeduction.credits50') },
+                    { label: '12s', credits: t('creditDeduction.credits75') },
+                  ].map(({ label, credits }) => (
+                    <div key={label} className='flex items-center justify-between py-1 border-b border-black/5 last:border-0'>
+                      <span
+                        className='text-[9px] font-medium text-gray-500'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        className='text-[9px]  text-black bg-gray-100 px-1.5 py-0.5 rounded-[2px]'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {credits}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Upscaling Credits */}
+              <div className='px-4 py-3'>
+                <div className='flex items-center gap-1.5 mb-2'>
+                  <svg className='w-3.5 h-3.5 text-black flex-shrink-0' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.8}>
+                    <polyline points='17 11 12 6 7 11' strokeLinecap='round' strokeLinejoin='round' />
+                    <polyline points='17 18 12 13 7 18' strokeLinecap='round' strokeLinejoin='round' />
+                  </svg>
+                  <h4
+                    className='text-[10px]  tracking-wide text-black'
+                    style={{ fontFamily: 'Arial' }}
+                  >
+                    {t('creditDeduction.imageUpscaling')}
+                  </h4>
+                </div>
+                <div className='space-y-0.5'>
+                  {[
+                    { label: t('creditDeduction.upscaleFactor2'), credits: t('creditDeduction.upscaleCredits20') },
+                    { label: t('creditDeduction.upscaleFactor4'), credits: t('creditDeduction.upscaleCredits40') },
+                    { label: t('creditDeduction.upscaleFactor8'), credits: t('creditDeduction.upscaleCredits50') },
+                    { label: t('creditDeduction.upscaleFactor16'), credits: t('creditDeduction.upscaleCredits80') },
+                  ].map(({ label, credits }) => (
+                    <div key={label} className='flex items-center justify-between py-1 border-b border-black/5 last:border-0'>
+                      <span
+                        className='text-[9px] font-medium text-gray-500'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        className='text-[9px]  text-black bg-gray-100 px-1.5 py-0.5 rounded-[2px]'
+                        style={{ fontFamily: 'Arial' }}
+                      >
+                        {credits}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className='flex flex-wrap justify-center items-center gap-4 mt-2.5 text-gray-400'>
+            <div className='flex items-center gap-1.5'>
+              <Check className='w-3 h-3 text-emerald-500' />
+              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>Safe & Secure Checkout</span>
+            </div>
+            <div className='flex items-center gap-1.5'>
+              <Check className='w-3 h-3 text-emerald-500' />
+              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>Cancel Anytime</span>
+            </div>
+            <div className='flex items-center gap-1.5'>
+              <Check className='w-3 h-3 text-emerald-500' />
+              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>No Setup Fee</span>
+            </div>
+          </div>
+        </div>
+
+         <TestimonialsSection />
+
 
                 <LinkedinSlideshow />
 
