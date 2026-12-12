@@ -44,7 +44,7 @@ function OrderContent() {
   const planParam = searchParams.get('plan') || 'pro'
   const billingParam = searchParams.get('billing') || 'monthly'
   const rawSeatsParam = Number(searchParams.get('seats') || 0)
-  const seatsParam = rawSeatsParam > 0 ? rawSeatsParam : (planParam.toUpperCase() === 'TEAM' ? 10 : planParam.toUpperCase() === 'PRO' ? 2 : 1)
+  const seatsParam = rawSeatsParam > 0 ? rawSeatsParam : (planParam.toUpperCase() === 'TEAM' ? 5 : 1)
   const urlPromoCode = searchParams.get('promoCode') || ''
   const isEducationalParam = searchParams.get('isEducational') === 'true'
   const isAgentParam = searchParams.get('isAgent') === 'true' || searchParams.get('view') === 'agent' || searchParams.get('viewMode') === 'agent'
@@ -190,12 +190,17 @@ function OrderContent() {
     }
   }
 
-  // Resolve stripe price ID once plans are loaded
+  // Resolve stripe price ID once plans are loaded (defaulting to smallest yearly DB seat when omitted)
   useEffect(() => {
     if (plans.length > 0) {
+      const matchingPlanVariants = plans
+        .filter((p: any) => p.planType.toLowerCase() === planParam.toLowerCase())
+        .sort((a: any, b: any) => Number(a.seats || 1) - Number(b.seats || 1))
       const targetPlan =
-        plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase() && Number(p.seats || 1) === seatsParam) ||
-        plans.find((p: any) => p.planType.toLowerCase() === planParam.toLowerCase())
+        (rawSeatsParam > 0
+          ? matchingPlanVariants.find((p: any) => Number(p.seats || 1) === rawSeatsParam)
+          : matchingPlanVariants.find((p: any) => p.prices?.yearly > 0)) ||
+        matchingPlanVariants[0]
       if (targetPlan) {
         setSelectedPlanMeta(targetPlan)
         const stripePrices = targetPlan.stripePrices || {}
@@ -203,7 +208,7 @@ function OrderContent() {
         setStripePriceId(mappedPriceId || '')
       }
     }
-  }, [plans, planParam, billingParam, seatsParam])
+  }, [plans, planParam, billingParam, rawSeatsParam])
 
   // Validate URL promo code or active coupon from localStorage
   useEffect(() => {
@@ -275,7 +280,7 @@ function OrderContent() {
           isEducational: isEducationalParam,
           plan: planParam,
           billing: billingParam,
-          seats: seatsParam,
+          seats: Number(selectedPlanMeta?.seats || seatsParam),
           language: locale
         }),
       })
@@ -399,7 +404,7 @@ function OrderContent() {
         email: emailToUse,
         planType: planParam.toUpperCase(),
         billingCycle: billingParam.toUpperCase(),
-        seats: seatsParam,
+        seats: Number(selectedPlanMeta?.seats || seatsParam),
         isEducational: isEducationalParam,
         isFloorPlan: isFloorPlanParam,
         isAgent: isAgentParam,
@@ -532,15 +537,15 @@ function OrderContent() {
                       <div>
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.product}</span>
                         <span className="font-bold text-base">
-                          {selectedPlanMeta && Number(selectedPlanMeta.seats || 1) > 1
-                            ? `Typus AI ${selectedPlanMeta.planType} (${selectedPlanMeta.seats} ${locale === 'de' ? 'Zugänge' : 'Seats'})`
+                          {selectedPlanMeta && (Number(selectedPlanMeta.seats || 1) > 1 || selectedPlanMeta.planType === 'PRO' || selectedPlanMeta.planType === 'TEAM')
+                            ? `Typus AI ${selectedPlanMeta.planType} (${Number(selectedPlanMeta.seats || 1)} ${Number(selectedPlanMeta.seats || 1) === 1 ? (locale === 'de' ? 'Zugang' : 'Seat') : (locale === 'de' ? 'Zugänge' : 'Seats')})`
                             : data.offer}
                         </span>
                       </div>
                       <div>
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.price}</span>
                         <span className="font-bold text-lg text-black">
-                          {selectedPlanMeta && Number(selectedPlanMeta.seats || 1) > 1
+                          {selectedPlanMeta && (Number(selectedPlanMeta.seats || 1) > 1 || selectedPlanMeta.planType === 'PRO' || selectedPlanMeta.planType === 'TEAM')
                             ? (() => {
                                 const isYr = billingParam.toLowerCase() === 'yearly';
                                 const cents = isYr ? selectedPlanMeta.prices?.yearly : selectedPlanMeta.prices?.monthly;

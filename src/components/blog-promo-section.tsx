@@ -15,10 +15,12 @@ export function BlogPromoSection() {
     const lang: BlogLocale = locale === 'de' ? 'de' : 'en'
 
     const stories = BLOG_ARTICLES.map((article) => ({
-        href: `/${locale}${article.href}`,
+        href: article.externalUrl ? article.externalUrl[lang] : `/${locale}${article.href || '/blog'}`,
+        isExternal: Boolean(article.externalUrl),
         image: article.image,
         title: article.title[lang],
         date: `${article.date[lang]} · ${article.readTime[lang]}`,
+        ctaLabel: article.ctaLabel?.[lang],
     }))
 
     return (
@@ -30,8 +32,8 @@ export function BlogPromoSection() {
                 </span>
             </div>
 
-            {stories.map((story, index) => (
-                <Link key={index} href={story.href} className="block group">
+            {stories.map((story, index) => {
+                const cardInner = (
                     <motion.div
                         className="relative flex flex-col md:flex-row gap-5 md:gap-6 items-center bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 sm:p-5 transition-all hover:bg-neutral-50/80 dark:hover:bg-neutral-800/80 shadow-xs hover:shadow-md"
                         initial={{ opacity: 0, y: 20 }}
@@ -66,7 +68,7 @@ export function BlogPromoSection() {
 
                             <div className="pt-1">
                                 <span className="inline-flex items-center gap-2 font-bold text-xs bg-transparent text-black dark:text-white border border-[#e5e7eb] dark:border-neutral-700 px-4 py-2 rounded-lg uppercase tracking-wider group-hover:bg-black/5 dark:group-hover:bg-white/10 transition-colors">
-                                    {t('readArticle')}
+                                    {story.ctaLabel || t('readArticle')}
                                     <svg className="w-4 h-4 ml-1 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                     </svg>
@@ -74,8 +76,18 @@ export function BlogPromoSection() {
                             </div>
                         </div>
                     </motion.div>
-                </Link>
-            ))}
+                )
+
+                return story.isExternal ? (
+                    <a key={index} href={story.href} target="_blank" rel="noopener noreferrer" className="block group">
+                        {cardInner}
+                    </a>
+                ) : (
+                    <Link key={index} href={story.href} className="block group">
+                        {cardInner}
+                    </Link>
+                )
+            })}
         </section>
     )
 }

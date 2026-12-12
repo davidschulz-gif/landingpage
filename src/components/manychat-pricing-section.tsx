@@ -337,7 +337,9 @@ export function ManyChatPricingSection({
   const containerRef = useRef<HTMLDivElement>(null)
   const [isYearly, setIsYearly] = useState(true)
   const [profBillingCycle, setProfBillingCycle] = useState<'yearly'>('yearly')
-  const [proSeats, setProSeats] = useState<2 | 4 | 6>(2)
+  const [proSeats, setProSeats] = useState<number>(1)
+  const [teamSeats, setTeamSeats] = useState<number>(5)
+  const hasInitializedSeatsRef = useRef(false)
   const locale = useLocale()
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
 
@@ -1105,6 +1107,46 @@ export function ManyChatPricingSection({
     }
   }
 
+  // Helper to get active seat variants returned from backend for a regular planType
+  const getSeatVariants = (planType: string): any[] => {
+    if (!Array.isArray(plans)) return []
+    const variants = plans
+      .filter((p: any) => p.planType === planType && p.prices?.yearly != null && Number(p.prices.yearly) > 0)
+      .sort((a: any, b: any) => Number(a.seats || 1) - Number(b.seats || 1))
+    const seen = new Set<number>()
+    return variants.filter((v: any) => {
+      const s = Number(v.seats || 1)
+      if (seen.has(s)) return false
+      seen.add(s)
+      return true
+    })
+  }
+
+  const proSeatVariants = getSeatVariants('PRO')
+  const proSeatOptions = proSeatVariants.length > 0 ? proSeatVariants.map((v: any) => Number(v.seats || 1)) : [1, 2, 3]
+  const baseSeatProData = proSeatVariants[0] || { seats: proSeatOptions[0], prices: { yearly: 89100 }, credits: 2000 }
+
+  const teamSeatVariants = getSeatVariants('TEAM')
+  const teamSeatOptions = teamSeatVariants.length > 0 ? teamSeatVariants.map((v: any) => Number(v.seats || 1)) : [5, 10]
+  const baseSeatTeamData = teamSeatVariants[0] || { seats: teamSeatOptions[0], prices: { yearly: 178800 }, credits: 10000 }
+
+  useEffect(() => {
+    const proOpts = proSeatVariants.map((v: any) => Number(v.seats || 1))
+    const teamOpts = teamSeatVariants.map((v: any) => Number(v.seats || 1))
+    if (!hasInitializedSeatsRef.current && (proOpts.length > 0 || teamOpts.length > 0)) {
+      hasInitializedSeatsRef.current = true
+      if (proOpts.length > 0) setProSeats(proOpts[0])
+      if (teamOpts.length > 0) setTeamSeats(teamOpts[0])
+      return
+    }
+    if (proOpts.length > 0 && !proOpts.includes(proSeats)) {
+      setProSeats(proOpts[0])
+    }
+    if (teamOpts.length > 0 && !teamOpts.includes(teamSeats)) {
+      setTeamSeats(teamOpts[0])
+    }
+  }, [plans])
+
   // Helper to find fetched plan data (supports multi-seat variants via seats)
   const findFetchedPlan = (planType: string, isEdu: boolean, seats?: number) => {
     const source = isEdu ? educationalPlans : plans
@@ -1116,10 +1158,12 @@ export function ManyChatPricingSection({
     return source.find((p: any) => p.planType === planType)
   }
 
-  // Get translated Professional plans with seat-based PRO (2/4/6) & TEAM (10)
+  // Get translated Professional plans with backend-managed seat tiers for PRO & TEAM
   const getProfessionalPlans = () => {
-    const proFetchedData = findFetchedPlan('PRO', false, proSeats)
-    const businessFetchedData = findFetchedPlan('TEAM', false, 10)
+    const activeProSeats = proSeatOptions.includes(proSeats) ? proSeats : proSeatOptions[0]
+    const activeTeamSeats = teamSeatOptions.includes(teamSeats) ? teamSeats : teamSeatOptions[0]
+    const proFetchedData = findFetchedPlan('PRO', false, activeProSeats)
+    const businessFetchedData = findFetchedPlan('TEAM', false, activeTeamSeats)
     
     const mapFeatureText = (f: any) => {
       if (typeof f === 'string') return f;
@@ -1187,21 +1231,41 @@ export function ManyChatPricingSection({
     //   billingCycle: profBillingCycle
     // }
 
-    const proTierMap: Record<2 | 4 | 6, { monthlyTotal: number; yearlyTotal: number; credits: number; agentCredits: number }> = {
-      2: { monthlyTotal: 99, yearlyTotal: 891, credits: 2000, agentCredits: 1000 },
-      4: { monthlyTotal: 149, yearlyTotal: 1416, credits: 4000, agentCredits: 2000 },
-      6: { monthlyTotal: 177, yearlyTotal: 1584, credits: 6000, agentCredits: 3000 },
+    const proTierMap: Record<number, { monthlyTotal: number; yearlyTotal: number; credits: number; agentCredits: number }> = {
+      1: { monthlyTotal: 74.25, yearlyTotal: 891, credits: 2000, agentCredits: 1000 },
+      2: { monthlyTotal: 116, yearlyTotal: 1392, credits: 4000, agentCredits: 2000 },
+      3: { monthlyTotal: 132, yearlyTotal: 1584, credits: 6000, agentCredits: 3000 },
     }
-    const activeProTier = proTierMap[proSeats]
+    const proFallbackTier = proTierMap[activeProSeats]
+    const activeProTier = {
+      monthlyTotal: proFetchedData?.prices?.monthly ? proFetchedData.prices.monthly / 100 : (proFallbackTier?.monthlyTotal ?? 74.25 * activeProSeats),
+      yearlyTotal: proFetchedData?.prices?.yearly ? proFetchedData.prices.yearly / 100 : (proFallbackTier?.yearlyTotal ?? 891 * activeProSeats),
+      credits: proFetchedData?.credits ?? proFallbackTier?.credits ?? activeProSeats * 2000,
+      agentCredits: proFetchedData?.agentCredits ?? proFallbackTier?.agentCredits ?? activeProSeats * 1000,
+    }
+    const proCredits = activeProTier.credits
+    const proAgentCredits = activeProTier.agentCredits
 
-    // Pro (2, 4, or 6 seats)
+    const teamTierMap: Record<number, { monthlyTotal: number; yearlyTotal: number; credits: number; agentCredits: number }> = {
+      5: { monthlyTotal: 149, yearlyTotal: 1788, credits: 10000, agentCredits: 5000 },
+      10: { monthlyTotal: 189, yearlyTotal: 2268, credits: 20000, agentCredits: 10000 },
+    }
+    const teamFallbackTier = teamTierMap[activeTeamSeats]
+    const activeTeamTier = {
+      monthlyTotal: businessFetchedData?.prices?.monthly ? businessFetchedData.prices.monthly / 100 : (teamFallbackTier?.monthlyTotal ?? 29.8 * activeTeamSeats),
+      yearlyTotal: businessFetchedData?.prices?.yearly ? businessFetchedData.prices.yearly / 100 : (teamFallbackTier?.yearlyTotal ?? Math.round(18.9 * 12 * activeTeamSeats)),
+      credits: businessFetchedData?.credits ?? teamFallbackTier?.credits ?? activeTeamSeats * 2000,
+      agentCredits: businessFetchedData?.agentCredits ?? teamFallbackTier?.agentCredits ?? activeTeamSeats * 1000,
+    }
+
+    // Pro (backend-managed seats)
     const baseProPlan = professionalPlans.find(p => p.id === 'pro') || professionalPlans[2]
     const proPlan = {
       ...baseProPlan,
       name: 'PRO',
-      seats: proSeats,
-      monthlyPrice: { eur: `€${activeProTier.monthlyTotal}`, usd: `${activeProTier.monthlyTotal}` },
-      yearlyPrice: { eur: `€${activeProTier.yearlyTotal}`, usd: `${activeProTier.yearlyTotal}` },
+      seats: activeProSeats,
+      monthlyPrice: { eur: `€${activeProTier.monthlyTotal}`, usd: `$${activeProTier.monthlyTotal}` },
+      yearlyPrice: { eur: `€${activeProTier.yearlyTotal}`, usd: `$${activeProTier.yearlyTotal}` },
       fetchedData: proFetchedData,
       popular: true,
       badgeTextKey: 'mostPopular',
@@ -1209,19 +1273,21 @@ export function ManyChatPricingSection({
         if (typeof f === 'object' && f.text.includes('2000 CREDITS')) {
           return {
             hasFeature: true,
-            text: `${activeProTier.credits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
+            text: `${proCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
           }
         }
         if (typeof f === 'object' && (f.text.includes('1000 DRAFTY AI CREDITS') || f.text.includes('1000 AI AGENT CREDITS'))) {
           return {
             hasFeature: true,
-            text: `${activeProTier.agentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
+            text: `${proAgentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
           }
         }
         if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
           return {
             hasFeature: true,
-            text: locale === 'de' ? `${proSeats} Zugänge im Team-Workspace` : `${proSeats} Seats • Shared Workspace`,
+            text: locale === 'de'
+              ? (activeProSeats === 1 ? '1 Zugang im Team-Workspace' : `${activeProSeats} Zugänge im Team-Workspace`)
+              : (activeProSeats === 1 ? '1 Seat • Personal Workspace' : `${activeProSeats} Seats • Shared Workspace`),
           }
         }
         return {
@@ -1234,35 +1300,37 @@ export function ManyChatPricingSection({
       billingCycle: profBillingCycle
     }
 
-    // Team (10 seats)
+    // Team (backend-managed seats)
     const baseBusinessPlan = professionalPlans.find(p => p.id === 'business') || professionalPlans[3]
+    const teamCredits = businessFetchedData?.credits || activeTeamTier.credits
+    const teamAgentCredits = businessFetchedData?.agentCredits || activeTeamTier.agentCredits
     const businessPlan = {
       ...baseBusinessPlan,
       name: 'TEAM',
-      seats: 10,
-      monthlyPrice: { eur: '€199', usd: '$199' },
-      yearlyPrice: { eur: '€1788', usd: '$1788' },
-
-
+      seats: activeTeamSeats,
+      monthlyPrice: { eur: `€${activeTeamTier.monthlyTotal}`, usd: `$${activeTeamTier.monthlyTotal}` },
+      yearlyPrice: { eur: `€${activeTeamTier.yearlyTotal}`, usd: `$${activeTeamTier.yearlyTotal}` },
       fetchedData: businessFetchedData,
       badgeTextKey: 'bestOffer',
       features: baseBusinessPlan.features.map(f => {
         if (typeof f === 'object' && f.text.includes('10000 CREDITS')) {
           return {
             hasFeature: true,
-            text: `${(10000).toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
+            text: `${teamCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
           }
         }
         if (typeof f === 'object' && (f.text.includes('5000 DRAFTY AI CREDITS') || f.text.includes('5000 AI AGENT CREDITS'))) {
           return {
             hasFeature: true,
-            text: `${(5000).toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
+            text: `${teamAgentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
           }
         }
         if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
           return {
             hasFeature: true,
-            text: locale === 'de' ? '10 Zugänge im Team-Workspace' : '10 Seats • Shared Workspace',
+            text: locale === 'de'
+              ? (activeTeamSeats === 1 ? '1 Zugang im Team-Workspace' : `${activeTeamSeats} Zugänge im Team-Workspace`)
+              : (activeTeamSeats === 1 ? '1 Seat • Personal Workspace' : `${activeTeamSeats} Seats • Shared Workspace`),
           }
         }
         return {
@@ -2409,9 +2477,21 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                     onSubscribe={(plan, priceInfo, isEligible) => handleSubscribe(plan, priceInfo, false, isEligible)}
                     promoDiscount={profPromoDiscount}
                     isVat={isVat}
-                    selectedSeats={(plan as any).planType === 'PRO' ? proSeats : undefined}
-                    onSelectSeats={(plan as any).planType === 'PRO' ? setProSeats : undefined}
-
+                    selectedSeats={(plan as any).planType === 'PRO' ? proSeats : ((plan as any).planType === 'TEAM' ? teamSeats : undefined)}
+                    onSelectSeats={(plan as any).planType === 'PRO' ? setProSeats : ((plan as any).planType === 'TEAM' ? setTeamSeats : undefined)}
+                    seatOptions={(plan as any).planType === 'PRO' ? proSeatOptions : ((plan as any).planType === 'TEAM' ? teamSeatOptions : undefined)}
+                    baseSeatData={(plan as any).planType === 'PRO' ? baseSeatProData : ((plan as any).planType === 'TEAM' ? baseSeatTeamData : undefined)}
+                    seatTierCredits={(plan as any).planType === 'PRO'
+                      ? Object.fromEntries(proSeatOptions.map((s) => [
+                          s,
+                          proSeatVariants.find((v: any) => Number(v.seats || 1) === s)?.credits ?? s * 2000,
+                        ]))
+                      : ((plan as any).planType === 'TEAM'
+                        ? Object.fromEntries(teamSeatOptions.map((s) => [
+                            s,
+                            teamSeatVariants.find((v: any) => Number(v.seats || 1) === s)?.credits ?? s * 2000,
+                          ]))
+                        : undefined)}
                   />
                 </div>
               ))}
@@ -2679,9 +2759,11 @@ interface PricingCardProps {
   onSubscribe: (plan: PlanType & { billingCycle?: 'monthly' | 'threeMonthly' | 'sixMonthly' | 'yearly'; seats?: number }, priceInfo: any, isEligibleForPromo?: boolean) => void
   promoDiscount?: any
   isVat?: boolean
-  selectedSeats?: 2 | 4 | 6
-  onSelectSeats?: (seats: 2 | 4 | 6) => void
-
+  selectedSeats?: number
+  onSelectSeats?: (seats: number) => void
+  seatOptions?: number[]
+  baseSeatData?: any
+  seatTierCredits?: Record<number, number>
 }
 
 const formatSeatAmount = (val: number, symbol: string) => {
@@ -2711,6 +2793,9 @@ function PricingCard({
   isVat = true,
   selectedSeats,
   onSelectSeats,
+  seatOptions,
+  baseSeatData,
+  seatTierCredits,
 }: PricingCardProps) {
   const t = useTranslations('Pricing')
   const locale = useLocale()
@@ -2825,51 +2910,66 @@ function PricingCard({
             cyclePriceVal = parseFloat(fallbackCyclePrice?.replace(/[^0-9.]/g, '') || '0')
             stripePriceId = profPlan.discount?.yearly?.stripePriceId || ''
           }
-          mainPrice = isMultiSeat
+          const isSeatManagedPlan = profPlan.planType === 'PRO' || profPlan.planType === 'TEAM'
+          mainPrice = (isMultiSeat || isSeatManagedPlan)
             ? formatSeatAmount(cyclePriceVal / (12 * seatsCount), currencySymbol)
             : `${currencySymbol}${Math.round((cyclePriceVal / 12) * 100) / 100}`
-          billingInfo = isMultiSeat
-            ? (locale === 'de'
-                ? `Gesamt: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / Jahr • Jährlich abgerechnet`
-                : `Total: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / year • Billed yearly`)
-            : (locale === 'de'
-                ? `Gesamt: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / Jahr • Jährlich abgerechnet`
-                : `Total: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / year • Billed yearly`)
+          billingInfo = locale === 'de'
+            ? `Gesamt: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / Jahr • Jährlich abgerechnet`
+            : `Total: ${formatTotalAmount(cyclePriceVal, currencySymbol, locale)} / year • Billed yearly`
         }
 
-        let originalCycleVal = mPriceVal * monthsCount
-        if (billingCycle === 'yearly' && fetchedData && fetchedData.originalPrices?.yearly) {
-          originalCycleVal = fetchedData.originalPrices.yearly / 100
-        }
+        const baseTierSeats = Number(baseSeatData?.seats ?? seatOptions?.[0] ?? 1)
+        const isOnBaseSeatTier = seatsCount <= baseTierSeats
 
-        if (monthsCount > 1 && originalCycleVal > cyclePriceVal) {
-          const saveAmountVal = originalCycleVal - cyclePriceVal
-          const discountPercentVal = Math.round((saveAmountVal / originalCycleVal) * 100)
+        // On the base seat tier (e.g. 1 Zugang on PRO, 5 Zugänge on TEAM), show NO built-in discount.
+        // Switching to higher seat tiers shows the volume discount against the base tier per-seat price.
+        if (!isOnBaseSeatTier && monthsCount > 1) {
+          let originalCycleVal = 0
+          let basePerSeatVal = 0
 
-          discount = {
-            originalCycle: formatTotalAmount(originalCycleVal, currencySymbol, locale),
-            discountPercent: discountPercentVal,
-            saveAmount: formatTotalAmount(saveAmountVal, currencySymbol, locale),
-            periodDiscountPercent: discountPercentVal,
-            periodSaveAmount: formatTotalAmount(saveAmountVal, currencySymbol, locale),
-            bestDeal: billingCycle === 'yearly' && profPlan.planType === 'TEAM',
+          if (billingCycle === 'yearly' && baseSeatData?.prices?.yearly) {
+            const baseYearlyTotal = baseSeatData.prices.yearly / 100
+            const basePerSeatYearly = baseYearlyTotal / baseTierSeats
+            originalCycleVal = basePerSeatYearly * seatsCount
+            basePerSeatVal = basePerSeatYearly / 12
+          } else {
+            originalCycleVal =
+              billingCycle === 'yearly' && fetchedData?.originalPrices?.yearly
+                ? fetchedData.originalPrices.yearly / 100
+                : mPriceVal * monthsCount
+            basePerSeatVal = (originalCycleVal / monthsCount) / seatsCount
           }
 
-          if (billingCycle === 'yearly') {
-            const basePerSeatVal = ((fetchedData && fetchedData.originalPrices?.yearly)
-              ? (fetchedData.originalPrices.yearly / 100) / 12
-              : mPriceVal) / seatsCount;
-            const currentPerSeatVal = (cyclePriceVal / 12) / seatsCount;
-            if (basePerSeatVal > currentPerSeatVal + 0.001) {
-              (discount as any).originalPrice = formatSeatAmount(basePerSeatVal, currencySymbol);
-              (discount as any).isYearlyDefault = true;
+          if (originalCycleVal > cyclePriceVal + 0.01) {
+            const saveAmountVal = originalCycleVal - cyclePriceVal
+            const discountPercentVal = Math.round((saveAmountVal / originalCycleVal) * 100)
+
+            if (discountPercentVal > 0) {
+              discount = {
+                originalCycle: formatTotalAmount(originalCycleVal, currencySymbol, locale),
+                discountPercent: discountPercentVal,
+                saveAmount: formatTotalAmount(saveAmountVal, currencySymbol, locale),
+                periodDiscountPercent: discountPercentVal,
+                periodSaveAmount: formatTotalAmount(saveAmountVal, currencySymbol, locale),
+                bestDeal: billingCycle === 'yearly' && profPlan.planType === 'TEAM',
+              }
+
+              if (billingCycle === 'yearly') {
+                const currentPerSeatVal = (cyclePriceVal / 12) / seatsCount
+                if (basePerSeatVal > currentPerSeatVal + 0.001) {
+                  ;(discount as any).originalPrice = formatSeatAmount(basePerSeatVal, currencySymbol)
+                  ;(discount as any).isYearlyDefault = true
+                }
+              }
             }
           }
         }
 
+        const isSeatManagedPlan = profPlan.planType === 'PRO' || profPlan.planType === 'TEAM'
         return {
           mainPrice: mainPrice,
-          period: isMultiSeat
+          period: (isMultiSeat || isSeatManagedPlan)
             ? (locale === 'de' ? '/ Zugang / Monat' : '/ seat / month')
             : '/month',
           billingInfo: billingInfo,
@@ -3108,34 +3208,54 @@ function PricingCard({
           </span>
         )}
 
-        {/* Seat count selector (PRO 2/4/6) or badge (TEAM 10) */}
-        {isProfessional && (onSelectSeats || Number((plan as any).seats || 0) > 1) && (
-          <div className='w-full flex flex-col items-center gap-1 mb-3'>
-            {onSelectSeats ? (
-              <div className='inline-flex items-center p-1 bg-neutral-100 border border-neutral-200 rounded-full gap-1'>
-                {([2, 4, 6] as const).map((seatOption) => {
-                  const isActive = (selectedSeats ?? 2) === seatOption;
+        {/* Dynamic backend-managed seat & credit tier selector (PRO / TEAM) */}
+        {isProfessional && (seatOptions?.length || Number((plan as any).seats || 0) >= 1) && (plan.planType === 'PRO' || plan.planType === 'TEAM') && (
+          <div className='w-full flex flex-col items-center gap-1.5 mb-3'>
+            {onSelectSeats && seatOptions && seatOptions.length > 1 ? (
+              <div className='inline-flex flex-wrap justify-center items-center p-1 bg-neutral-100 border border-neutral-200 rounded-2xl gap-1'>
+                {seatOptions.map((seatOption) => {
+                  const isActive = (selectedSeats ?? seatOptions[0]) === seatOption;
+                  const creditsForSeat = seatTierCredits?.[seatOption] ?? seatOption * 2000;
 
                   return (
                     <button
                       key={seatOption}
                       type='button'
                       onClick={() => onSelectSeats(seatOption)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-xl border flex flex-col items-center leading-tight transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-black text-white shadow-xs'
-                          : 'text-neutral-600 hover:text-black hover:bg-white/70'
+                          ? (isTeamPlan
+                              ? 'bg-emerald-50 text-neutral-900 border-emerald-600'
+                              : 'bg-blue-50 text-neutral-900 border-blue-600')
+                          : 'border-transparent text-neutral-600 hover:text-neutral-900 hover:bg-white/80'
                       }`}
                       style={{ fontFamily: 'Arial' }}
                     >
-                      {seatOption} {locale === 'de' ? 'Zugänge' : 'Seats'}
+                      <span className={`text-[11px] font-bold ${isActive ? 'text-neutral-900' : 'text-neutral-700'}`}>
+                        {seatOption}{' '}
+                        {seatOption === 1
+                          ? (locale === 'de' ? 'Zugang' : 'Seat')
+                          : (locale === 'de' ? 'Zugänge' : 'Seats')}
+                      </span>
+                      <span className={`text-[9px] mt-0.5 ${isActive ? 'font-semibold text-neutral-700' : 'font-medium text-neutral-500'}`}>
+                        {creditsForSeat.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} Credits
+                      </span>
                     </button>
                   );
                 })}
               </div>
             ) : (
-              <span className='inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-600/30' style={{ fontFamily: 'Arial' }}>
-                {(plan as any).seats} {locale === 'de' ? 'Zugänge inklusive' : 'Seats included'}
+              <span className='inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-600/30' style={{ fontFamily: 'Arial' }}>
+                <span>
+                  {(seatTierCredits?.[Number((plan as any).seats || 1)] ?? Number((plan as any).seats || 1) * 2000).toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} Credits
+                </span>
+                <span>•</span>
+                <span>
+                  {Number((plan as any).seats || 1)}{' '}
+                  {Number((plan as any).seats || 1) === 1
+                    ? (locale === 'de' ? 'Zugang inklusive' : 'Seat included')
+                    : (locale === 'de' ? 'Zugänge inklusive' : 'Seats included')}
+                </span>
               </span>
             )}
           </div>
@@ -3193,7 +3313,7 @@ function PricingCard({
               </div>
             )}
           </div>
-          {isProfessional && Number((plan as any).seats || 0) > 1 && priceInfo.mainPrice !== t('enterpriseCustom') && (
+          {isProfessional && (plan.planType === 'PRO' || plan.planType === 'TEAM') && priceInfo.mainPrice !== t('enterpriseCustom') && (
             <div className='text-[11px] font-medium text-neutral-500 mt-1 text-center' style={{ fontFamily: 'Arial' }}>
               {locale === 'de' ? 'Preis pro Zugang' : 'Price per seat'}
             </div>

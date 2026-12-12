@@ -444,7 +444,7 @@ export default function Home() {
         <OfficeLogosSlideshow />
 
         {/* Hero Testimonial Showcase Video with Playlist Slider */}
-        <div className='w-full max-w-5xl mx-auto px-4 pt-2 pb-8 md:pb-12 relative z-20'>
+        <div id='testimonial-videos' className='w-full max-w-5xl mx-auto px-4 pt-2 pb-8 md:pb-12 relative z-20 scroll-mt-28'>
           <TestimonialMontageVideo
             showBadge={true}
             title={locale === 'de' ? 'Das sagen führende Architekten & Planer' : 'What Leading Architects & Designers Say'}

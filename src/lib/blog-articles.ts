@@ -1,8 +1,11 @@
+import { appUrl } from '@/lib/constants'
+
 export type BlogLocale = 'de' | 'en'
 
 export interface BlogArticleItem {
   id: string
-  href: string
+  href?: string
+  externalUrl?: Record<BlogLocale, string>
   image: string
   badge: Record<BlogLocale, string>
   category: Record<BlogLocale, string>
@@ -10,6 +13,7 @@ export interface BlogArticleItem {
   excerpt: Record<BlogLocale, string>
   date: Record<BlogLocale, string>
   readTime: Record<BlogLocale, string>
+  ctaLabel?: Record<BlogLocale, string>
   featured?: boolean
 }
 
@@ -100,6 +104,42 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     readTime: {
       de: '5 Min. Lesezeit',
       en: '5 min read',
+    },
+  },
+  {
+    id: '3d-step-by-step-guide',
+    externalUrl: {
+      de: `${appUrl}/guides/3d-modell-mit-ki-rendern`,
+      en: `${appUrl}/guides/render-3d-model-ai`,
+    },
+    image: '/images/3d-view/speckle_03_workstation_louvre.png',
+    badge: {
+      de: 'SCHRITT-FÜR-SCHRITT-ANLEITUNG',
+      en: 'STEP-BY-STEP GUIDE',
+    },
+    category: {
+      de: '3D-Viewport & Speckle',
+      en: '3D Viewport & Speckle',
+    },
+    title: {
+      de: '3D-Modelle mit KI rendern: Schritt-für-Schritt-Anleitung',
+      en: 'How to Render 3D Models with AI: Step-by-Step Guide',
+    },
+    excerpt: {
+      de: 'Modelle aus Revit, Archicad, Rhino oder SketchUp mit Speckle in Typus laden, mit Google 3D Tiles verorten und Schritt für Schritt fotorealistisch rendern.',
+      en: 'Stream models from Revit, Archicad, Rhino, or SketchUp via Speckle into Typus, geolocate with Google 3D Tiles, and render photorealistic visuals step by step.',
+    },
+    date: {
+      de: '3D LEITFADEN',
+      en: '3D GUIDE',
+    },
+    readTime: {
+      de: '6 Min. Lesezeit',
+      en: '6 min read',
+    },
+    ctaLabel: {
+      de: 'SCHRITT FÜR SCHRITT ANLEITUNG',
+      en: 'STEP-BY-STEP GUIDE',
     },
   },
 ]

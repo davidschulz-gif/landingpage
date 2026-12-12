@@ -384,16 +384,11 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
       },
       {
         name: t('amaAwards'),
-        link: '/#success-stories',
-        isTestimonials: true,
+        link: '/#testimonial-videos',
       },
       {
         name: locale === 'de' ? 'FORSCHUNG' : 'RESEARCH',
         link: '/research',
-      },
-      {
-        name: 'TUTORIALS',
-        link: '/tutorials',
       },
       {
         name: 'BLOG',
@@ -457,7 +452,7 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
                 item={navItem.name.toUpperCase()}
                 href={navItem.link}
               >
-                {navItem.submenu && (
+                {navItem.submenu ? (
                   <div className={`text-sm ${navItem.name === t('contact') ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 w-full sm:w-[560px]' : 'flex flex-col space-y-4'}`}>
                     {navItem.submenu?.map((subitem: any, subIdx) => (
                       subitem.isSection ? (
@@ -488,64 +483,7 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
                       )
                     ))}
                   </div>
-                )}
-                {navItem.isTestimonials && (
-                  <div className='flex flex-col gap-4 text-sm w-72 p-1'>
-                    {/* Article Card 1 */}
-                    <Link href={`/ama-awards`} className="group w-full text-left border border-black shadow-[4px_4px_0px_#000000] bg-white hover:translate-y-[-2px] transition-transform duration-300">
-                        <div className="flex flex-col xl:flex-row">
-                            <div className="w-full xl:w-[45%] p-1.5">
-                                <div className="border border-black h-full overflow-hidden relative min-h-[80px]">
-                                    <Image
-                                        src="/artical-page/1.jpg"
-                                        alt="AMA Awards Architecture"
-                                        fill
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                </div>
-                            </div>
-                            <div className="w-full xl:w-[55%] p-2 flex flex-col justify-center">
-                                <h2 className="text-[8px] font-normal uppercase tracking-tighter leading-tight text-black mb-1.5 line-clamp-2">
-                                    {locale === 'de' ? 'Solo Architektin gewinnt AMA Award. Ohne team. Nur mit Ki.' : 'Solo architect wins AMA Award. No team. Only AI.'}
-                                </h2>
-                                <div className="flex items-center gap-1.5 text-[7px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-                                    <span>{locale === 'de' ? '20. MÄRZ 2026' : 'MARCH 20, 2026'}</span>
-                                </div>
-                                <div className="inline-flex items-center w-fit gap-1 font-black text-[8px] bg-black text-white px-2 py-1 uppercase tracking-widest transition-colors">
-                                    {locale === 'de' ? 'ARTIKEL LESEN' : 'READ ARTICLE'} &rarr;
-                                </div>
-                            </div>
-                        </div>
-                    </Link>
-
-                    {/* Article Card 2 */}
-                    <Link href={`/siegrist`} className="group w-full text-left border border-black shadow-[4px_4px_0px_#000000] bg-white hover:translate-y-[-2px] transition-transform duration-300">
-                        <div className="flex flex-col xl:flex-row">
-                            <div className="w-full xl:w-[45%] p-1.5">
-                                <div className="border border-black h-full overflow-hidden relative min-h-[80px]">
-                                    <Image
-                                        src="/siegrist/saint-aubin.jpg"
-                                        alt="Siegrist Architectes"
-                                        fill
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                </div>
-                            </div>
-                            <div className="w-full xl:w-[55%] p-2 flex flex-col justify-center">
-                                <h2 className="text-[8px] font-normal uppercase tracking-tighter leading-tight text-black mb-1.5 line-clamp-2">
-                                    {locale === 'de' ? 'SCHWEIZER PRÄZISION TRIFFT KI: SIEGRIST ARCHITECTES' : 'SWISS PRECISION MEETS AI: SIEGRIST ARCHITECTES'}
-                                </h2>
-                                <div className="flex items-center gap-1.5 text-[7px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-                                    <span>{locale === 'de' ? '10. APRIL 2026' : 'APRIL 10, 2026'}</span>
-                                </div>
-                                <div className="inline-flex items-center w-fit gap-1 font-black text-[8px] bg-black text-white px-2 py-1 uppercase tracking-widest transition-colors">
-                                    {locale === 'de' ? 'ARTIKEL LESEN' : 'READ ARTICLE'} &rarr;
-                                </div>
-                            </div>
-                        </div>
-                    </Link>
-                  </div>
-                )}
+                ) : null}
               </MenuItem>
             ))}
           </Menu>

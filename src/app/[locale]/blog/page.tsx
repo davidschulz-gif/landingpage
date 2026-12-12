@@ -56,8 +56,8 @@ export default function BlogIndexPage() {
             </motion.div>
 
             <div className='space-y-6'>
-              {BLOG_ARTICLES.map((article, index) => (
-                <Link key={article.id} href={article.href} className='block group'>
+              {BLOG_ARTICLES.map((article, index) => {
+                const cardContent = (
                   <motion.article
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -106,14 +106,34 @@ export default function BlogIndexPage() {
 
                       <div className='pt-1'>
                         <span className='inline-flex items-center gap-2 font-bold text-xs bg-transparent text-black border border-[#e5e7eb] px-4 py-2 rounded-lg uppercase tracking-wider group-hover:bg-black group-hover:text-white group-hover:border-black transition-colors'>
-                          {isDe ? 'ARTIKEL LESEN' : 'READ ARTICLE'}
+                          {article.ctaLabel ? article.ctaLabel[lang] : isDe ? 'ARTIKEL LESEN' : 'READ ARTICLE'}
                           <ArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
                         </span>
                       </div>
                     </div>
                   </motion.article>
-                </Link>
-              ))}
+                )
+
+                if (article.externalUrl) {
+                  return (
+                    <a
+                      key={article.id}
+                      href={article.externalUrl[lang]}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='block group'
+                    >
+                      {cardContent}
+                    </a>
+                  )
+                }
+
+                return (
+                  <Link key={article.id} href={article.href || '/blog'} className='block group'>
+                    {cardContent}
+                  </Link>
+                )
+              })}
             </div>
           </div>
         </main>
