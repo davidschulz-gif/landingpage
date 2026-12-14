@@ -15,6 +15,10 @@ import {
   normalizeCouponCode,
   hasAvailableDiscountSlots,
   formatDiscountLabel,
+  STANDARD_PROMO_CODE,
+  TEMPORARY_PROMO_CAMPAIGN,
+  isTemporaryPromoActive,
+  getDefaultPromoCode,
 } from '@/lib/coupon-storage'
 
 interface FlashSaleHeaderMarqueeProps {
@@ -24,8 +28,6 @@ interface FlashSaleHeaderMarqueeProps {
   forceExpired?: boolean
 }
 
-const DEFAULT_PROMO_CODE = 'T30'
-
 export function FlashSaleHeaderMarquee({
   couponCode: propCode,
   discountText: propDiscountText,
@@ -34,11 +36,12 @@ export function FlashSaleHeaderMarquee({
 }: FlashSaleHeaderMarqueeProps) {
   const locale = useLocale()
   const isDe = locale === 'de'
+  const defaultPromoCode = getDefaultPromoCode()
 
   // Hidden until backend/API confirms a valid active discount is available
   const [internalVisible, setInternalVisible] = useState(false)
   const [marqueeMode, setMarqueeMode] = useState<'promo' | 'countdown'>('promo')
-  const [couponCode, setCouponCode] = useState(normalizeCouponCode(propCode) || DEFAULT_PROMO_CODE)
+  const [couponCode, setCouponCode] = useState(normalizeCouponCode(propCode) || defaultPromoCode)
   const [discountText, setDiscountText] = useState(propDiscountText || '')
   const [timeLeft, setTimeLeft] = useState<number>(24 * 60 * 60)
   const [copied, setCopied] = useState(false)
@@ -64,6 +67,9 @@ export function FlashSaleHeaderMarquee({
         }
       }
 
+      const currentDefaultCode = getDefaultPromoCode()
+      const tempActive = isTemporaryPromoActive()
+
       if (propCode) {
         pushCandidate(propCode)
       } else {
@@ -72,10 +78,19 @@ export function FlashSaleHeaderMarquee({
           pushCandidate(searchParams.get('promoCode') || searchParams.get('coupon'))
         }
         const active = getActiveCoupon()
-        if (active) {
-          pushCandidate(active.code)
+        if (tempActive) {
+          // During the temporary X40 campaign (until 19.12.2026), prioritize X40 over a stale cached T30
+          if (active && active.code !== STANDARD_PROMO_CODE) {
+            pushCandidate(active.code)
+          }
+          pushCandidate(currentDefaultCode)
+        } else {
+          // After 19.12.2026, automatically revert to STANDARD_PROMO_CODE ('T30')
+          if (active && active.code !== TEMPORARY_PROMO_CAMPAIGN.code) {
+            pushCandidate(active.code)
+          }
+          pushCandidate(currentDefaultCode)
         }
-        pushCandidate(DEFAULT_PROMO_CODE)
       }
 
       for (const candidate of candidates) {
@@ -224,7 +239,7 @@ export function FlashSaleHeaderMarquee({
       }
 
       if (e.detail.isApplied) {
-        const code = normalizeCouponCode(e.detail.code || DEFAULT_PROMO_CODE)
+        const code = normalizeCouponCode(e.detail.code || getDefaultPromoCode())
         if (
           !code ||
           isCouponExpired(code) ||
@@ -308,9 +323,15 @@ export function FlashSaleHeaderMarquee({
   if (!isVisible || !discountText) return null
 
   const isPromo = marqueeMode === 'promo'
+  const isTempX40Banner =
+    couponCode === TEMPORARY_PROMO_CAMPAIGN.code && isTemporaryPromoActive()
 
-  const messagePromoDE = `TEMPORÄRE AKTION • ${discountText} • CODE: ${couponCode}`
-  const messagePromoEN = `TEMPORARY PROMOTION • ${discountText} • CODE: ${couponCode}`
+  const messagePromoDE = isTempX40Banner
+    ? `TEMPORÄRE AKTION • ${discountText} • NUR BIS ${TEMPORARY_PROMO_CAMPAIGN.endDateLabelDE} • CODE: ${couponCode}`
+    : `TEMPORÄRE AKTION • ${discountText} • CODE: ${couponCode}`
+  const messagePromoEN = isTempX40Banner
+    ? `TEMPORARY PROMOTION • ${discountText} • ENDS ${TEMPORARY_PROMO_CAMPAIGN.endDateLabelEN} • CODE: ${couponCode}`
+    : `TEMPORARY PROMOTION • ${discountText} • CODE: ${couponCode}`
 
   const messageActiveDE =
     'Begrenzte Plätze verfügbar. Dieser Platz ist für 24 Stunden für Sie reserviert.'

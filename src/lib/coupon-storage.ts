@@ -27,6 +27,33 @@ const ACTIVE_COUPON_KEY = 'typus_active_coupon_code'
 export const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000 // 24 hours (86,400,000 ms)
 export const TWO_DAYS_COOLDOWN_MS = 2 * 24 * 60 * 60 * 1000 // 2 days (172,800,000 ms)
 
+/**
+ * Standard evergreen promo code (restored automatically after temporary campaigns end).
+ */
+export const STANDARD_PROMO_CODE = 'T30'
+
+/**
+ * Temporary X40 campaign (40% off) ending on 19.12.2026 23:59:59 CET (Europe/Berlin).
+ * After this timestamp, the site automatically reverts to STANDARD_PROMO_CODE ('T30').
+ */
+export const TEMPORARY_PROMO_CAMPAIGN = {
+  code: 'X40',
+  discountPercent: 40,
+  endsAt: new Date('2026-12-19T23:59:59+01:00').getTime(),
+  endDateLabelDE: '19.12.2026',
+  endDateLabelEN: 'Dec 19, 2026',
+} as const
+
+export function isTemporaryPromoActive(now: number = Date.now()): boolean {
+  return now <= TEMPORARY_PROMO_CAMPAIGN.endsAt
+}
+
+export function getDefaultPromoCode(now: number = Date.now()): string {
+  return isTemporaryPromoActive(now)
+    ? TEMPORARY_PROMO_CAMPAIGN.code
+    : STANDARD_PROMO_CODE
+}
+
 export const EXPIRED_COUPON_MESSAGE_DE =
   'Kein Rabatt verfügbar. Versuchen Sie es in einigen Tagen noch einmal. Gelegentlich werden rabattierte Plätze vorübergehend frei.'
 
@@ -119,6 +146,11 @@ export function isCouponBlocked(code?: string | null): boolean {
 
   const normalized = normalizeCouponCode(code)
   if (!normalized) return false
+
+  // If the temporary X40 campaign has passed its 19.12.2026 end date, treat X40 as expired
+  if (normalized === TEMPORARY_PROMO_CAMPAIGN.code && !isTemporaryPromoActive()) {
+    return true
+  }
 
   const record = getCouponRecord(normalized)
   if (!record) return false
@@ -244,7 +276,11 @@ export function getCouponActivation(code?: string | null): CouponActivationRecor
 
   return {
     code: normalized,
-    discountText: record.discountText || '30% OFF',
+    discountText:
+      record.discountText ||
+      (normalized === TEMPORARY_PROMO_CAMPAIGN.code
+        ? `${TEMPORARY_PROMO_CAMPAIGN.discountPercent}% OFF`
+        : '30% OFF'),
     activatedAt: record.activatedAt,
     expiresAt: record.expiresAt,
     cooldownUntil: record.cooldownUntil || (record.expiresAt + TWO_DAYS_COOLDOWN_MS),
@@ -297,12 +333,20 @@ export function saveCouponActivation(
     // Fresh cycle: 24 hours active + 2 days cooldown!
     activatedAt = now
     expiresAt = now + TWENTY_FOUR_HOURS_MS
+    if (normalized === TEMPORARY_PROMO_CAMPAIGN.code) {
+      expiresAt = Math.min(expiresAt, TEMPORARY_PROMO_CAMPAIGN.endsAt)
+    }
     cooldownUntil = expiresAt + TWO_DAYS_COOLDOWN_MS
   }
 
+  const defaultLabel =
+    normalized === TEMPORARY_PROMO_CAMPAIGN.code
+      ? `${TEMPORARY_PROMO_CAMPAIGN.discountPercent}% OFF`
+      : '30% OFF'
+
   const record: CouponActivationRecord = {
     code: normalized,
-    discountText: discountText || existing?.discountText || '30% OFF',
+    discountText: discountText || existing?.discountText || defaultLabel,
     activatedAt,
     expiresAt,
     cooldownUntil,

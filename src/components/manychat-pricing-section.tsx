@@ -1258,6 +1258,13 @@ export function ManyChatPricingSection({
       agentCredits: businessFetchedData?.agentCredits ?? teamFallbackTier?.agentCredits ?? activeTeamSeats * 1000,
     }
 
+    // Shared team-collaboration features (PRO 2+ seats and TEAM)
+    const teamCollabFeatures = [
+      { hasFeature: true, text: locale === 'de' ? 'Teamzugriff' : 'Team access' },
+      { hasFeature: true, text: locale === 'de' ? 'Gemeinsamer Arbeitsbereich' : 'Shared workspace' },
+      { hasFeature: true, text: locale === 'de' ? 'Gemeinsame Zeichenfläche (Shared Canvas)' : 'Shared canvas' },
+    ]
+
     // Pro (backend-managed seats)
     const baseProPlan = professionalPlans.find(p => p.id === 'pro') || professionalPlans[2]
     const proPlan = {
@@ -1269,7 +1276,21 @@ export function ManyChatPricingSection({
       fetchedData: proFetchedData,
       popular: true,
       badgeTextKey: 'mostPopular',
-      features: baseProPlan.features.map(f => {
+      features: baseProPlan.features.flatMap((f): Array<{ text: string; hasFeature: boolean; isHeading?: boolean }> => {
+        if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
+          if (activeProSeats <= 1) {
+            return [{ hasFeature: true, text: locale === 'de' ? 'Individuelle Zugänge' : 'Individual access' }]
+          }
+          return teamCollabFeatures
+        }
+        return [mapProFeature(f)]
+      }),
+      targetAudience: t('plans.pro.targetAudience'),
+      billingCycle: profBillingCycle
+    }
+
+    function mapProFeature(f: any): { text: string; hasFeature: boolean } {
+      {
         if (typeof f === 'object' && f.text.includes('2000 CREDITS')) {
           return {
             hasFeature: true,
@@ -1282,22 +1303,11 @@ export function ManyChatPricingSection({
             text: `${proAgentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
           }
         }
-        if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
-          return {
-            hasFeature: true,
-            text: locale === 'de'
-              ? (activeProSeats === 1 ? '1 Zugang im Team-Workspace' : `${activeProSeats} Zugänge im Team-Workspace`)
-              : (activeProSeats === 1 ? '1 Seat • Personal Workspace' : `${activeProSeats} Seats • Shared Workspace`),
-          }
-        }
         return {
-          ...f,
           text: mapFeatureText(f),
           hasFeature: typeof f === 'object' ? f.hasFeature : true,
         }
-      }),
-      targetAudience: t('plans.pro.targetAudience'),
-      billingCycle: profBillingCycle
+      }
     }
 
     // Team (backend-managed seats)
@@ -1312,33 +1322,23 @@ export function ManyChatPricingSection({
       yearlyPrice: { eur: `€${activeTeamTier.yearlyTotal}`, usd: `$${activeTeamTier.yearlyTotal}` },
       fetchedData: businessFetchedData,
       badgeTextKey: 'bestOffer',
-      features: baseBusinessPlan.features.map(f => {
-        if (typeof f === 'object' && f.text.includes('10000 CREDITS')) {
-          return {
-            hasFeature: true,
-            text: `${teamCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
-          }
-        }
-        if (typeof f === 'object' && (f.text.includes('5000 DRAFTY AI CREDITS') || f.text.includes('5000 AI AGENT CREDITS'))) {
-          return {
-            hasFeature: true,
-            text: `${teamAgentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
-          }
-        }
-        if (typeof f === 'object' && f.text.includes('TEAM ACCESS')) {
-          return {
-            hasFeature: true,
-            text: locale === 'de'
-              ? (activeTeamSeats === 1 ? '1 Zugang im Team-Workspace' : `${activeTeamSeats} Zugänge im Team-Workspace`)
-              : (activeTeamSeats === 1 ? '1 Seat • Personal Workspace' : `${activeTeamSeats} Seats • Shared Workspace`),
-          }
-        }
-        return {
-          ...f,
-          text: mapFeatureText(f),
-          hasFeature: typeof f === 'object' ? f.hasFeature : true,
-        }
-      }),
+      features: [
+        {
+          hasFeature: true,
+          text: `${teamCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'CREDITS / Monat' : 'CREDITS /month'}`,
+        },
+        {
+          hasFeature: true,
+          text: `${teamAgentCredits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} ${locale === 'de' ? 'DRAFTY AI CREDITS / Monat' : 'DRAFTY AI CREDITS /month'}`,
+        },
+        {
+          hasFeature: true,
+          isHeading: true,
+          text: locale === 'de' ? 'Alles aus PRO, zusätzlich:' : 'Everything in PRO, plus:',
+        },
+        ...teamCollabFeatures,
+        { hasFeature: true, text: mapFeatureText({ text: '1:1 LIVE VIDEO CALL 1X/MONTH' }) },
+      ],
       targetAudience: t('plans.business.targetAudience'),
       billingCycle: profBillingCycle
     }
@@ -2460,7 +2460,7 @@ const threeDStaticData: Record<string, { description: string; features: string[]
                 .filter(plan => !(plan.id === 'test' && profBillingCycle === 'yearly'))
                 .map((plan, index) => (
             
-                <div key={plan.id || index} className='w-full z-10 relative'>
+                <div key={plan.id || index} className='w-full h-full z-10 relative flex flex-col'>
                   {plan.id === 'pro' && (
                     <div className='absolute -top-20 -right-6 hidden lg:block animate-bounce-slow pointer-events-none'>
                       <div className='flex flex-col items-center gap-1'>
@@ -3153,7 +3153,7 @@ function PricingCard({
 
   return (
     <div
-      className={`flex ${plan.planType === 'ENTERPRISE' ? 'min-h-[480px]' : 'min-h-[700px]'} mb-4 flex-col p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group rounded-2xl ${
+      className={`flex h-full flex-1 ${plan.planType === 'ENTERPRISE' ? 'min-h-[480px]' : 'min-h-[700px]'} mb-4 flex-col p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group rounded-2xl ${
         isFeatured
           ? 'card-featured-red-border shadow-md hover:shadow-xl'
           : isTeamPlan
@@ -3372,6 +3372,18 @@ function PricingCard({
               typeof feature === 'string' ? feature : feature.text
             const hasFeature =
               typeof feature === 'object' ? feature.hasFeature : true
+
+            if (typeof feature === 'object' && (feature as any).isHeading) {
+              return (
+                <li
+                  key={index}
+                  className='text-xs font-bold text-black pt-3 pb-1.5 border-b border-gray-100 text-left'
+                  style={{ fontFamily: 'Arial' }}
+                >
+                  {featureText}
+                </li>
+              )
+            }
 
             return (
               <li
