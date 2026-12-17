@@ -19,6 +19,7 @@ import {
   TEMPORARY_PROMO_CAMPAIGN,
   isTemporaryPromoActive,
   getDefaultPromoCode,
+  usesSessionExpiration,
 } from '@/lib/coupon-storage'
 
 interface FlashSaleHeaderMarqueeProps {
@@ -128,29 +129,32 @@ export function FlashSaleHeaderMarquee({
           const dynamicLabel =
             propDiscountText || formatDiscountLabel(data.discount, isDe)
 
-          const existingActivation = getCouponActivation(verifiedCode)
-          if (existingActivation && !isCouponExpired(verifiedCode)) {
-            setCouponCode(verifiedCode)
-            setDiscountText(dynamicLabel)
-            setMarqueeMode('countdown')
-            setTimeLeft(
-              Math.max(0, Math.floor((existingActivation.expiresAt - Date.now()) / 1000))
-            )
-            setInternalVisible(true)
-            return
-          }
-
-          if (propIsVisible && propCode) {
-            const record = saveCouponActivation(verifiedCode, dynamicLabel, data.discount)
-            if (record.isExpired) {
-              continue
+          // Only T30 enters 24h session countdown mode; temporary codes stay in promo mode without 24h expiry
+          if (usesSessionExpiration(verifiedCode)) {
+            const existingActivation = getCouponActivation(verifiedCode)
+            if (existingActivation && !isCouponExpired(verifiedCode)) {
+              setCouponCode(verifiedCode)
+              setDiscountText(dynamicLabel)
+              setMarqueeMode('countdown')
+              setTimeLeft(
+                Math.max(0, Math.floor((existingActivation.expiresAt - Date.now()) / 1000))
+              )
+              setInternalVisible(true)
+              return
             }
-            setCouponCode(record.code)
-            setDiscountText(dynamicLabel)
-            setMarqueeMode('countdown')
-            setTimeLeft(Math.max(0, Math.floor((record.expiresAt - Date.now()) / 1000)))
-            setInternalVisible(true)
-            return
+
+            if (propIsVisible && propCode) {
+              const record = saveCouponActivation(verifiedCode, dynamicLabel, data.discount)
+              if (record.isExpired) {
+                continue
+              }
+              setCouponCode(record.code)
+              setDiscountText(dynamicLabel)
+              setMarqueeMode('countdown')
+              setTimeLeft(Math.max(0, Math.floor((record.expiresAt - Date.now()) / 1000)))
+              setInternalVisible(true)
+              return
+            }
           }
 
           setCouponCode(verifiedCode)
@@ -178,9 +182,9 @@ export function FlashSaleHeaderMarquee({
     return () => controller.abort()
   }, [validateAndSyncDiscount])
 
-  // 2. Real-time countdown timer that strictly references the expirationTimestamp
+  // 2. Real-time countdown timer that strictly applies to T30 (24h session expiration)
   useEffect(() => {
-    if (!isVisible || marqueeMode !== 'countdown') return
+    if (!isVisible || marqueeMode !== 'countdown' || !usesSessionExpiration(couponCode)) return
 
     const hideExpired = (codeToExpire: string) => {
       markCouponAsExpired(codeToExpire)
@@ -265,8 +269,12 @@ export function FlashSaleHeaderMarquee({
 
         setCouponCode(record.code)
         setDiscountText(record.discountText)
-        setMarqueeMode('countdown')
-        setTimeLeft(Math.max(0, Math.floor((record.expiresAt - Date.now()) / 1000)))
+        if (usesSessionExpiration(record.code)) {
+          setMarqueeMode('countdown')
+          setTimeLeft(Math.max(0, Math.floor((record.expiresAt - Date.now()) / 1000)))
+        } else {
+          setMarqueeMode('promo')
+        }
         setInternalVisible(true)
       } else {
         validateAndSyncDiscount()

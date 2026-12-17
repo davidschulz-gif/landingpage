@@ -615,6 +615,34 @@
     "subtitle": "Discover how architects and designers are using Typus.AI to transform their workflows.",
     "collaborationBtn": "Creator Collaboration"
   },
+  "AcademyReels": {
+    "title": "Quick Tutorials & Workflows",
+    "subtitle": "Short step-by-step reels covering Layer Studio, Speckle 3D workflows, floor plans, materials, and upscaling.",
+    "academyBtn": "Explore Full Academy",
+    "categories": {
+      "all": "All",
+      "layerEdit": "Layer Studio & Editing",
+      "speckle3d": "3D & Speckle",
+      "floorPlan3d": "2D Floor Plan to 3D",
+      "createMaterials": "Create & Materials",
+      "upscale": "Upscale"
+    },
+    "items": {
+      "Dg-LOboPDA8": "Layer Studio: Edit Materials & Lighting",
+      "Dg4awiIvSff": "From 2D Floor Plan to 3D Building",
+      "Dgy_cCqvYm4": "Speckle 3D Sync & Facade Materials",
+      "DgwZdatPM35": "From Revit to Typus 3D Rendering",
+      "DgcBdECBazQ": "Selective Facade & Window Editing",
+      "DgMt80yiFbY": "From Sketch to Photorealistic Render",
+      "Df4MFm-jfiw": "Design Variants with Material Libraries",
+      "DfmVEGcGwEi": "Material Selection & Surface Comparison",
+      "DOQrXRlDLNT": "Create: Input Types",
+      "DON7E5QDJTR": "Create: Trending Art Presets",
+      "DN8l7aFjNE1": "Create: Unique Features",
+      "DO0oqUaDERX": "AI Image Editing & Refinements",
+      "DOIxzr4jAHH": "High-Resolution Architectural Upscaling"
+    }
+  },
   "Reviews": {
     "title": "What Our Users Say",
     "viewAllReviews": "View All Reviews"

@@ -54,6 +54,15 @@ export function getDefaultPromoCode(now: number = Date.now()): string {
     : STANDARD_PROMO_CODE
 }
 
+/**
+ * Only the permanent fallback promo code (T30) uses the 24-hour session timer
+ * and 2-day cooldown cycle. Temporary campaign codes (e.g. X40) never expire
+ * mid-campaign after 24 hours within a session.
+ */
+export function usesSessionExpiration(code?: string | null): boolean {
+  return normalizeCouponCode(code) === STANDARD_PROMO_CODE
+}
+
 export const EXPIRED_COUPON_MESSAGE_DE =
   'Kein Rabatt verfügbar. Versuchen Sie es in einigen Tagen noch einmal. Gelegentlich werden rabattierte Plätze vorübergehend frei.'
 
@@ -152,6 +161,19 @@ export function isCouponBlocked(code?: string | null): boolean {
     return true
   }
 
+  // Non-T30 temporary codes must NOT expire or enter a cooldown block after 24h in a session
+  if (!usesSessionExpiration(normalized)) {
+    const expiredKey = getCouponExpiredKey(normalized)
+    if (window.localStorage.getItem(expiredKey)) {
+      window.localStorage.removeItem(expiredKey)
+    }
+    const existing = getCouponRecord(normalized)
+    if (existing?.isExpired) {
+      window.localStorage.removeItem(getCouponStorageKey(normalized))
+    }
+    return false
+  }
+
   const record = getCouponRecord(normalized)
   if (!record) return false
 
@@ -198,6 +220,12 @@ export function markCouponAsExpired(code: string): void {
 
   const normalized = normalizeCouponCode(code)
   if (!normalized) return
+
+  // Only T30 enters the 2-day expired cooldown cycle; temporary codes never lock out per session
+  if (!usesSessionExpiration(normalized)) {
+    removeCouponActivation(normalized)
+    return
+  }
 
   const now = Date.now()
   const key = getCouponStorageKey(normalized)
@@ -248,7 +276,9 @@ export function getCouponActivation(code?: string | null): CouponActivationRecor
   const normalized = normalizeCouponCode(code)
   if (!normalized) return null
 
-  // If in the 2-day block, return null
+  const hasSessionExpiry = usesSessionExpiration(normalized)
+
+  // If in the 2-day block (T30) or past campaign end date (X40), return null
   if (isCouponBlocked(normalized)) {
     return null
   }
@@ -268,11 +298,17 @@ export function getCouponActivation(code?: string | null): CouponActivationRecor
     return null
   }
 
-  // Check 24-hour expiration
-  if (record.expiresAt <= now || record.isExpired) {
+  // Check 24-hour session expiration ONLY for T30
+  if (hasSessionExpiry && (record.expiresAt <= now || record.isExpired)) {
     markCouponAsExpired(normalized)
     return null
   }
+
+  const effectiveExpiresAt = hasSessionExpiry
+    ? record.expiresAt
+    : (normalized === TEMPORARY_PROMO_CAMPAIGN.code
+        ? TEMPORARY_PROMO_CAMPAIGN.endsAt
+        : now + TWENTY_FOUR_HOURS_MS)
 
   return {
     code: normalized,
@@ -282,8 +318,8 @@ export function getCouponActivation(code?: string | null): CouponActivationRecor
         ? `${TEMPORARY_PROMO_CAMPAIGN.discountPercent}% OFF`
         : '30% OFF'),
     activatedAt: record.activatedAt,
-    expiresAt: record.expiresAt,
-    cooldownUntil: record.cooldownUntil || (record.expiresAt + TWO_DAYS_COOLDOWN_MS),
+    expiresAt: effectiveExpiresAt,
+    cooldownUntil: hasSessionExpiry ? (record.cooldownUntil || (effectiveExpiresAt + TWO_DAYS_COOLDOWN_MS)) : effectiveExpiresAt,
     isExpired: false,
     discount: record.discount,
   }
@@ -303,7 +339,9 @@ export function saveCouponActivation(
   const normalized = normalizeCouponCode(code)
   const now = Date.now()
 
-  // If currently blocked during the 2-day window, refuse re-activation
+  const hasSessionExpiry = usesSessionExpiration(normalized)
+
+  // If currently blocked during the 2-day window (or campaign ended), refuse re-activation
   if (isCouponBlocked(normalized)) {
     const existing = getCouponRecord(normalized)
     return {
@@ -317,25 +355,30 @@ export function saveCouponActivation(
     }
   }
 
-  // Check if an existing valid activation already exists (within 24h window)
+  // Check if an existing valid activation already exists
   const existing = getCouponActivation(normalized)
 
   let activatedAt: number
   let expiresAt: number
   let cooldownUntil: number
 
-  if (existing && existing.expiresAt > now && !existing.isExpired) {
-    // Reuse original timestamps during valid window
+  if (!hasSessionExpiry) {
+    // Temporary codes (like X40) never expire per 24h session window
+    activatedAt = existing?.activatedAt || now
+    expiresAt =
+      normalized === TEMPORARY_PROMO_CAMPAIGN.code
+        ? TEMPORARY_PROMO_CAMPAIGN.endsAt
+        : now + 365 * TWENTY_FOUR_HOURS_MS
+    cooldownUntil = expiresAt
+  } else if (existing && existing.expiresAt > now && !existing.isExpired) {
+    // Reuse original timestamps during valid 24h window for T30
     activatedAt = existing.activatedAt
     expiresAt = existing.expiresAt
     cooldownUntil = existing.cooldownUntil || (expiresAt + TWO_DAYS_COOLDOWN_MS)
   } else {
-    // Fresh cycle: 24 hours active + 2 days cooldown!
+    // Fresh T30 cycle: 24 hours active + 2 days cooldown!
     activatedAt = now
     expiresAt = now + TWENTY_FOUR_HOURS_MS
-    if (normalized === TEMPORARY_PROMO_CAMPAIGN.code) {
-      expiresAt = Math.min(expiresAt, TEMPORARY_PROMO_CAMPAIGN.endsAt)
-    }
     cooldownUntil = expiresAt + TWO_DAYS_COOLDOWN_MS
   }
 

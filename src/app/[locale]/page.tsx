@@ -123,6 +123,16 @@ const CreatorShowcaseSection = dynamic(
   }
 )
 
+const AcademyReelsSection = dynamic(
+  () =>
+    import('@/components/academy-reels-section').then(
+      mod => mod.AcademyReelsSection
+    ),
+  {
+    loading: () => <div className='h-96 bg-gray-100 animate-pulse' />,
+  }
+)
+
 const RightsSection = dynamic(
   () => import('@/components/rights-section').then(mod => mod.RightsSection),
   {
@@ -702,6 +712,16 @@ export default function Home() {
           viewport={{ once: true, margin: '-100px' }}
         >
           <CreatorShowcaseSection style={{ backgroundColor: '#f7f5f0' }} />
+        </Reveal>
+
+        {/* Academy Short-Form Tutorials Section */}
+        <Reveal
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '-100px' }}
+        >
+          <AcademyReelsSection />
         </Reveal>
 
         {/* Reviews Section with Marquee */}

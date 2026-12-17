@@ -615,6 +615,34 @@
     "subtitle": "Entdecken Sie, wie Architekten und Designer Typus.AI nutzen, um ihre Workflows zu transformieren.",
     "collaborationBtn": "Creator-Kooperation"
   },
+  "AcademyReels": {
+    "title": "Kurz-Tutorials & Workflows",
+    "subtitle": "Kurze Schritt-für-Schritt-Reels zu Ebenen-Studio, Speckle 3D-Workflows, Grundrissen, Materialien und Upscaling.",
+    "academyBtn": "Zur gesamten Akademie",
+    "categories": {
+      "all": "Alle",
+      "layerEdit": "Ebenen-Studio & Bearbeitung",
+      "speckle3d": "3D & Speckle",
+      "floorPlan3d": "2D-Grundriss zu 3D",
+      "createMaterials": "Erstellen & Materialien",
+      "upscale": "Hochskalieren"
+    },
+    "items": {
+      "Dg-LOboPDA8": "Layer Studio: Material & Licht anpassen",
+      "Dg4awiIvSff": "Vom 2D-Grundriss zum 3D-Gebäude",
+      "Dgy_cCqvYm4": "Speckle 3D-Sync & Fassadenmaterialien",
+      "DgwZdatPM35": "Von Revit direkt zum Typus-Rendering",
+      "DgcBdECBazQ": "Fassaden & Fenster gezielt bearbeiten",
+      "DgMt80yiFbY": "Vom Entwurf zur Fotorealistik",
+      "Df4MFm-jfiw": "Entwurfsvarianten mit Materialbibliothek",
+      "DfmVEGcGwEi": "Materialauswahl im Entwurfsprozess",
+      "DOQrXRlDLNT": "Erstellen: Eingabetypen",
+      "DON7E5QDJTR": "Erstellen: Trending Art-Voreinstellungen",
+      "DN8l7aFjNE1": "Erstellen: Einzigartige Funktionen",
+      "DO0oqUaDERX": "KI-Bildbearbeitung & Feinschliff",
+      "DOIxzr4jAHH": "Hochauflösendes Architektur-Upscaling"
+    }
+  },
   "Reviews": {
     "title": "Was Unsere Nutzer Sagen",
     "viewAllReviews": "Alle Bewertungen ansehen"
