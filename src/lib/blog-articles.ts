@@ -1,10 +1,8 @@
-import { appUrl } from '@/lib/constants'
-
 export type BlogLocale = 'de' | 'en'
 
 export interface BlogArticleItem {
   id: string
-  href?: string
+  href?: string | Record<BlogLocale, string>
   externalUrl?: Record<BlogLocale, string>
   image: string
   badge: Record<BlogLocale, string>
@@ -108,9 +106,9 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
   },
   {
     id: '3d-step-by-step-guide',
-    externalUrl: {
-      de: `${appUrl}/guides/3d-modell-mit-ki-rendern`,
-      en: `${appUrl}/guides/render-3d-model-ai`,
+    href: {
+      de: '/guides/3d-modell-mit-ki-rendern',
+      en: '/guides/render-3d-model-ai',
     },
     image: '/images/3d-view/speckle_03_workstation_louvre.png',
     badge: {

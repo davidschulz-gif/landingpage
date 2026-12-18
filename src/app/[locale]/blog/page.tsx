@@ -128,8 +128,13 @@ export default function BlogIndexPage() {
                   )
                 }
 
+                const resolvedHref =
+                  typeof article.href === 'string'
+                    ? article.href
+                    : article.href?.[lang] || '/blog'
+
                 return (
-                  <Link key={article.id} href={article.href || '/blog'} className='block group'>
+                  <Link key={article.id} href={resolvedHref} className='block group'>
                     {cardContent}
                   </Link>
                 )

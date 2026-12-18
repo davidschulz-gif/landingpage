@@ -11,6 +11,8 @@ const ROUTES: Array<{
   { path: '/blog', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/blog/nano-banana-3-for-architecture', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/3d-view', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/guides/render-3d-model-ai', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/guides/3d-modell-mit-ki-rendern', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/create', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/upscale', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/ai-floor-plan-generator', changeFrequency: 'weekly', priority: 0.8 },

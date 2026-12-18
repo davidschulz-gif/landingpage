@@ -136,7 +136,7 @@ export default function ThreeDViewLandingPage() {
                 </a>
 
                 <a
-                  href={`${appUrl}/guides/${isDe ? '3d-modell-mit-ki-rendern' : 'render-3d-model-ai'}`}
+                  href={`${appUrl}/academy`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-bold text-sm border border-neutral-300 dark:border-neutral-700 transition flex items-center gap-2"
@@ -144,6 +144,14 @@ export default function ThreeDViewLandingPage() {
                   <BookOpen className="w-4 h-4" />
                   <span>{isDe ? 'Schritt für Schritt Anleitung' : 'Step-by-Step Guide'}</span>
                 </a>
+
+                <Link
+                  href={`/${locale}/guides/${isDe ? '3d-modell-mit-ki-rendern' : 'render-3d-model-ai'}`}
+                  className="px-6 py-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-bold text-sm border border-neutral-300 dark:border-neutral-700 transition flex items-center gap-2"
+                >
+                  <Globe className="w-4 h-4" />
+                  <span>{isDe ? '3D-Kontext Anleitung' : '3D Context Guide'}</span>
+                </Link>
               </div>
 
               {/* Key Trust Stats & Pills */}
