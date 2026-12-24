@@ -5,7 +5,7 @@ import { CheckCircle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { appUrl, apiUrl, landingPageUrl } from '@/lib/constants'
 import Script from 'next/script'
 
@@ -15,6 +15,7 @@ function ThankYouContent() {
   const sessionId = searchParams.get('session_id')
   const [user, setUser] = useState<any>();
   const [isLoading, setIsLoading] = useState(false);
+  const hasPushedPurchaseRef = useRef(false);
 
   // Function to report conversion to Google Ads
   // const reportGoogleAdsConversion = (userData: any) => {
@@ -41,22 +42,30 @@ function ThankYouContent() {
       const data = await res.json();
       if (data && data.session_details) {
         const s = data.session_details;
+        const paidAmount = (s?.paid_amount ?? s?.item?.paid_price ?? s?.item?.price ?? 0) / 100;
+        const isTrial = Boolean(s?.is_trial || paidAmount <= 0);
+        const conversionAmount = isTrial ? 0 : (s?.conversion_value ?? paidAmount * 100) / 100;
+        const transactionId = s?.transaction_id || s?.subscription_id || sessionId;
+        const itemCurrency = (s?.currency || s?.item?.currency || 'EUR').toUpperCase();
         setUser({
           name: s?.customer_details?.name,
           email: s?.customer_details?.email,
           phone: s?.customer_details?.phone,
           address: s?.customer_details?.address,
           payment_status: s?.payment_status,
+          is_trial: isTrial,
           id: sessionId,
-          transaction_id: sessionId,
-          amount: (s?.item?.price || 0) / 100,
-          currency: s?.item?.currency?.toUpperCase(),
+          transaction_id: transactionId,
+          amount: paidAmount,
+          conversion_amount: conversionAmount,
+          paid_amount: paidAmount,
+          currency: itemCurrency,
           onboardingData: s?.onboardingData,
           item: {
             item_name: s?.item?.name,
             item_id: s?.item?.product_id,
-            price: s?.item?.price / 100,
-            quantity: s?.item?.quantity
+            price: conversionAmount,
+            quantity: s?.item?.quantity || 1
           },
           plan: s?.item?.name, // Extracting plan name for display
           metadata: s?.metadata, // Store metadata for GTM
@@ -75,101 +84,84 @@ function ThankYouContent() {
 
   const pushPurchaseToDataLayer = (data: any) => {
     try {
-      if (!user || user?.payment_status !== 'paid') {
+      if (!data || data?.payment_status !== 'paid' || data?.is_trial || (data?.conversion_amount ?? 0) <= 0 || hasPushedPurchaseRef.current) {
+        if (data?.is_trial || (data?.conversion_amount ?? 0) <= 0) {
+          console.log('Free trial or zero amount purchase, skipping conversion tracking');
+        }
         return;
       }
 
       const executePush = () => {
-        const customerName = user?.name || "";
-        const firstName = customerName.split(" ").shift() || "";
-        const lastName = customerName.split(" ").length > 1 ? customerName.split(" ").pop() : "";
+        if (hasPushedPurchaseRef.current) return;
 
-        console.log("GTM PAYLOAD", {
+        const payload = {
           event: 'purchase',
           user_data: {
-            first_name: user?.onboardingData?.firstName,
-            last_name: user?.onboardingData?.lastName,
-            email: user?.email,
-            phone: user?.onboardingData?.phone,
-            city: user?.onboardingData?.city,
-            country: user?.onboardingData?.country,
-            postal_code: user?.onboardingData?.postalCode
+            first_name: data?.onboardingData?.firstName,
+            last_name: data?.onboardingData?.lastName,
+            email: data?.email,
+            phone: data?.onboardingData?.phone,
+            city: data?.onboardingData?.city,
+            country: data?.onboardingData?.country,
+            postal_code: data?.onboardingData?.postalCode
           },
           ecommerce: {
-            transaction_id: user?.id,
-            value: user?.amount,
-            currency: user?.currency?.toUpperCase() || 'EUR',
-            items: [user?.item]
+            transaction_id: data?.transaction_id || data?.id,
+            transactionValue: data?.conversion_amount,
+            value: data?.conversion_amount,
+            currency: data?.currency?.toUpperCase() || 'EUR',
+            items: [data?.item]
           },
-        })
+          // Attribution Data
+          ...data?.metadata?.gclid && { gclid: data?.metadata?.gclid },
+          ...data?.metadata?.utm_source && { utm_source: data?.metadata?.utm_source },
+          ...data?.metadata?.utm_medium && { utm_medium: data?.metadata?.utm_medium },
+          ...data?.metadata?.utm_campaign && { utm_campaign: data?.metadata?.utm_campaign },
+          ...data?.metadata?.utm_campaign_name && { utm_campaign_name: data?.metadata?.utm_campaign_name },
+          ...data?.metadata?.utm_content && { utm_content: data?.metadata?.utm_content },
+          ...data?.metadata?.utm_term && { utm_term: data?.metadata?.utm_term },
+          ...data?.metadata?.gad_source && { gad_source: data?.metadata?.gad_source },
+          ...data?.metadata?.gad_campaignid && { gad_campaignid: data?.metadata?.gad_campaignid },
+          ...data?.metadata?.bi && { bi: data?.metadata?.bi }
+        };
 
-        if(user?.amount <= 0) {
-          console.log('Free trial or zero amount purchase, skipping conversion tracking');
-          return;
-        }
+        console.log("GTM PAYLOAD", payload);
 
         if (typeof window !== 'undefined' && (window as any).dataLayer) {
-          (window as any).dataLayer.push({
-            event: 'purchase',
-            user_data: {
-              first_name: user?.onboardingData?.firstName,
-              last_name: user?.onboardingData?.lastName,
-              email: user?.email,
-              phone: user?.onboardingData?.phone,
-              city: user?.onboardingData?.city,
-              country: user?.onboardingData?.country,
-              postal_code: user?.onboardingData?.postalCode
-            },
-            ecommerce: {
-              transaction_id: user?.id,
-              transactionValue: user?.amount,
-              value: user?.amount,
-              currency: user?.currency?.toUpperCase() || 'EUR',
-              items: [user?.item]
-            },
-            // Attribution Data
-            ...user?.metadata?.gclid && { gclid: user?.metadata?.gclid },
-            ...user?.metadata?.utm_source && { utm_source: user?.metadata?.utm_source },
-            ...user?.metadata?.utm_medium && { utm_medium: user?.metadata?.utm_medium },
-            ...user?.metadata?.utm_campaign && { utm_campaign: user?.metadata?.utm_campaign },
-            ...user?.metadata?.utm_campaign_name && { utm_campaign_name: user?.metadata?.utm_campaign_name },
-            ...user?.metadata?.utm_content && { utm_content: user?.metadata?.utm_content },
-            ...user?.metadata?.utm_term && { utm_term: user?.metadata?.utm_term },
-            ...user?.metadata?.gad_source && { gad_source: user?.metadata?.gad_source },
-            ...user?.metadata?.gad_campaignid && { gad_campaignid: user?.metadata?.gad_campaignid },
-            ...user?.metadata?.bi && { bi: user?.metadata?.bi }
-          });
-
+          hasPushedPurchaseRef.current = true;
+          (window as any).dataLayer.push(payload);
           console.log('✅ GTM Purchase Event Pushed with User Data');
-          // reportGoogleAdsConversion(user);
         } else {
           console.warn('❌ dataLayer not found');
         }
       };
 
-      // Check for consent - if already granted or if we should wait
+      // Check for consent event; if not seen within 2s (e.g. consent was saved on a prior page),
+      // still push so GTM Consent Mode can evaluate the persisted consent state without losing the event.
       if (typeof window !== 'undefined') {
         const dataLayer = (window as any).dataLayer || [];
-        const consentGiven = dataLayer.some((entry: any) =>
-          entry.event === 'cookie_consent_update' || entry.event === 'consent_update'
-        );
+        const hasConsentEvent = (dl: any[]) =>
+          dl.some((entry: any) =>
+            entry?.event === 'cookie_consent_update' || entry?.event === 'consent_update'
+          );
 
-        if (consentGiven) {
+        if (hasConsentEvent(dataLayer)) {
           executePush();
         } else {
-          console.log('⏳ Waiting for consent before pushing purchase event...');
-          // Poll for consent or wait for event
-          let checkInterval = setInterval(() => {
+          console.log('⏳ Waiting briefly for consent update before pushing purchase event...');
+          const checkInterval = setInterval(() => {
             const currentDataLayer = (window as any).dataLayer || [];
-            if (currentDataLayer.some((entry: any) => entry.event === 'cookie_consent_update')) {
-              console.log('✅ Consent detected, pushing purchase event');
-              executePush();
+            if (hasConsentEvent(currentDataLayer)) {
+              console.log('✅ Consent update detected, pushing purchase event');
               clearInterval(checkInterval);
+              executePush();
             }
-          }, 500);
+          }, 250);
 
-          // Timeout after 5 seconds to avoid hanging
-          setTimeout(() => clearInterval(checkInterval), 5000);
+          setTimeout(() => {
+            clearInterval(checkInterval);
+            executePush();
+          }, 2000);
         }
       }
 
