@@ -1,3 +1,5 @@
+import { appUrl } from '@/lib/constants'
+
 export type BlogLocale = 'de' | 'en'
 
 export interface BlogArticleItem {
@@ -16,6 +18,43 @@ export interface BlogArticleItem {
 }
 
 export const BLOG_ARTICLES: BlogArticleItem[] = [
+  {
+    id: 'mcp-plugin-connector',
+    externalUrl: {
+      de: `${appUrl}/mcp-plugin/`,
+      en: `${appUrl}/mcp-plugin/`,
+    },
+    image: '/blog/mcp-plugin-connector/hero.png',
+    badge: {
+      de: 'MCP-PLUGIN & CONNECTOR',
+      en: 'MCP PLUGIN & CONNECTOR',
+    },
+    category: {
+      de: 'ChatGPT & Claude · 20 Tools',
+      en: 'ChatGPT & Claude · 20 Tools',
+    },
+    title: {
+      de: 'Typus MCP Plugin Connector: 3D-Architekturprojekte direkt in ChatGPT & Claude',
+      en: 'Typus MCP Plugin Connector: Architectural 3D Projects Directly in ChatGPT & Claude',
+    },
+    excerpt: {
+      de: 'Verbinden Sie Ihr Typus-Konto per OAuth 2.1 mit ChatGPT und Claude. Erstellen und prüfen Sie 3D-Architekturmodelle, laden Sie Pläne hoch und exportieren Sie verifizierte 3D/CAD-Formate.',
+      en: 'Connect your Typus account to ChatGPT and Claude via OAuth 2.1 across 20 MCP tools to create and inspect 3D building models, inspect Three.js snapshots, and export verified CAD/3D formats.',
+    },
+    date: {
+      de: 'MCP CONNECTOR',
+      en: 'MCP CONNECTOR',
+    },
+    readTime: {
+      de: '20 MCP-Tools',
+      en: '20 MCP Tools',
+    },
+    ctaLabel: {
+      de: 'MCP PLUGIN ÖFFNEN',
+      en: 'EXPLORE MCP PLUGIN',
+    },
+    featured: true,
+  },
   {
     id: 'nano-banana-3',
     href: '/blog/nano-banana-3-for-architecture',
