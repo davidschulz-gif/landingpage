@@ -903,13 +903,20 @@ export function ManyChatPricingSection({
       //   return
       // }
 
-      // if (!selectedPlanForModal.isEducational && !verifyData.isProfessional && !ignoreTrialWarning && !(selectedPlanForModal.isEducational ? eduPromoDiscount : profPromoDiscount)) {
-      //   console.log('Showing Trial Warning Modal')
-      //   setShowTrialWarning(true)
-      //   setIsModalOpen(false) // Close the main modal to show warning
-      //   setIsRedirecting(false)
-      //   return
-      // }
+      const cycleUpper = String(selectedPlanForModal.billingCycle || '').toUpperCase();
+      const planOffersTrial =
+        !selectedPlanForModal.isEducational &&
+        cycleUpper !== 'MONTHLY' &&
+        !selectedPlanForModal.isFloorPlan &&
+        !selectedPlanForModal.is3D;
+
+      if (verifyData.emailVerified && verifyData.hasUsedTrial && planOffersTrial && !ignoreTrialWarning) {
+        console.log('Showing Trial Already Used Warning Modal')
+        setShowTrialWarning(true)
+        setIsModalOpen(false) // Close the main modal to show warning
+        setIsRedirecting(false)
+        return
+      }
 
       const billingCycleMap: Record<string, string> = {
         monthly: 'MONTHLY',

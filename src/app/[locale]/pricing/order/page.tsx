@@ -93,7 +93,10 @@ function OrderContent() {
   // Promo code
   const [promoCode, setPromoCode] = useState(urlPromoCode)
   const [promoDiscount, setPromoDiscount] = useState<any>(null)
-  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam
+  const [trialAlreadyUsed, setTrialAlreadyUsed] = useState(false)
+  const [showTrialUsedPopup, setShowTrialUsedPopup] = useState(false)
+  const [pendingTrialConfirm, setPendingTrialConfirm] = useState<{ onboardingData: any; email?: string } | null>(null)
+  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam && !trialAlreadyUsed
 
   useEffect(() => {
     fetchPlans()
@@ -144,7 +147,14 @@ function OrderContent() {
           }
           
           setShowOnboarding(false)
-          await handleConfirmOrder(resData.data || {}, resData.email)
+          const tokenOffersTrial = !tokenIsEdu && tokenBilling.toLowerCase() !== 'monthly' && !tokenIsFP && !isThreeDParam
+          if (resData.hasUsedTrial && tokenOffersTrial) {
+            setTrialAlreadyUsed(true)
+            setPendingTrialConfirm({ onboardingData: resData.data || {}, email: resData.email })
+            setShowTrialUsedPopup(true)
+          } else {
+            await handleConfirmOrder(resData.data || {}, resData.email)
+          }
         } else {
           toast.error(resData.message || 'Verification link is invalid or has expired.')
           setTokenError(resData.message || 'Verification link is invalid or has expired.')
@@ -305,7 +315,14 @@ function OrderContent() {
         setIsEmailModalOpen(false)
         setShowOnboarding(false)
 
-        await handleConfirmOrder(verifyData.data || {}, userEmail.trim())
+        const planOffersTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam
+        if (verifyData.hasUsedTrial && planOffersTrial) {
+          setTrialAlreadyUsed(true)
+          setPendingTrialConfirm({ onboardingData: verifyData.data || {}, email: userEmail.trim() })
+          setShowTrialUsedPopup(true)
+        } else {
+          await handleConfirmOrder(verifyData.data || {}, userEmail.trim())
+        }
       } else if (verifyData.emailSent) {
         setEmailSent(true)
         setIsVerifyingEmail(false)
@@ -1010,6 +1027,72 @@ function OrderContent() {
           isSubmitting={isSubmitting}
         />
       )} */}
+
+      {/* Trial Already Used Warning Popup */}
+      <AnimatePresence>
+        {showTrialUsedPopup && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white p-8 shadow-2xl flex flex-col gap-6 max-w-sm w-full relative"
+            >
+              <button
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+                onClick={() => {
+                  setShowTrialUsedPopup(false)
+                  setPendingTrialConfirm(null)
+                }}
+              >
+                <X size={20} />
+              </button>
+
+              <div className="flex flex-col gap-2">
+                <h3
+                  className="text-xl text-black uppercase tracking-wider"
+                  style={{ fontFamily: 'Arial' }}
+                >
+                  {tModal('TrialWarningModal.title')}
+                </h3>
+                <p className="text-sm text-gray-600">
+                  {tModal('TrialWarningModal.description')}
+                </p>
+              </div>
+
+              <div className="flex gap-3 mt-4">
+                <Button
+                  onClick={() => {
+                    setShowTrialUsedPopup(false)
+                    setPendingTrialConfirm(null)
+                  }}
+                  className="flex-1 bg-white border border-black text-black hover:bg-gray-50 uppercase text-[10px] tracking-wider py-3"
+                  style={{ fontFamily: 'Arial' }}
+                >
+                  {tModal('TrialWarningModal.cancel')}
+                </Button>
+                <Button
+                  onClick={async () => {
+                    const pending = pendingTrialConfirm
+                    setShowTrialUsedPopup(false)
+                    setPendingTrialConfirm(null)
+                    await handleConfirmOrder(pending?.onboardingData || {}, pending?.email)
+                  }}
+                  className="flex-1 bg-black text-white hover:bg-neutral-800 uppercase text-[10px] tracking-wider py-3"
+                  style={{ fontFamily: 'Arial' }}
+                >
+                  {tModal('TrialWarningModal.proceed')}
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <ToastProvider />
     </div>

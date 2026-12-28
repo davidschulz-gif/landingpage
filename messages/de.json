@@ -586,10 +586,10 @@
     "discountOff": "% Rabatt",
     "discountOffCaps": "% RABATT",
     "TrialWarningModal": {
-      "title": "Kostenlose Testversion nicht verfügbar",
-      "description": "Die 1-tägige kostenlose Testversion ist nur für Benutzer mit geschäftlichen E-Mail-Konten verfügbar. Sie können trotzdem abonnieren, aber der Testzeitraum wird nicht angewendet.",
+      "title": "Kostenlose Testphase bereits genutzt",
+      "description": "Für dieses E-Mail-Konto wurde bereits eine kostenlose Testphase genutzt. Sie können diesen Tarif jedoch direkt ohne Testphase buchen.",
       "cancel": "Abbrechen",
-      "proceed": "Trotzdem fortfahren"
+      "proceed": "Ohne Testphase zur Kasse"
     },
     "marketingConsent": "Ich möchte Marketing-E-Mails und Updates zu neuen Funktionen erhalten",
     "privacyConsent": "Ich stimme der <privacyPolicy>Datenschutzerklärung</privacyPolicy> zu",

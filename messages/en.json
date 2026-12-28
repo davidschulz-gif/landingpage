@@ -586,10 +586,10 @@
     "discountOff": "% off",
     "discountOffCaps": "% OFF",
     "TrialWarningModal": {
-      "title": "Free Trial Not Available",
-      "description": "The 1-day free trial is only available for users with professional email accounts. You can still subscribe, but the trial period will not be applied.",
+      "title": "Free Trial Already Used",
+      "description": "This email account has already used a free trial in the past. You can still purchase this plan directly without a trial period.",
       "cancel": "Cancel",
-      "proceed": "Proceed Anyway"
+      "proceed": "Continue Without Trial"
     },
     "marketingConsent": "I would like to receive marketing emails and updates about new features",
     "privacyConsent": "I agree to the <privacyPolicy>data privacy</privacyPolicy>",
