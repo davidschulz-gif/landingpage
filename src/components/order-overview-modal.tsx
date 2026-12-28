@@ -18,8 +18,7 @@ interface OrderOverviewModalProps {
 export function OrderOverviewModal({ planId, locale, checkoutData, onClose }: OrderOverviewModalProps) {
   const isEducational = Boolean(checkoutData?.isEducational)
   const isMonthly = planId.toLowerCase().endsWith('-monthly') || String(checkoutData?.billingCycle || '').toUpperCase() === 'MONTHLY'
-  const hasAppliedPromo = Boolean(checkoutData?.promoCode && String(checkoutData.promoCode).trim())
-  const isEligibleForTrial = !isEducational && !isMonthly && !checkoutData?.isFloorPlan && !checkoutData?.is3D && !hasAppliedPromo
+  const isEligibleForTrial = !isEducational && !isMonthly && !checkoutData?.isFloorPlan && !checkoutData?.is3D
   const data = getOrderPageData(planId, locale, isEducational)
   
   const [checked1, setChecked1] = useState(false)

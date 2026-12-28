@@ -2976,6 +2976,9 @@ function PricingCard({
           discount: discount,
           stripePriceId,
           seatsCount,
+          cyclePriceVal,
+          billingCycleType: billingCycle,
+          isMultiSeat,
         }
       }
 
@@ -2991,8 +2994,10 @@ function PricingCard({
       let billingInfo = ''
       let saveInfo = ''
       let stripePriceId = ''
+      let eduCyclePriceVal = 0
 
       if (isYearly) {
+        eduCyclePriceVal = parseFloat(String(eduPlan.yearlyPrice || '0').replace(/[^0-9.]/g, '') || '0')
         mainPrice = formatPrice(eduPlan.monthlyEquivalant, isEurope)
         billingInfo = `${t('billedYearly')} (${formatPrice(eduPlan.yearlyPrice, isEurope)}/year)`
         saveInfo = t('saveWithAnnual', {
@@ -3002,6 +3007,7 @@ function PricingCard({
         if (fetchedData) {
           const yPrice = fetchedData.prices?.yearly
           if (yPrice) {
+            eduCyclePriceVal = yPrice / 100
             mainPrice = `${currencySymbol}${Math.round(yPrice / 12) / 100}`
             billingInfo = `${t('billedYearly')} (${currencySymbol}${yPrice / 100}/year)`
           }
@@ -3014,19 +3020,23 @@ function PricingCard({
           periodSaveAmount: formatPrice(eduPlan.save, isEurope),
         }
 
-        return { mainPrice, period: '/month', billingInfo, saveInfo, stripePriceId, discount }
+        return { mainPrice, period: '/month', billingInfo, saveInfo, stripePriceId, discount, cyclePriceVal: eduCyclePriceVal, billingCycleType: 'yearly', seatsCount: 1 }
       } else {
+        eduCyclePriceVal = parseFloat(String(eduPlan.monthlyPrice || '0').replace(/[^0-9.]/g, '') || '0')
         mainPrice = formatPrice(eduPlan.monthlyPrice, isEurope)
         billingInfo = t('billedMonthly')
 
         if (fetchedData) {
           const mPrice = fetchedData.prices?.monthly
-          if (mPrice) mainPrice = `${currencySymbol}${mPrice / 100}`
+          if (mPrice) {
+            eduCyclePriceVal = mPrice / 100
+            mainPrice = `${currencySymbol}${mPrice / 100}`
+          }
           stripePriceId = fetchedData.stripePrices?.MONTHLY || ''
         }
       }
 
-      return { mainPrice, period: '/month', billingInfo, saveInfo, stripePriceId }
+      return { mainPrice, period: '/month', billingInfo, saveInfo, stripePriceId, cyclePriceVal: eduCyclePriceVal, billingCycleType: 'monthly', seatsCount: 1 }
     }
   }
 
@@ -3056,11 +3066,14 @@ function PricingCard({
           let months = 1;
           if (plan.billingCycle === 'sixMonthly') {
             months = 6;
+          } else if (plan.billingCycle === 'threeMonthly') {
+            months = 3;
           } else if (plan.billingCycle === 'yearly' || (!plan.billingCycle && isYearly)) {
             months = 12;
           }
-          let discountPerMonth = (promoDiscount.value / 100) / months;
-          newVal = Math.max(0, val - discountPerMonth); // fixed amount is calculated per month equivalent
+          const seatsForFixedPromo = Number((priceInfo as any).seatsCount || 1);
+          let discountPerMonth = (promoDiscount.value / 100) / (months * seatsForFixedPromo);
+          newVal = Math.max(0, val - discountPerMonth); // fixed amount is calculated per seat per month equivalent
         }
 
         if (!priceInfo.discount) {
@@ -3071,49 +3084,8 @@ function PricingCard({
 
         priceInfo.mainPrice = `${currencySymbol}${newVal % 1 === 0 ? newVal : newVal.toFixed(2)}`;
 
-        // Also update billingInfo text like "418 billed every 6 months" -> "348 billed every 6 months"
-        if (priceInfo.billingInfo) {
-          const escapeRegExp = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const numRegex = new RegExp(`(${escapeRegExp(currencySymbol)}\\s?)([\\d,]+(?:\\.\\d+)?)`);
-          const match = priceInfo.billingInfo.match(numRegex);
-          if (match) {
-            let bNumericStr = match[2].replace(',', '.');
-            let bVal = parseFloat(bNumericStr);
-            if (!isNaN(bVal)) {
-              let newBVal = bVal;
-              if (promoDiscount.type === 'percentage') {
-                newBVal = bVal * (1 - promoDiscount.value / 100);
-              } else {
-                newBVal = Math.max(0, bVal - (promoDiscount.value / 100)); // fixed amount applies entirely to the cycle
-              }
-              priceInfo.billingInfo = priceInfo.billingInfo.replace(match[0], `${match[1]}${newBVal % 1 === 0 ? newBVal : newBVal.toFixed(2)}`);
-            }
-          } else {
-            // Check if currency symbol is at the end or not present, but the number is 418, 594, etc.
-            // Simplified fallback for strings like "418€ alle 6 Monate" or plain un-prefixed values
-            const fallbackMatch = priceInfo.billingInfo.match(/^([\d,.]+) ?(?:€|\$|EUR|USD|£)?\b/);
-            if (fallbackMatch && parseFloat(fallbackMatch[1].replace(',', '.')) > 12) {
-              let bNumericStr = fallbackMatch[1].replace(',', '.');
-              let bVal = parseFloat(bNumericStr);
-              if (!isNaN(bVal)) {
-                let newBVal = bVal;
-                if (promoDiscount.type === 'percentage') {
-                  newBVal = bVal * (1 - promoDiscount.value / 100);
-                } else {
-                  newBVal = Math.max(0, bVal - (promoDiscount.value / 100));
-                }
-                priceInfo.billingInfo = priceInfo.billingInfo.replace(fallbackMatch[1], `${newBVal % 1 === 0 ? newBVal : newBVal.toFixed(2)}`);
-              }
-            }
-          }
-        }
-        
-        // Populate the badge with the manual promo discount info
-        if (promoDiscount.type === 'percentage') {
-          (priceInfo.discount as any).periodDiscountPercent = promoDiscount.value;
-        } else {
-          (priceInfo.discount as any).periodDiscountPercent = Math.round(((val - newVal) / val) * 100);
-        }
+        // Compute total cycle amount & total savings from numeric cyclePriceVal (avoids de-DE thousands dot parsing bugs like "1.392" -> 1.392)
+        const numericCyclePrice = typeof (priceInfo as any).cyclePriceVal === 'number' ? (priceInfo as any).cyclePriceVal : null;
         let currentCycleMonths = 1;
         if (plan.billingCycle === 'sixMonthly') {
           currentCycleMonths = 6;
@@ -3122,8 +3094,47 @@ function PricingCard({
         } else if (plan.billingCycle === 'threeMonthly') {
           currentCycleMonths = 3;
         }
-        const savingsVal = (val - newVal) * currentCycleMonths;
-        (priceInfo.discount as any).periodSaveAmount = `${currencySymbol}${savingsVal % 1 === 0 ? savingsVal : savingsVal.toFixed(2)}`;
+        const seatsCountForPromo = Number((priceInfo as any).seatsCount || 1);
+
+        if (numericCyclePrice !== null && numericCyclePrice > 0) {
+          const newCycleVal = promoDiscount.type === 'percentage'
+            ? numericCyclePrice * (1 - promoDiscount.value / 100)
+            : Math.max(0, numericCyclePrice - (promoDiscount.value / 100));
+          const formattedCycleTotal = formatTotalAmount(newCycleVal, currencySymbol, locale);
+          const billingCycleType = (priceInfo as any).billingCycleType;
+          const isMultiSeatCard = Boolean((priceInfo as any).isMultiSeat);
+
+          if (isProfessional) {
+            if (billingCycleType === 'monthly' && isMultiSeatCard) {
+              priceInfo.billingInfo = locale === 'de'
+                ? `Gesamt: ${formattedCycleTotal} / Monat • Monatlich abgerechnet`
+                : `Total: ${formattedCycleTotal} / month • Billed monthly`;
+            } else if (billingCycleType === 'threeMonthly') {
+              priceInfo.billingInfo = `${formattedCycleTotal} ${t('billedEvery3Months')}`;
+            } else if (billingCycleType === 'sixMonthly') {
+              priceInfo.billingInfo = `${formattedCycleTotal} ${t('billedEvery6Months')}`;
+            } else if (billingCycleType === 'yearly') {
+              priceInfo.billingInfo = locale === 'de'
+                ? `Gesamt: ${formattedCycleTotal} / Jahr • Jährlich abgerechnet`
+                : `Total: ${formattedCycleTotal} / year • Billed yearly`;
+            }
+          } else if (billingCycleType === 'yearly') {
+            priceInfo.billingInfo = `${t('billedYearly')} (${formattedCycleTotal}/year)`;
+          }
+
+          const totalSavingsVal = Math.max(0, numericCyclePrice - newCycleVal);
+          (priceInfo.discount as any).periodSaveAmount = formatTotalAmount(totalSavingsVal, currencySymbol, locale);
+        } else {
+          const savingsVal = (val - newVal) * currentCycleMonths * seatsCountForPromo;
+          (priceInfo.discount as any).periodSaveAmount = `${currencySymbol}${savingsVal % 1 === 0 ? savingsVal : savingsVal.toFixed(2)}`;
+        }
+
+        // Populate the badge with the manual promo discount info
+        if (promoDiscount.type === 'percentage') {
+          (priceInfo.discount as any).periodDiscountPercent = promoDiscount.value;
+        } else {
+          (priceInfo.discount as any).periodDiscountPercent = Math.round(((val - newVal) / val) * 100);
+        }
       }
     }
   }
@@ -3145,7 +3156,7 @@ function PricingCard({
   const activeCycle = plan.billingCycle || (isYearly ? 'yearly' : 'monthly');
   const isEducationalCard = !isProfessional || Boolean(plan.fetchedData?.isEducational);
   const isMonthlyCycle = String(activeCycle).toLowerCase() === 'monthly';
-  const hasTrial = !isEducationalCard && !isMonthlyCycle && !isEligibleForPromo && plan.planType !== 'TEST' && plan.id !== 'enterprise';
+  const hasTrial = !isEducationalCard && !isMonthlyCycle && plan.planType !== 'TEST' && plan.id !== 'enterprise';
 
   if (plan.id === 'test' && plan.billingCycle === 'yearly') {
     return null

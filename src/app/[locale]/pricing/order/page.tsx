@@ -93,8 +93,7 @@ function OrderContent() {
   // Promo code
   const [promoCode, setPromoCode] = useState(urlPromoCode)
   const [promoDiscount, setPromoDiscount] = useState<any>(null)
-  const hasAppliedPromo = Boolean(promoDiscount || (promoCode && promoCode.trim()))
-  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam && !hasAppliedPromo
+  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam
 
   useEffect(() => {
     fetchPlans()
