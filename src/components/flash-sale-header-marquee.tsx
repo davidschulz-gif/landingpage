@@ -354,13 +354,7 @@ export function FlashSaleHeaderMarquee({
       ? messageActiveDE
       : messageActiveEN
 
-  const messageSecondary = isPromo
-    ? isDe
-      ? messagePromoEN
-      : messagePromoDE
-    : isDe
-      ? messageActiveEN
-      : messageActiveDE
+  const messageSecondary = messagePrimary
 
   return (
     <AnimatePresence>

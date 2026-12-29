@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react'
 import Image from 'next/image'
+import { useLocale, useTranslations } from 'next-intl'
 import {
   Maximize2,
   RefreshCw,
@@ -26,8 +27,10 @@ interface ThreeDIframeShowcaseProps {
 
 type TabKey = 'speckle-live' | 'standalone-3d' | 'geospatial' | 'render'
 
-export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProps) {
-  const isDe = locale === 'de'
+export function ThreeDIframeShowcase({ locale }: ThreeDIframeShowcaseProps) {
+  const hookLocale = useLocale()
+  const activeLocale = locale || hookLocale
+  const t = useTranslations('ThreeDIframeShowcase')
   const [activeTab, setActiveTab] = useState<TabKey>('speckle-live')
   const [iframeKey, setIframeKey] = useState<number>(0)
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -42,7 +45,7 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
   const liveSpeckleEmbedUrl = `${appUrl}/speckle/projects/9480f80c19/viewer?modelId=7f62872b8f&embed=true&viewOnly=true`
   
   // Standalone lightweight 3D viewer route
-  const standaloneViewerUrl = `/${locale}/viewers/3d-view`
+  const standaloneViewerUrl = `/${activeLocale}/viewers/3d-view`
 
   const getCurrentIframeSrc = () => {
     switch (activeTab) {
@@ -62,27 +65,27 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
   const tabs = [
     {
       id: 'speckle-live' as TabKey,
-      label: isDe ? 'Live Speckle 3D Engine' : 'Live Speckle 3D Engine',
+      label: t('tabs.speckleLive'),
       icon: Layers,
-      badge: isDe ? 'View-Only' : 'View-Only'
+      badge: t('tabs.speckleLiveBadge')
     },
     {
       id: 'standalone-3d' as TabKey,
-      label: isDe ? '3D Viewport (Client)' : '3D Viewport (Client)',
+      label: t('tabs.standalone3d'),
       icon: Box,
-      badge: isDe ? 'WebGL' : 'WebGL'
+      badge: 'WebGL'
     },
     {
       id: 'geospatial' as TabKey,
-      label: isDe ? 'Google 3D Tiles' : 'Google 3D Tiles',
+      label: 'Google 3D Tiles',
       icon: Globe,
-      badge: isDe ? 'Paris Louvre' : 'Paris Louvre'
+      badge: 'Paris Louvre'
     },
     {
       id: 'render' as TabKey,
-      label: isDe ? 'KI-Render Ergebnis' : 'AI Render Output',
+      label: t('tabs.render'),
       icon: Sparkles,
-      badge: isDe ? 'FLUX 2 Pro' : 'FLUX 2 Pro'
+      badge: 'FLUX 2 Pro'
     }
   ]
 
@@ -104,12 +107,12 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
           <div className="flex items-center gap-3 text-[11px] font-mono">
             <span className="text-blue-400 flex items-center gap-1 font-medium">
               <Eye className="w-3.5 h-3.5 text-blue-400" />
-              <span>INTERACTIVE VIEW-ONLY</span>
+              <span>{t('status.interactiveViewOnly')}</span>
             </span>
             <span className="text-neutral-600 hidden sm:inline">|</span>
             <span className="text-emerald-400 hidden sm:flex items-center gap-1 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block" />
-              <span>LIVE CLOUD CONNECTED</span>
+              <span>{t('status.liveCloudConnected')}</span>
             </span>
           </div>
         </div>
@@ -121,7 +124,7 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
               key={`speckle-live-iframe-${iframeKey}-${activeTab}`}
               src={liveSpeckleEmbedUrl}
               className="w-full h-[620px] sm:h-[680px] md:h-[740px] lg:h-[780px] border-0 bg-neutral-950 transition-all duration-300"
-              title="TYPUS Live Speckle 3D Viewport"
+              title={t('iframeTitles.speckleLive')}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             />
@@ -135,7 +138,7 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
               key={`standalone-iframe-${iframeKey}`}
               src={standaloneViewerUrl}
               className="w-full h-[620px] sm:h-[680px] md:h-[740px] lg:h-[780px] border-0 bg-neutral-950 transition-all duration-300"
-              title="TYPUS Standalone 3D Viewport"
+              title={t('iframeTitles.standalone')}
               loading="lazy"
             />
           </div>
@@ -147,17 +150,17 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
             <div className="relative w-full h-full rounded-xl overflow-hidden border border-neutral-800">
               <Image
                 src="/images/3d-view/typus_3d_render_result.png"
-                alt="TYPUS AI Photorealistic Render Result"
+                alt={t('render.imageAlt')}
                 fill
                 className="object-contain bg-black"
                 priority
               />
               <div className="absolute top-4 left-4 bg-black/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-purple-500/40 text-xs font-semibold text-purple-300 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>{isDe ? 'KI-Visualisierung aus gewähltem 3D-Blickwinkel' : 'AI Visualization from Selected 3D Camera Angle'}</span>
+                <span>{t('render.caption')}</span>
               </div>
               <div className="absolute bottom-4 right-4 bg-black/85 backdrop-blur-md px-4 py-2 rounded-xl border border-neutral-700 text-xs text-neutral-300 font-mono">
-                <span>FLUX 2 Pro · 4K Resolution · Inference Time: 18s</span>
+                <span>{t('render.meta')}</span>
               </div>
             </div>
           </div>
@@ -172,10 +175,10 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
           </div>
           <div>
             <div className="text-xs font-bold text-neutral-900 dark:text-white">
-              {isDe ? 'Freier 3D-Orbit' : 'Interactive 3D Orbit'}
+              {t('pills.orbit.title')}
             </div>
             <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-              {isDe ? 'Drehen, Zoomen, Pan & Ansichten' : 'Orbit, zoom, pan & presets'}
+              {t('pills.orbit.desc')}
             </div>
           </div>
         </div>
@@ -186,10 +189,10 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
           </div>
           <div>
             <div className="text-xs font-bold text-neutral-900 dark:text-white">
-              {isDe ? 'Google 3D Tiles' : 'Google 3D Tiles'}
+              Google 3D Tiles
             </div>
             <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-              {isDe ? 'Reale Geodaten in Paris Louvre' : 'Real-world GIS terrain context'}
+              {t('pills.tiles.desc')}
             </div>
           </div>
         </div>
@@ -200,10 +203,10 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
           </div>
           <div>
             <div className="text-xs font-bold text-neutral-900 dark:text-white">
-              {isDe ? 'BIM & Ebenen' : 'BIM & Model Tree'}
+              {t('pills.bim.title')}
             </div>
             <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-              {isDe ? 'Elemente & Schichten prüfen' : 'Inspect objects & geometry'}
+              {t('pills.bim.desc')}
             </div>
           </div>
         </div>
@@ -214,10 +217,10 @@ export function ThreeDIframeShowcase({ locale = 'en' }: ThreeDIframeShowcaseProp
           </div>
           <div>
             <div className="text-xs font-bold text-neutral-900 dark:text-white">
-              {isDe ? 'View-Only Schutz' : 'View-Only Protected'}
+              {t('pills.viewOnly.title')}
             </div>
             <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-              {isDe ? 'Sicher ohne Loginkonflikte' : 'Safe demo account token'}
+              {t('pills.viewOnly.desc')}
             </div>
           </div>
         </div>

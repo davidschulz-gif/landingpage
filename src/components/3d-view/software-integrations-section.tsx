@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import {
   Boxes,
   Layers,
@@ -493,8 +494,11 @@ const INTEGRATIONS: IntegrationItem[] = [
   }
 ]
 
-export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrationsSectionProps) {
-  const isDe = locale === 'de'
+export function SoftwareIntegrationsSection({ locale }: SoftwareIntegrationsSectionProps) {
+  const hookLocale = useLocale()
+  const activeLocale = locale || hookLocale
+  const isDe = activeLocale === 'de'
+  const t = useTranslations('SoftwareIntegrations')
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all')
   const [selectedIntegration, setSelectedIntegration] = useState<IntegrationItem | null>(INTEGRATIONS[0])
 
@@ -516,19 +520,15 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
             <Boxes className="w-3.5 h-3.5" />
-            <span>{isDe ? 'KOMPATIBILITÄT & SCHNITTSTELLEN' : 'SOFTWARE COMPATIBILITY'}</span>
+            <span>{t('badge')}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white" style={{ fontFamily: 'Arial, sans-serif' }}>
-            {isDe
-              ? 'Arbeitet nahtlos mit Ihrer Architektur-Software.'
-              : 'Works Seamlessly With Your Existing CAD & BIM Tools.'}
+            {t('heading')}
           </h2>
 
           <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base md:text-lg leading-relaxed">
-            {isDe
-              ? 'Kein mühsames Exportieren, kein Konvertierungsverlust. Verbinden Sie Ihr gewohntes Modellierprogramm mit einem Klick und streamen Sie Ihre Entwürfe direkt in die TYPUS KI-Visualisierungs-Engine.'
-              : 'Zero export friction, zero conversion headaches. Connect your favorite modeling software with a single click and stream your models straight into the TYPUS generative AI pipeline.'}
+            {t('description')}
           </p>
         </div>
 
@@ -540,11 +540,11 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
         {/* ── Filter Tabs ──────────────────────────────────────────── */}
         <div className="flex items-center justify-center gap-2 flex-wrap pt-2">
           {[
-            { id: 'all' as CategoryFilter, label: isDe ? 'Alle Integrationen' : 'All Integrations' },
-            { id: 'bim' as CategoryFilter, label: isDe ? 'BIM-Software' : 'BIM Software' },
-            { id: 'cad-3d' as CategoryFilter, label: isDe ? '3D & Entwurf' : '3D & Computational' },
-            { id: 'formats' as CategoryFilter, label: isDe ? 'Dateiformate (IFC/GLB)' : 'Direct Formats' },
-            { id: 'cloud' as CategoryFilter, label: isDe ? 'Cloud & Geodaten' : 'Cloud & GIS' },
+            { id: 'all' as CategoryFilter, label: t('filters.all') },
+            { id: 'bim' as CategoryFilter, label: t('filters.bim') },
+            { id: 'cad-3d' as CategoryFilter, label: t('filters.cad3d') },
+            { id: 'formats' as CategoryFilter, label: t('filters.formats') },
+            { id: 'cloud' as CategoryFilter, label: t('filters.cloud') },
           ].map((cat) => (
             <button
               key={cat.id}
@@ -596,7 +596,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                     </div>
 
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 shrink-0">
-                      {item.badge}
+                      {t(`badges.${item.id}`)}
                     </span>
                   </div>
 
@@ -624,7 +624,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                   </span>
 
                   <span className="text-blue-500 font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>{isDe ? 'Details' : 'Inspect'}</span>
+                    <span>{t('inspect')}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -651,7 +651,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                         {selectedIntegration.name}
                       </h3>
                       <span className="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-mono">
-                        {selectedIntegration.badge}
+                        {t(`badges.${selectedIntegration.id}`)}
                       </span>
                     </div>
                     <div className="text-xs text-neutral-400">
@@ -667,7 +667,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                 {/* All Key Capabilities */}
                 <div className="space-y-2.5 pt-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
-                    {isDe ? 'Hauptfunktionen der Schnittstelle:' : 'Key Integration Capabilities:'}
+                    {t('keyCapabilities')}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {(isDe ? selectedIntegration.featuresDe : selectedIntegration.featuresEn).map((feat, idx) => (
@@ -684,9 +684,9 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
               <div className="lg:col-span-5 bg-neutral-950 p-6 rounded-2xl border border-neutral-800 space-y-4">
                 <div className="flex items-center justify-between text-xs border-b border-neutral-800 pb-3">
                   <span className="font-bold text-white uppercase tracking-wider">
-                    {isDe ? 'Schnellstart-Anleitung' : 'Quick Connection Guide'}
+                    {t('quickGuide.title')}
                   </span>
-                  <span className="text-emerald-400 font-mono text-[11px]">30s Setup</span>
+                  <span className="text-emerald-400 font-mono text-[11px]">{t('quickGuide.setupTime')}</span>
                 </div>
 
                 <div className="space-y-3 text-xs text-neutral-300 font-mono">
@@ -695,9 +695,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                       1
                     </span>
                     <p className="leading-snug">
-                      {isDe
-                        ? `Plugin für ${selectedIntegration.name} installieren oder Datei bereitstellen.`
-                        : `Install official plugin for ${selectedIntegration.name} or prepare your model.`}
+                      {t('quickGuide.step1', { name: selectedIntegration.name })}
                     </p>
                   </div>
 
@@ -706,9 +704,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                       2
                     </span>
                     <p className="leading-snug">
-                      {isDe
-                        ? 'Auf "Send to TYPUS" klicken. Geometrie und BIM-Daten streamen live in die Cloud.'
-                        : 'Click "Send to TYPUS". Geometry and BIM data stream live into your cloud workspace.'}
+                      {t('quickGuide.step2')}
                     </p>
                   </div>
 
@@ -717,9 +713,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                       3
                     </span>
                     <p className="leading-snug">
-                      {isDe
-                        ? 'Im Web-Viewport 3D-Kamera ausrichten, Texturen zuweisen und fotorealistisch rendern.'
-                        : 'Orbit camera in browser viewport, select regional prompts & render photoreal AI visuals.'}
+                      {t('quickGuide.step3')}
                     </p>
                   </div>
                 </div>
@@ -731,7 +725,7 @@ export function SoftwareIntegrationsSection({ locale = 'en' }: SoftwareIntegrati
                     rel="noopener noreferrer"
                     className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-md"
                   >
-                    <span>{isDe ? 'Plugin herunterladen & verbinden' : 'Get Connector Plugin'}</span>
+                    <span>{t('quickGuide.cta')}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>

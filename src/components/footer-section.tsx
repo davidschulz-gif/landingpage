@@ -43,7 +43,7 @@ export function FooterSection() {
       { name: t('links.create'), href: '#create' },
       { name: t('links.edit'), href: '#edit' },
       { name: t('links.upscale'), href: '#upscale' },
-      { name: locale === 'de' ? 'Ihre Rechte (EU-AI-Act)' : 'Your Rights (EU AI Act)', href: '/#rights' },
+      { name: locale === 'de' ? 'Ihre Rechte (EU-AI-Act)' : 'Your Rights (EU AI Act)', href: `/${locale}/#rights` },
       { name: t('links.research'), href: `/${locale}/research` },
       { name: t('links.configurator'), href: `/${locale}/embedded-configurator` },
       // { name: t('links.bilderFlatrate'), href: '/done-for-you' },
@@ -61,19 +61,19 @@ export function FooterSection() {
       { name: t('links.pricing'), href: '#pricing' },
       // Temporarily disabled until Speckle integration is ready
       // { name: t('links.plugins'), href: '#plugins' },
-      { name: t('links.studentAccess'), href: '/pricing#student-plan' },
+      { name: t('links.studentAccess'), href: `/${locale}/pricing#student-plan` },
     ],
     contact: [
-      { name: locale === 'de' ? 'Unser Team' : 'Our Team', href: '/#team' },
+      { name: locale === 'de' ? 'Unser Team' : 'Our Team', href: `/${locale}/#team` },
       { name: 'hello@typus.ai', href: 'mailto:hello@typus.ai' }
     ],
     legal: [
-      { name: t('links.terms'), href: 'https://app.typus.ai/terms' },
+      { name: t('links.terms'), href: `https://app.typus.ai/terms?language=${locale}` },
       {
         name: t('links.dataPrivacy'),
-        href: 'https://app.typus.ai/data-privacy',
+        href: `https://app.typus.ai/data-privacy?language=${locale}`,
       },
-      { name: t('links.imprint'), href: 'https://app.typus.ai/imprint' },
+      { name: t('links.imprint'), href: `https://app.typus.ai/imprint?language=${locale}` },
       { name: t('links.termsDoneForYou'), href: `/${locale}/terms-done-for-you` },
     ],
   }

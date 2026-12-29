@@ -11,8 +11,8 @@ export function ScientificLecturesSection({ t }: ScientificLecturesSectionProps)
   return (
     <section className="py-12 border-t border-neutral-200/80 dark:border-neutral-800 space-y-10">
       <div className="flex items-center justify-between text-xs text-neutral-400 font-mono tracking-widest uppercase">
-        <span>[ SECTION 02 // WISSENSCHAFTLICHE KOOPERATION ]</span>
-        <span className="text-blue-600 dark:text-blue-400 font-semibold">RWTH AACHEN COMPUTER GRAPHICS</span>
+        <span>{t('videoSlide.sectionTag')}</span>
+        <span className="text-blue-600 dark:text-blue-400 font-semibold">{t('videoSlide.rwthTag')}</span>
       </div>
 
       <div className="w-full space-y-10">
@@ -26,7 +26,7 @@ export function ScientificLecturesSection({ t }: ScientificLecturesSectionProps)
           </div>
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-2xl bg-black text-white flex-shrink-0 shadow-md">
-              <Image src="/cube_mesh_icon.png" alt="Cube Mesh Icon" width={32} height={32} className="w-7 h-7 object-contain" />
+              <Image src="/cube_mesh_icon.png" alt={t('videoSlide.cubeMeshAlt')} width={32} height={32} className="w-7 h-7 object-contain" />
             </div>
             <div className="space-y-0.5">
               <h4 className="heading-primary text-lg sm:text-xl md:text-2xl" style={{ fontFamily: 'Arial' }}>
@@ -60,7 +60,7 @@ export function ScientificLecturesSection({ t }: ScientificLecturesSectionProps)
                   className="text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400"
                   style={{ fontFamily: 'Arial' }}
                 >
-                  RWTH AACHEN VORTRAG
+                  {t('videoSlide.rwthLectureBadge')}
                 </div>
                 <h4 className="subheading-primary text-lg" style={{ fontFamily: 'Arial' }}>
                   {t('videoSlide.video1Title')}
@@ -79,7 +79,7 @@ export function ScientificLecturesSection({ t }: ScientificLecturesSectionProps)
                 className="inline-flex items-center gap-2 text-xs md:text-sm text-[#0086bf] hover:underline"
                 style={{ fontFamily: 'Arial' }}
               >
-                <span>Auf YouTube ansehen</span>
+                <span>{t('videoSlide.watchOnYoutube')}</span>
                 <ExternalLink className="w-4 h-4" />
               </Link>
             </div>
@@ -115,7 +115,7 @@ export function ScientificLecturesSection({ t }: ScientificLecturesSectionProps)
                   className="text-xs uppercase tracking-wider text-purple-600 dark:text-purple-400"
                   style={{ fontFamily: 'Arial' }}
                 >
-                  DFG LEIBNIZ-PREIS PORTRÄT
+                  {t('videoSlide.leibnizPortraitBadge')}
                 </div>
                 <h4 className="subheading-primary text-lg" style={{ fontFamily: 'Arial' }}>
                   {t('videoSlide.video2Title')}
@@ -134,7 +134,7 @@ export function ScientificLecturesSection({ t }: ScientificLecturesSectionProps)
                 className="inline-flex items-center gap-2 text-xs md:text-sm text-[#0086bf] hover:underline"
                 style={{ fontFamily: 'Arial' }}
               >
-                <span>Auf YouTube ansehen</span>
+                <span>{t('videoSlide.watchOnYoutube')}</span>
                 <ExternalLink className="w-4 h-4" />
               </Link>
             </div>

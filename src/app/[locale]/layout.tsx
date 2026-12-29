@@ -187,7 +187,7 @@ export default async function RootLayout({
 
   return (
     <html
-      lang='en'
+      lang={locale}
       className={`${ftCalhern.variable} ${logoFont.variable} ${newRailAlphabet.variable} antialiased max-md:overflow-x-hidden`}
       suppressHydrationWarning
     >

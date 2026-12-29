@@ -63,9 +63,9 @@ export default function BookADemoPage() {
         </div>
 
         <button 
-          onClick={() => router.replace('/')} 
+          onClick={() => router.replace(`/${locale}`)} 
           className="absolute top-5 right-5 p-2 text-neutral-400 hover:text-black transition-all duration-300 hover:rotate-90 hover:scale-110 z-10"
-          aria-label="Close"
+          aria-label={t('closeAria')}
         >
           <X size={18} strokeWidth={1.5} />
         </button>
@@ -79,12 +79,12 @@ export default function BookADemoPage() {
               {iframeLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-neutral-50">
                   <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: 'linear' }} className="w-6 h-6 rounded-full border-2 border-t-transparent border-neutral-300" />
-                  <p className="text-[11px] text-neutral-400">Kalender wird geladen…</p>
+                  <p className="text-[11px] text-neutral-400">{t('loadingCalendar')}</p>
                 </div>
               )}
               <iframe 
                 src={currentCalendarUrl} 
-                title="Book a call" 
+                title={t('bookCallIframeTitle')} 
                 width="100%" 
                 height="100%" 
                 style={{ border: 'none', display: 'block', minHeight: '500px' }} 
@@ -112,7 +112,7 @@ export default function BookADemoPage() {
                 ADA VON KAYSER & ANNIKA FLEIG
               </h4>
               <p className="text-[10px] font-semibold tracking-wider uppercase text-neutral-400 mb-2">
-                ACCOUNT MANAGERINNEN
+                {t('accountManagersRole')}
               </p>
               <p className="text-[12px] text-neutral-500 leading-relaxed font-serif px-1">
                 {t('annikaDesc')}

@@ -25,20 +25,21 @@ function OrderContent() {
   const isEurope = useIsEurope()
   const t = useTranslations('Pricing')
   const tModal = useTranslations('SubscriptionModal')
+  const tOrder = useTranslations('OrderPage')
 
   const tPreview = {
-    title: locale === 'de' ? 'Vertrags- und Bestelldaten bestätigen' : 'Confirm Contract & Order Details',
-    providerTitle: locale === 'de' ? 'Anbieter (Provider)' : 'Provider',
-    customerTitle: locale === 'de' ? 'Kunde (Customer)' : 'Customer',
-    contractTitle: locale === 'de' ? 'Vertragsdetails (Contract Details)' : 'Contract Details',
-    product: locale === 'de' ? 'Produkt' : 'Product',
-    price: locale === 'de' ? 'Preis' : 'Price',
-    term: locale === 'de' ? 'Mindestlaufzeit' : 'Minimum Term',
-    credits: locale === 'de' ? 'Enthaltene Credits' : 'Included Credits',
-    paymentMethod: locale === 'de' ? 'Zahlungsart' : 'Payment Method',
-    stripePayment: locale === 'de' ? 'Kreditkarte / SEPA (über Stripe)' : 'Credit Card / SEPA (via Stripe)',
-    editAddress: locale === 'de' ? 'Adresse bearbeiten' : 'Edit Address',
-    confirmAndPay: locale === 'de' ? 'Zahlungspflichtig bestellen' : 'Confirm & Proceed to Payment',
+    title: tOrder('previewTitle'),
+    providerTitle: tOrder('providerTitle'),
+    customerTitle: tOrder('customerTitle'),
+    contractTitle: tOrder('contractTitle'),
+    product: tOrder('product'),
+    price: tOrder('price'),
+    term: tOrder('term'),
+    credits: tOrder('credits'),
+    paymentMethod: tOrder('paymentMethod'),
+    stripePayment: tOrder('stripePayment'),
+    editAddress: tOrder('editAddress'),
+    confirmAndPay: tOrder('confirmAndPay'),
   }
 
   const planParam = searchParams.get('plan') || 'pro'
@@ -156,12 +157,12 @@ function OrderContent() {
             await handleConfirmOrder(resData.data || {}, resData.email)
           }
         } else {
-          toast.error(resData.message || 'Verification link is invalid or has expired.')
-          setTokenError(resData.message || 'Verification link is invalid or has expired.')
+          toast.error(resData.message || tOrder('errorTokenInvalid'))
+          setTokenError(resData.message || tOrder('errorTokenInvalid'))
         }
       } catch (err) {
         console.error('Failed to verify token:', err)
-        setTokenError('Verification failed due to a network error.')
+        setTokenError(tOrder('errorVerificationNetwork'))
       } finally {
         setIsTokenVerifying(false)
       }
@@ -296,8 +297,8 @@ function OrderContent() {
       const verifyData = await verifyResponse.json()
 
       if (!verifyResponse.ok) {
-        toast.error(verifyData.message || 'An unexpected error occurred')
-        setEmailError(verifyData.message || 'An unexpected error occurred')
+        toast.error(verifyData.message || tOrder('errorUnexpected'))
+        setEmailError(verifyData.message || tOrder('errorUnexpected'))
         setIsVerifyingEmail(false)
         return
       }
@@ -327,12 +328,12 @@ function OrderContent() {
         setEmailSent(true)
         setIsVerifyingEmail(false)
       } else {
-        toast.error('Verification failed. Please try again.')
+        toast.error(tOrder('errorVerificationFailed'))
         setIsVerifyingEmail(false)
       }
     } catch (error: any) {
       console.error('Email verification error:', error)
-      setEmailError(error.message || 'Failed to verify email')
+      setEmailError(error.message || tOrder('errorVerifyEmailFailed'))
       setIsVerifyingEmail(false)
     }
   }
@@ -386,7 +387,7 @@ function OrderContent() {
     setIsSubmitting(true)
     const dataToUse = completedData || onboardingData || {}
     const emailToUse = (emailOverride || userEmail).trim()
-    toast.loading(locale === 'de' ? 'Weiterleitung zur Kasse...' : 'Redirecting to checkout...', { id: 'checkout-redirect' })
+    toast.loading(tOrder('redirectingCheckout'), { id: 'checkout-redirect' })
 
     try {
       // 1. Submit Onboarding Data
@@ -448,13 +449,13 @@ function OrderContent() {
         window.location.href = resData.url
       } else {
         toast.dismiss('checkout-redirect')
-        toast.error(resData.message || 'Failed to create checkout session')
+        toast.error(resData.message || tOrder('errorCheckoutSession'))
         setIsSubmitting(false)
       }
     } catch (e) {
       console.error(e)
       toast.dismiss('checkout-redirect')
-      toast.error('Network error. Please try again.')
+      toast.error(tOrder('errorNetworkRetry'))
       setIsSubmitting(false)
     }
   }
@@ -464,7 +465,7 @@ function OrderContent() {
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FFFFFF] gap-4">
         <Loader2 className="animate-spin text-black" size={40} />
         <p className="text-sm font-medium text-gray-500 uppercase tracking-widest animate-pulse" style={{ fontFamily: 'Arial' }}>
-          {locale === 'de' ? 'E-Mail-Verifizierung wird geprüft...' : 'Checking email verification...'}
+          {tOrder('checkingVerification')}
         </p>
       </div>
     )
@@ -486,7 +487,7 @@ function OrderContent() {
           className="mb-8 inline-flex items-center text-sm  uppercase tracking-tight text-gray-500 hover:text-black transition-colors group"
         >
           <ArrowLeft className="w-4.5 h-4.5 mr-2 group-hover:-translate-x-1 transition-transform" />
-          {locale === 'de' ? 'Zurück zur Preisseite' : 'Back to Pricing'}
+          {tOrder('backToPricing')}
         </Link>
 
         <div className="bg-white shadow-xl rounded-2xl overflow-hidden border border-gray-100">
@@ -527,12 +528,12 @@ function OrderContent() {
                         {tPreview.customerTitle}
                       </h3>
                       <div className="text-sm text-gray-700 leading-relaxed">
-                        <p className="mb-1"><strong>Name:</strong> {onboardingData?.firstName} {onboardingData?.lastName}</p>
-                        {onboardingData?.companyName && <p className="mb-1"><strong>{locale === 'de' ? 'Firma:' : 'Company:'}</strong> {onboardingData.companyName}</p>}
-                        <p className="mb-1"><strong>E-Mail:</strong> {userEmail}</p>
-                        <p className="mb-1"><strong>Tel:</strong> {onboardingData?.phoneNumber || onboardingData?.phone}</p>
+                        <p className="mb-1"><strong>{tOrder('labelName')}</strong> {onboardingData?.firstName} {onboardingData?.lastName}</p>
+                        {onboardingData?.companyName && <p className="mb-1"><strong>{tOrder('labelCompany')}</strong> {onboardingData.companyName}</p>}
+                        <p className="mb-1"><strong>{tOrder('labelEmail')}</strong> {userEmail}</p>
+                        <p className="mb-1"><strong>{tOrder('labelPhone')}</strong> {onboardingData?.phoneNumber || onboardingData?.phone}</p>
                         <div className="mt-3 pt-3 border-t border-gray-200">
-                          <p className="font-semibold mb-1">{locale === 'de' ? 'Adresse:' : 'Address:'}</p>
+                          <p className="font-semibold mb-1">{tOrder('labelAddress')}</p>
                           <p className="whitespace-pre-line">
                             {onboardingData?.streetAndNumber}
                             {"\n"}{onboardingData?.postcode || onboardingData?.zip || onboardingData?.postalCode} {onboardingData?.city}
@@ -554,7 +555,7 @@ function OrderContent() {
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.product}</span>
                         <span className="font-bold text-base">
                           {selectedPlanMeta && (Number(selectedPlanMeta.seats || 1) > 1 || selectedPlanMeta.planType === 'PRO' || selectedPlanMeta.planType === 'TEAM')
-                            ? `Typus AI ${selectedPlanMeta.planType} (${Number(selectedPlanMeta.seats || 1)} ${Number(selectedPlanMeta.seats || 1) === 1 ? (locale === 'de' ? 'Zugang' : 'Seat') : (locale === 'de' ? 'Zugänge' : 'Seats')})`
+                            ? `Typus AI ${selectedPlanMeta.planType} (${Number(selectedPlanMeta.seats || 1)} ${Number(selectedPlanMeta.seats || 1) === 1 ? tOrder('seatSingular') : tOrder('seatPlural')})`
                             : data.offer}
                         </span>
                       </div>
@@ -569,8 +570,8 @@ function OrderContent() {
                                 const sym = planCurrency === 'eur' ? '€' : '$';
                                 if (!total) return data.pricingMain;
                                 return isYr
-                                  ? `${sym}${total.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} / ${locale === 'de' ? 'Jahr (Jährlich abgerechnet)' : 'year (Billed yearly)'}`
-                                  : `${sym}${total.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} / ${locale === 'de' ? 'Monat (Monatlich abgerechnet)' : 'month (Billed monthly)'}`;
+                                  ? `${sym}${total.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} / ${tOrder('perYearBilledYearly')}`
+                                  : `${sym}${total.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} / ${tOrder('perMonthBilledMonthly')}`;
                               })()
                             : data.pricingMain}
                         </span>
@@ -583,7 +584,7 @@ function OrderContent() {
                           <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.credits}</span>
                           <span className="font-semibold">
                             {selectedPlanMeta?.credits
-                              ? `${selectedPlanMeta.credits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US')} Credits / ${locale === 'de' ? 'Monat' : 'month'}`
+                              ? tOrder('creditsPerMonth', { count: selectedPlanMeta.credits.toLocaleString(locale === 'de' ? 'de-DE' : 'en-US') })
                               : data.includedCreditsMain}
                           </span>
                         </div>
@@ -591,7 +592,7 @@ function OrderContent() {
                       <div>
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{tPreview.term}</span>
                         <span className="font-semibold">
-                          {data.termsList && data.termsList[0] ? data.termsList[0] : (locale === 'de' ? '1 Monat' : '1 Month')}
+                          {data.termsList && data.termsList[0] ? data.termsList[0] : tOrder('defaultTerm')}
                         </span>
                       </div>
                       <div>
@@ -604,11 +605,11 @@ function OrderContent() {
                         <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-xl">
                           <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs sm:text-sm uppercase tracking-wide">
                             <Check className="w-4 h-4 text-emerald-600 stroke-[3] shrink-0" />
-                            <span>{locale === 'de' ? `${trialDays} Tage kostenlose Testphase inklusive` : `${trialDays}-Day Free Trial Included`}</span>
+                            <span>{tOrder('trialIncluded', { days: trialDays })}</span>
                           </div>
                           <div className="mt-2 text-xs text-emerald-800 space-y-1">
-                            <p><strong>{locale === 'de' ? 'Heute fällig:' : 'Due today:'}</strong> {locale === 'de' ? '0,00 €' : '€0.00'}</p>
-                            <p>{locale === 'de' ? `Die reguläre Abbuchung erfolgt erst nach Ablauf der ${trialDays} Tage. Sie können jederzeit vor Ablauf der Testphase ohne Kosten kündigen.` : `Regular billing begins only after the ${trialDays}-day trial expires. You can cancel anytime during the trial with no charges.`}</p>
+                            <p><strong>{tOrder('dueTodayLabel')}</strong> {tOrder('dueTodayAmount')}</p>
+                            <p>{tOrder('trialBillingNote', { days: trialDays })}</p>
                           </div>
                         </div>
                         );
@@ -623,7 +624,7 @@ function OrderContent() {
                     className="text-sm font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors"
                     style={{ fontFamily: 'Arial' }}
                   >
-                    {locale === 'de' ? 'Zurück' : 'Back'}
+                    {tOrder('back')}
                   </button>
 
                   <button
@@ -632,7 +633,7 @@ function OrderContent() {
                     className="w-full sm:w-auto px-12 py-5 text-sm bg-transparent border border-[#e5e7eb] text-black uppercase tracking-widest rounded hover:bg-black/5 transition-all flex items-center justify-center hover:-translate-y-1 disabled:bg-gray-100 disabled:text-gray-400 disabled:border-[#e5e7eb] disabled:cursor-not-allowed"
                     style={{ fontFamily: 'Arial' }}
                   >
-                    {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : (isEligibleForTrial ? (billingParam.toLowerCase() === 'yearly' ? (locale === 'de' ? '7 Tage kostenlos testen & zahlen' : 'Start 7-Day Free Trial & Pay') : (locale === 'de' ? '3 Tage kostenlos testen & zahlen' : 'Start 3-Day Free Trial & Pay')) : tPreview.confirmAndPay)}
+                    {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : (isEligibleForTrial ? tOrder('startTrialAndPay', { days: billingParam.toLowerCase() === 'yearly' ? 7 : 3 }) : tPreview.confirmAndPay)}
                   </button>
                 </div>
               </div>
@@ -652,7 +653,7 @@ function OrderContent() {
                   {isEligibleForTrial && (
                     <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-full uppercase tracking-wider">
                       <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />
-                      <span>{billingParam.toLowerCase() === 'yearly' ? (locale === 'de' ? 'Inklusive 7 Tage kostenloser Testphase (Heute: 0,00 €)' : 'Includes 7-Day Free Trial (Today: €0.00)') : (locale === 'de' ? 'Inklusive 3 Tage kostenloser Testphase (Heute: 0,00 €)' : 'Includes 3-Day Free Trial (Today: €0.00)')}</span>
+                      <span>{tOrder('includesTrialBadge', { days: billingParam.toLowerCase() === 'yearly' ? 7 : 3 })}</span>
                     </div>
                   )}
                   <ul className="space-y-2 mb-4">
@@ -845,7 +846,7 @@ function OrderContent() {
                       </div>
                       <input type="checkbox" className="hidden" checked={checked3} onChange={() => setChecked3(!checked3)} />
                       <span className="text-gray-800 leading-snug font-medium pt-0.5">
-                        {data.checkboxes[2]} (<Link href={data.agbLink} target="_blank" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">AGB</Link>)
+                        {data.checkboxes[2]} (<Link href={data.agbLink} target="_blank" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">{tOrder('termsLinkText')}</Link>)
                       </span>
                     </label>
                   </div>
@@ -891,6 +892,7 @@ function OrderContent() {
               <button
                 className='absolute top-4 right-4 text-neutral-400 hover:text-neutral-700 dark:hover:text-white transition-colors cursor-pointer'
                 onClick={() => { setIsEmailModalOpen(false); setEmailSent(false); }}
+                aria-label={tOrder('close')}
               >
                 <IconX size={20} />
               </button>
@@ -903,7 +905,7 @@ function OrderContent() {
 
                   <div className='space-y-2'>
                     <h3 className='text-xl font-black text-black dark:text-white uppercase tracking-tight' style={{ fontFamily: 'Arial' }}>
-                      {locale === 'de' ? 'Posteingang prüfen' : 'Check your inbox'}
+                      {tOrder('checkInbox')}
                     </h3>
                   </div>
                   <Button
@@ -911,7 +913,7 @@ function OrderContent() {
                     className='bg-blue-600 text-white hover:bg-blue-700 w-full py-6 text-xs uppercase tracking-widest transition-all rounded-full'
                     style={{ fontFamily: 'Arial' }}
                   >
-                    {locale === 'de' ? 'Schließen' : 'Close'}
+                    {tOrder('close')}
                   </Button>
                 </div>
               ) : (
@@ -1049,6 +1051,7 @@ function OrderContent() {
                   setShowTrialUsedPopup(false)
                   setPendingTrialConfirm(null)
                 }}
+                aria-label={tOrder('close')}
               >
                 <X size={20} />
               </button>

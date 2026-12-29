@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react'
 import Image from 'next/image'
 import { Volume2, VolumeX, Sparkles, ChevronLeft, ChevronRight, Play } from 'lucide-react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { CornerSquares } from '@/components/common/corner-squares'
 import { cn } from '@/lib/utils'
 
@@ -101,8 +101,7 @@ export function TestimonialMontageVideo({
   tabs,
   autoPlay = true,
 }: TestimonialMontageVideoProps) {
-  const locale = useLocale()
-  const isDe = locale === 'de'
+  const t = useTranslations('TestimonialMontageVideo')
   const mainContainerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const sliderRef = useRef<HTMLDivElement>(null)
@@ -116,9 +115,7 @@ export function TestimonialMontageVideo({
     ? tabs[selectedTab]?.url
     : videoUrl || currentItem.url
 
-  const defaultBadge = isDe
-    ? 'KUNDENSTIMMEN & TESTIMONIALS'
-    : 'CLIENT TESTIMONIALS & REVIEWS'
+  const defaultBadge = t('defaultBadge')
 
   const toggleMute = () => {
     if (!videoRef.current) return
@@ -255,20 +252,20 @@ export function TestimonialMontageVideo({
                   : 'bg-white/90 hover:bg-white text-black border-black/10'
               )}
               style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
-              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+              aria-label={isMuted ? t('unmuteVideo') : t('muteVideo')}
             >
               {isMuted ? (
                 <>
                   <VolumeX className="w-4 h-4 text-red-400" />
                   <span className="inline">
-                    {isDe ? 'Ton an' : 'Sound On'}
+                    {t('soundOn')}
                   </span>
                 </>
               ) : (
                 <>
                   <Volume2 className="w-4 h-4 text-emerald-500" />
                   <span className="inline">
-                    {isDe ? 'Ton aus' : 'Mute'}
+                    {t('mute')}
                   </span>
                 </>
               )}
@@ -288,7 +285,7 @@ export function TestimonialMontageVideo({
                 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-800 dark:text-neutral-200"
                 style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
               >
-                {isDe ? 'Alle Kundenstimmen & Interviews' : 'All Architect Testimonials & Interviews'}
+                {t('playlistHeading')}
               </span>
             </div>
 
@@ -297,7 +294,7 @@ export function TestimonialMontageVideo({
                 type="button"
                 onClick={() => scrollSlider('left')}
                 className="w-8 h-8 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-black dark:text-white flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors shadow-xs cursor-pointer"
-                aria-label="Previous videos"
+                aria-label={t('previousVideos')}
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -305,7 +302,7 @@ export function TestimonialMontageVideo({
                 type="button"
                 onClick={() => scrollSlider('right')}
                 className="w-8 h-8 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-black dark:text-white flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors shadow-xs cursor-pointer"
-                aria-label="Next videos"
+                aria-label={t('nextVideos')}
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -371,7 +368,7 @@ export function TestimonialMontageVideo({
                     {/* Badge: e.g. "Hauptvideo" / "Interview" */}
                     <div className="absolute top-2 left-2 z-10 pointer-events-none">
                       <span className="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-xs text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
-                        {isDe ? item.badgeDe : item.badgeEn}
+                        {t(`playlist.${item.id}.badge`)}
                       </span>
                     </div>
 
@@ -379,7 +376,7 @@ export function TestimonialMontageVideo({
                     {isActive && (
                       <div className="absolute bottom-2 left-2 z-10 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                        <span>{isDe ? 'Aktiv' : 'Now Playing'}</span>
+                        <span>{t('nowPlaying')}</span>
                       </div>
                     )}
                   </div>
@@ -397,12 +394,12 @@ export function TestimonialMontageVideo({
                         {item.name}
                       </h4>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">
-                        {isDe ? item.roleDe : item.roleEn}
+                        {t(`playlist.${item.id}.role`)}
                       </p>
                     </div>
 
                     <div className="mt-2.5 pt-2 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors">
-                      <span>{isDe ? 'Video abspielen' : 'Watch Video'}</span>
+                      <span>{t('watchVideo')}</span>
                       <Play className="w-2.5 h-2.5 fill-current" />
                     </div>
                   </div>

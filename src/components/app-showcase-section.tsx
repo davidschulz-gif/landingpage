@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   IconSparkles,
@@ -19,11 +20,7 @@ interface AppShowcaseSectionProps {
 }
 
 interface ShowcaseTab {
-  id: string
-  titleEn: string
-  titleDe: string
-  subtitleEn: string
-  subtitleDe: string
+  id: 'studio' | 'exterior' | 'interior' | 'catalog'
   path: string
   icon: typeof IconLayoutGrid
 }
@@ -31,44 +28,28 @@ interface ShowcaseTab {
 const SHOWCASE_TABS: ShowcaseTab[] = [
   {
     id: 'studio',
-    titleEn: 'AI Design Studio',
-    titleDe: 'KI Design Studio',
-    subtitleEn: 'Full interactive generator studio',
-    subtitleDe: 'Interaktives Studio-Generator',
     path: '/create',
     icon: IconLayoutGrid,
   },
   {
     id: 'exterior',
-    titleEn: 'Exterior Rendering',
-    titleDe: 'Außenarchitektur',
-    subtitleEn: 'Facade & building visualization',
-    subtitleDe: 'Fassaden- & Gebäudevisualisierung',
     path: '/create?sessionId=-999&mode=exterior',
     icon: IconBuilding,
   },
   {
     id: 'interior',
-    titleEn: 'Interior Staging',
-    titleDe: 'Innenarchitektur',
-    subtitleEn: 'Room layout & materials rendering',
-    subtitleDe: 'Raumgestaltung & Material-Render',
     path: '/create?sessionId=-998&mode=interior',
     icon: IconHome,
   },
   {
     id: 'catalog',
-    titleEn: '3D Materials Catalog',
-    titleDe: '3D Material-Katalog',
-    subtitleEn: 'Explore textures & furniture assets',
-    subtitleDe: 'Texturen & Möbel-Objekte',
     path: '/create?catalog=open',
     icon: IconCategory,
   },
 ]
 
-export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
-  const isDe = locale === 'de'
+export function AppShowcaseSection({ locale: _locale }: AppShowcaseSectionProps) {
+  const t = useTranslations('AppShowcase')
   const [activeTabId, setActiveTabId] = useState<string>('studio')
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [iframeKey, setIframeKey] = useState<number>(0)
@@ -122,19 +103,15 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-xs font-semibold text-blue-700 dark:text-blue-300 uppercase tracking-widest shadow-2xs">
             <IconSparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            {isDe ? 'Interaktive App-Vorschau' : 'Interactive App Showcase'}
+            {t('badge')}
           </div>
 
           <h2 className="heading-primary">
-            {isDe
-              ? 'Erleben Sie die Typus.AI Plattform live'
-              : 'Explore the Typus AI Application Live'}
+            {t('heading')}
           </h2>
 
           <p className="text-neutral-600 dark:text-neutral-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            {isDe
-              ? 'Testen Sie unsere KI-gestützten Architektur- und Visualisierungswerkzeuge direkt in der interaktiven Live-App-Vorschau.'
-              : 'Interact with our AI-powered architectural visualization application directly inside this live window.'}
+            {t('description')}
           </p>
         </div>
 
@@ -154,7 +131,7 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
                 }`}
               >
                 <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-neutral-500 dark:text-neutral-400'}`} />
-                <span>{isDe ? tab.titleDe : tab.titleEn}</span>
+                <span>{t(`tabs.${tab.id}.title`)}</span>
               </button>
             )
           })}
@@ -187,7 +164,8 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleRefresh}
-                title={isDe ? 'Erneuern' : 'Reload application preview'}
+                title={t('reloadTitle')}
+                aria-label={t('reloadTitle')}
                 className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-neutral-200/70 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
               >
                 <IconRefresh className="w-4 h-4" />
@@ -197,10 +175,10 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
                 href={currentIframeSrc}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={isDe ? 'In neuem Tab öffnen' : 'Open app in full view'}
+                title={t('openFullTitle')}
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-white text-xs font-medium transition-colors"
               >
-                <span>{isDe ? 'Vollbild' : 'Full App'}</span>
+                <span>{t('fullApp')}</span>
                 <IconExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -211,15 +189,15 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-blue-500" />
               <span className="text-neutral-800 dark:text-neutral-200 font-medium">
-                {isDe ? activeTab.titleDe : activeTab.titleEn}
+                {t(`tabs.${activeTab.id}.title`)}
               </span>
               <span className="hidden sm:inline text-neutral-400">•</span>
               <span className="hidden sm:inline text-neutral-600 dark:text-neutral-400">
-                {isDe ? activeTab.subtitleDe : activeTab.subtitleEn}
+                {t(`tabs.${activeTab.id}.subtitle`)}
               </span>
             </div>
             <div className="text-neutral-400 dark:text-neutral-500 text-[11px] uppercase tracking-wider font-semibold">
-              Live App View
+              {t('liveAppView')}
             </div>
           </div>
 
@@ -236,7 +214,7 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
                 >
                   <IconLoader2 className="w-9 h-9 text-blue-600 animate-spin" />
                   <p className="text-sm font-medium">
-                    {isDe ? 'Lade Typus App...' : 'Loading Typus AI Application...'}
+                    {t('loading')}
                   </p>
                   <p className="text-xs text-neutral-500 font-mono">{currentIframeSrc}</p>
                 </motion.div>
@@ -249,7 +227,7 @@ export function AppShowcaseSection({ locale = 'en' }: AppShowcaseSectionProps) {
                 key={iframeKey + activeTabId}
                 ref={iframeRef}
                 src={currentIframeSrc}
-                title={isDe ? activeTab.titleDe : activeTab.titleEn}
+                title={t(`tabs.${activeTab.id}.title`)}
                 onLoad={() => setIsLoading(false)}
                 className="w-full h-full border-0 bg-white"
                 allow="clipboard-write; camera; microphone; autoplay"

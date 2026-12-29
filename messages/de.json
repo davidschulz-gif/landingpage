@@ -544,9 +544,9 @@
       "credit1": "3 Credit",
       "credits3": "9 Credits",
       "credits5": "15 Credits",
-      "credits25": "65 credits",
-      "credits50": "125 credits",
-      "credits75": "175 credits",
+      "credits25": "65 Credits",
+      "credits50": "125 Credits",
+      "credits75": "175 Credits",
       "upscaleFactor2": "2x Hochskalierung",
       "upscaleFactor4": "4x Hochskalierung",
       "upscaleFactor8": "8x Hochskalierung",
@@ -558,7 +558,14 @@
     },
     "enterpriseCustom": "Individuell",
     "enterpriseBillingInfo": "Lassen Sie uns über Ihre Anforderungen sprechen",
-    "enterpriseBookCall": "Termin buchen"
+    "enterpriseBookCall": "Termin buchen",
+    "backToHome": "Zurück zur Startseite",
+    "videoTitle": "Typus AI Video",
+    "testimonialsBadge": "KUNDENSTIMMEN",
+    "testimonialsTitle": "Warum führende Architekten auf Typus setzen",
+    "trustSafeCheckout": "Sicherer Checkout",
+    "trustCancelAnytime": "Jederzeit kündbar",
+    "trustNoSetupFee": "Keine Einrichtungsgebühr"
   },
   "SubscriptionModal": {
     "title": "Geben Sie Ihre E-Mail-Adresse ein, um fortzufahren",
@@ -672,13 +679,13 @@
       "name": "Kilian A. Eckle",
       "role": "Founder RoofUz | Vorstand BDau.org | Serial Entrepreneur",
       "content": "Sehr nützlich",
-      "date": "2 Years"
+      "date": "2 Jahre"
     },
     "lena": {
       "name": "Lena Keilhofer",
-      "role": "Architect",
+      "role": "Architektin",
       "content": "Klingt spannend und alles Gute für den Tech in Construction Award!",
-      "date": "2 Years"
+      "date": "2 Jahre"
     }
   },
   "Footer": {
@@ -802,7 +809,14 @@
     "annikaDesc": "zeigen Ihnen die App in einem kostenlosen Video Call",
     "annikaCta": "Live Demo mit Annika buchen",
     "viewAppWithoutAccount": "Direkt zur App (ohne Account fortfahren)",
-    "bookingOptional": "Das Buchen eines Termins ist optional und nicht erforderlich."
+    "bookingOptional": "Das Buchen eines Termins ist optional und nicht erforderlich.",
+    "closeAria": "Schließen",
+    "loadingCalendar": "Kalender wird geladen…",
+    "bookCallIframeTitle": "Gespräch buchen",
+    "accountManagersRole": "ACCOUNT MANAGERINNEN",
+    "manufacturerTitle": "Kostenloses Erstgespräch vereinbaren",
+    "manufacturerSubtitle": "Sprechen Sie mit unserem Team und erfahren Sie, wie Sie Ihre Produkte in TYPUS.AI präsentieren.",
+    "manufacturerCta": "Kostenloses Beratungsgespräch buchen"
   },
   "FloatingBuzzer": {
     "text": "Kostenloses Erstgespräch"
@@ -995,7 +1009,7 @@
   },
   "BilderFlatrate": {
     "hero": {
-      "badge": "Done For You Offer",
+      "badge": "Done-for-You-Angebot",
       "innovativeBadge": "innovative Dienstleistung",
       "titles": [
         "KI FÜR ARCHITEKTEN.",
@@ -1104,7 +1118,7 @@
       "badge": "Hochwertige KI-App",
       "title": "Die Bilder-Flat für Architekturbüros.",
       "subtitle": "Visualisierungen für Architektur. Schnell. Persönlich. Zum Festpreis. Ihr persönlicher Visualisierungs-Partner für Architektur.",
-      "button": "Learn More"
+      "button": "Mehr erfahren"
     }
   },
   "Comparison": {
@@ -3045,12 +3059,33 @@
       "cost": "Gesamtkosten: CHF 10,6 Mio.",
       "imageCredit": "image @typus.ai",
       "modelCredit": "model @wolczekarchitekturmodellbau"
-    }
+    },
+    "dataLabels": {
+      "client": "BAUHERRSCHAFT",
+      "year": "JAHR",
+      "typology": "TYPOLOGIE",
+      "surface": "FLÄCHE",
+      "totalCost": "GESAMTKOSTEN"
+    },
+    "imageCounter": "Bild {current} von {total}",
+    "shareFacebookAria": "Auf Facebook teilen",
+    "shareTwitterAria": "Auf Twitter teilen",
+    "prevImageAria": "Vorheriges Bild",
+    "nextImageAria": "Nächstes Bild",
+    "architectureCredit": "Architektur: Siegrist Architectes",
+    "photoCredit": "Foto: {credit}",
+    "projectDataHeading": "PROJEKTDATEN",
+    "aboutOfficeHeading": "ÜBER DAS BÜRO",
+    "subtitle": "So nutzt Siegrist Architects KI für Wettbewerbsvisualisierungen",
+    "authorCredit": "Text: Siegrist Architectes & Typus Redaktion",
+    "closingHeading": "DIE EIGENTLICHE VERÄNDERUNG",
+    "euCoFundedDesc": "Typus wird im Rahmen des EU-geförderten NRW-Programms entwickelt.",
+    "viewAppCta": "APP ANSEHEN"
   },
   "BlogPromo": {
     "badge": "ERFOLGSGESCHICHTE",
     "title": "Solo Architektin gewinnt AMA Award. Ohne team. Nur mit Ki.",
-    "date": "March 20, 2026 · 5 min read",
+    "date": "20. März 2026 · 5 Min. Lesezeit",
     "ama": {
       "title": "Solo Architektin gewinnt AMA Award. Ohne team. Nur mit Ki.",
       "date": "20. März 2026 · 5 Min. Lesezeit"
@@ -3065,7 +3100,19 @@
     "badge": "Community Insights",
     "title": "Was führende Stimmen in der Branche sagen",
     "subtitle": "Aktuelle Beiträge und Insights von LinkedIn",
-    "viewOnLinkedin": "Auf LinkedIn ansehen"
+    "viewOnLinkedin": "Auf LinkedIn ansehen",
+    "seeAll": "Alle ansehen",
+    "close": "Schließen",
+    "wallTitle": "COMMUNITY-HUB",
+    "wallSubtitle": "Entdecken Sie alle aktuellen LinkedIn-Beiträge und Community-Updates an einer Wand.",
+    "postLabel": "Beitrag {number}",
+    "viewButton": "ANSEHEN",
+    "embeddedPostTitle": "Eingebetteter LinkedIn-Beitrag {number}",
+    "linkedinPostFallback": "LinkedIn-Beitrag {number}",
+    "scrollLeftAria": "Nach links scrollen",
+    "scrollRightAria": "Nach rechts scrollen",
+    "portalBadge": "LINKEDIN-PORTAL",
+    "embeddedGridPostTitle": "Eingebetteter LinkedIn-Beitrag {number}"
   },
   "Integrations": {
     "header": "3D Integrationen",
@@ -3244,7 +3291,13 @@
       "video1Title": "Der Zauber der 3D-Computergrafik",
       "video1Desc": "Vortrag von Prof. Dr. Leif Kobbelt über die Entstehung, Magie und Zukunft visueller Technologien in der Computergrafik.",
       "video2Title": "Leibniz-Preisträger 2014 – Prof. Dr. Leif Kobbelt",
-      "video2Desc": "Auszeichnung mit dem Gottfried Wilhelm Leibniz-Preis für herausragende wissenschaftliche Spitzenforschung."
+      "video2Desc": "Auszeichnung mit dem Gottfried Wilhelm Leibniz-Preis für herausragende wissenschaftliche Spitzenforschung.",
+      "sectionTag": "[ SECTION 02 // WISSENSCHAFTLICHE KOOPERATION ]",
+      "rwthTag": "RWTH AACHEN COMPUTER GRAPHICS",
+      "cubeMeshAlt": "Cube-Mesh-Symbol",
+      "rwthLectureBadge": "RWTH AACHEN VORTRAG",
+      "leibnizPortraitBadge": "DFG LEIBNIZ-PREIS PORTRÄT",
+      "watchOnYoutube": "Auf YouTube ansehen"
     },
     "slide8": {
       "badge": "03",
@@ -3402,7 +3455,87 @@
       "textureSynthSubtitle": "KI-Materialzuweisung & Render-Synthese",
       "synthBtn": "TEXTUR SYNTHESIEREN",
       "chooseTexture": "WÄHLE EINE TEXTUR ZUR AUTOMATISCHEN ZUWEISUNG",
-      "tab5": "5. Texturzuweisung Innenraum"
+      "tab5": "5. Texturzuweisung Innenraum",
+      "pdp": {
+        "color9001": "Weiß 9001",
+        "color9010": "Weiß 9010",
+        "color9002": "Hellgrau 9002",
+        "color9011": "Beige 9011",
+        "color9012": "Sandbeige 9012",
+        "color9004": "Dunkelgrau 9004",
+        "grain15": "Körnung 1,5 mm",
+        "textureTrowel": "Reibeputz",
+        "metaProductGroup": "PRODUKTGRUPPE",
+        "metaProductGroupVal": "Putz / Fassade",
+        "metaApplication": "ANWENDUNG",
+        "metaApplicationVal": "Außen & Innen",
+        "metaMaterialType": "MATERIALTYP",
+        "metaMaterialTypeVal": "Mineralischer Oberputz",
+        "metaGrain": "KÖRNUNG",
+        "metaStructure": "STRUKTUR",
+        "metaSurface": "OBERFLÄCHE",
+        "metaSurfaceVal": "Matt, fein strukturiert",
+        "metaColor": "FARBTON",
+        "metaColorCode": "FARBTON-CODE",
+        "metaColorVariants": "FARBVARIANTEN",
+        "metaColorVariantsVal": "Über 150 Farbtöne",
+        "metaPhysicalScale": "PHYSISCHER MASSSTAB",
+        "metaPhysicalScaleVal": "1000 mm × 1000 mm (Nahtlos)",
+        "metaFormat": "ARCHITEXTURES-FORMAT",
+        "metaFormatVal": "Nahtloses JPG, PBR-Maps, CAD-Schraffur",
+        "metaProcessing": "VERARBEITUNG",
+        "metaProcessingVal": "Hand- und maschinell",
+        "metaFireRating": "BRANDVERHALTEN",
+        "metaFireRatingVal": "A1 (nicht brennbar)",
+        "metaVaporPermeability": "WASSERDAMPFDURCHLÄSSIGKEIT",
+        "metaVaporPermeabilityVal": "V1 hoch",
+        "metaWaterAbsorption": "WASSERAUFNAHME",
+        "metaWaterAbsorptionVal": "W2 mittel",
+        "docTechSheet": "Technisches Merkblatt",
+        "docDeclaration": "Leistungserklärung",
+        "docEpd": "EPD",
+        "docInstructions": "Verarbeitungshinweise",
+        "docArchitextures": "Architextures CAD-Schraffur & PBR",
+        "navMaterials": "MATERIALIEN",
+        "navBrands": "MARKEN",
+        "navCollections": "KOLLEKTIONEN",
+        "navInspiration": "INSPIRATION",
+        "navNews": "NEWS",
+        "searchAria": "Suchen",
+        "bookmarksAria": "Merkliste",
+        "menuAria": "Menü",
+        "specBadge": "ARCHITEXTURES.ORG INTEGRIERTE MATERIALSPEZIFIKATION",
+        "clickToSwitch": "ZUM WECHSELN KLICKEN",
+        "pbrTextureTitle": "Textur (Nahtloses JPG)",
+        "pbrTextureMeta": "4096 × 4096 · 1000-mm-Maßstab",
+        "pbrNormalTitle": "Normal Map",
+        "pbrNormalMeta": "4096 × 4096 · DirectX & OpenGL",
+        "pbrBumpTitle": "Bump & Displacement",
+        "pbrBumpMeta": "4096 × 4096 · 16-Bit-Graustufen",
+        "spherePreviewAlt": "3D-Kugelvorschau",
+        "breadcrumbCategory": "PUTZ / FASSADE"
+      },
+      "catalog": {
+        "catalogBtn": "KATALOG",
+        "uploadBtn": "HOCHLADEN",
+        "categorySelect": "KATEGORIE ▾",
+        "catFacade": "Fassade",
+        "catNaturalStone": "Naturstein",
+        "catWood": "Holz",
+        "catMetal": "Metall",
+        "brandSelect": "MARKE ▾"
+      },
+      "flyout": {
+        "headerTitle": "ARCHITEXTURES.ORG LIVE-PRODUKTSEITE",
+        "openExternal": "Auf Architextures öffnen",
+        "iframeTitle": "Architextures.org – Material {id}",
+        "item5333": "Eiche furnierte MDF-Platte",
+        "item799": "Perlgrauer Kalkstein",
+        "item3010": "Versetzter Ziegel",
+        "item2103": "Terrazzo-Fliese",
+        "item1218": "Betonoberfläche"
+      },
+      "loadingInteractiveViewer": "Interaktiver Viewer wird geladen..."
     },
     "plans": {
       "sectionTitle": "Optional zubuchbare Abonnements",
@@ -3758,7 +3891,8 @@
         "processingInProgress": "Aufbereitung im Gange",
         "qualityReviewPending": "Qualitätsprüfung & KI-Training",
         "noFilesUploadedTip": "Bitte laden Sie zuerst Dateien hoch",
-        "startAufbereitungNow": "Aufbereitung jetzt starten"
+        "startAufbereitungNow": "Aufbereitung jetzt starten",
+        "viewFileStatus": "Dateistatus ansehen"
       }
     },
     "hero": {
@@ -3969,7 +4103,11 @@
       "uploadAndPublish": "Hochladen & Veröffentlichen",
       "willPublish": "Wird veröffentlicht ✓",
       "publishImmediately": "Direkt veröffentlichen?",
-      "uploading": "Wird hochgeladen..."
+      "uploading": "Wird hochgeladen...",
+      "imageTitle": "Material-Texturbild",
+      "imageDrag": "Klicken oder hochauflösende Materialtextur hierher ziehen",
+      "imageFormats": "PNG, JPG, WebP bis 30 MB (mind. 1024×1024 px)",
+      "infoTitle": "Materialinformationen"
     },
     "editMaterial": {
       "title": "Material bearbeiten",
@@ -4033,7 +4171,7 @@
       "previewBtn": "Vorschau",
       "previewTitle": "Klicken für Vorschau",
       "statusProvided": "Bereitgestellt",
-      "btnDownload": "Download",
+      "btnDownload": "Herunterladen",
       "btnDelete": "Löschen",
       "deleteFileConfirm": "Möchten Sie die Datei wirklich löschen?",
       "deleteFolderConfirm": "Möchten Sie den Ordner wirklich löschen?",
@@ -4090,7 +4228,7 @@
       "subtitle": "Status und Trainingsfortschritt Ihrer herstellerspezifischen KI-Generierungsmodelle auf TYPUS.AI.",
       "modelName": "Neural Texture LoRA v1.0",
       "modelDesc": "Spezialisiert auf architektonische Materialien und Oberflächenstrukturen",
-      "inTraining": "In Training",
+      "inTraining": "Im Training",
       "trainingProgress": "Trainingsfortschritt",
       "trainingImages": "TRAININGS-BILDER",
       "resolution": "TEXTUR-AUFLÖSUNG",
@@ -4423,14 +4561,21 @@
         "title": "EFRE NRW",
         "subtitle": "Cloud-KI-Visualisierungsplattform und BIM/3D-Workflow",
         "description": "Entwicklung unserer KI-basierten SaaS-Plattform für architektonische Visualisierung und die Integration in BIM/3D-Workflows, gefördert durch das EFRE-Programm in NRW.",
-        "meta": "FÖRDERGEBER: EFRE NRW"
+        "meta": "FÖRDERGEBER: EFRE NRW",
+        "grantNumber": "Förderkennzeichen: EFRE-20801562"
       },
       "ffplus": {
         "subtag": "RWTH Aachen AI Center • Prof. Kobbelt",
         "title": "FFplus",
         "subtitle": "Anwendungsspezifische generative KI-Modelle für die Baubranche",
         "description": "Forschung und Entwicklung generativer KI-Modelle auf Basis realer Bauprodukt- und Materialdaten – in Kooperation mit dem RWTH Aachen AI Center und Prof. Kobbelt, unter Nutzung europäischer HPC-Infrastruktur (JUPITER).",
-        "meta": "KOOPERATION: RWTH Aachen AI Center / Prof. Kobbelt"
+        "meta": "KOOPERATION: RWTH Aachen AI Center / Prof. Kobbelt",
+        "fundingText": "Dieses Projekt wurde vom European High-Performance Computing Joint Undertaking (JU) unter der Fördervereinbarung Nr. 101163317 gefördert. Das JU erhält Unterstützung durch das Programm Digitales Europa.",
+        "thumbnailAlt": "FFplus Innovationsstudie – Material- und geometriebewusste generative KI",
+        "linkStudy": "Zur FFplus Innovationsstudie",
+        "linkStudies": "FFplus Studien & Experimente",
+        "linkPress": "Zur Pressemitteilung",
+        "openStudy": "Studie öffnen"
       },
       "igp": {
         "subtag": "DFKI • Concular.de",
@@ -4452,7 +4597,8 @@
         "title": "KMU-innovativ: Informations- und Kommunikationstechnologien",
         "subtitle": "KI für das Bauen im Bestand",
         "description": "Im Mittelpunkt des Forschungsprojekts steht die Frage, wie KI die digitale Erfassung und Rekonstruktion von Bestandsgebäuden unterstützen kann. Dazu werden Informationen aus Fotografien, Plänen, PDF-Dokumenten und Produktdaten automatisiert erfasst, strukturiert und miteinander verknüpft.\n\nDie Forschung konzentriert sich auf drei Anwendungsfelder: die energetische Ertüchtigung von Wohngebäuden, die Umplanung und Nutzungsänderung bestehender Gebäude sowie die material- und produktbezogene Sanierungsplanung.\n\nZiel ist die Entwicklung eines KI-gestützten Software-Demonstrators, der die Informationsgewinnung, geometrische Rekonstruktion und semantische Zuordnung von Gebäudedaten unterstützt.\n\nGesucht werden Architektur- und Planungsbüros als Pilotanwender, die ihre Erfahrungen aus Sanierung, Umbau und energetischer Ertüchtigung einbringen und die Entwicklung eines praxisnahen Werkzeugs für zukünftige Bestandsplanungsprozesse mitgestalten möchten.",
-        "meta": "KOOPERATION: KIT - PROFESSUR FÜR BUILDING LIFECYCLE MANAGEMENT / PROF. PETRA VON BOTH"
+        "meta": "KOOPERATION: KIT - PROFESSUR FÜR BUILDING LIFECYCLE MANAGEMENT / PROF. PETRA VON BOTH",
+        "applyPilot": "Als Pilotanwender bewerben"
       }
     },
     "process": {
@@ -4484,9 +4630,10 @@
       "title": "Unser Forschungsnetzwerk",
       "subtitle": "Interdisziplinäre Zusammenarbeit für die gebaute Umwelt von morgen.",
       "partner1Role": "AI CENTER",
-      "partner2Role": "RESEARCH INSTITUTE",
-      "partner3Role": "CIRCULAR CONSTRUCTION",
-      "partner4Role": "PROF. BLANKENBACH"
+      "partner2Role": "FORSCHUNGSINSTITUT",
+      "partner3Role": "ZIRKULÄRES BAUEN",
+      "partner4Role": "PROF. BLANKENBACH",
+      "partner4Name": "Lehrstuhl Bauinformatik"
     },
     "cta": {
       "tag": "GEMEINSAM MEHR BEWEGEN",
@@ -4517,7 +4664,574 @@
       "submittingButton": "Wird gesendet...",
       "successTitle": "Vielen Dank für Ihre Anfrage",
       "successDesc": "Unser Forschungsteam wird sich zeitnah mit Ihnen in Verbindung setzen, um mögliche Kooperationsmodelle zu besprechen.",
-      "closeButton": "Schließen"
+      "closeButton": "Schließen",
+      "closeAria": "Dialog schließen",
+      "pilotDefaultMessage": "Wir interessieren uns für eine Teilnahme als Pilotanwender im Forschungsprojekt KMU-innovativ (KI für das Bauen im Bestand).",
+      "generalDefaultMessage": "Wir möchten gerne eine Forschungskooperation anfragen.",
+      "projectOptions": {
+        "ffplus": "FFplus / Generative KI",
+        "efre": "EFRE NRW / BIM & Cloud",
+        "igp": "IGP BMWE / Nachhaltiges Wohnen",
+        "zukunftBau": "Zukunft Bau / Semantische Produktdaten",
+        "kmu": "KMU-innovativ / Bauen im Bestand",
+        "initiative": "Initiativ-Kooperation",
+        "general": "Allgemeine Kooperationsanfrage"
+      }
     }
+  },
+  "DoneForYouTerms": {
+    "backToHome": "Zurück zur Startseite"
+  },
+  "Render3DModelGuide": {
+    "topBar": {
+      "backTo3dView": "Zurück zu 3D-View",
+      "badge": "Architektur-Leitfaden",
+      "open3dView": "3D View öffnen"
+    },
+    "header": {
+      "readTime": "7 Min. Lesezeit",
+      "officialGuide": "Offizieller Speckle 3D Leitfaden",
+      "updated": "Stand November 2026",
+      "title": "3D-Modelle mit KI rendern: Der vollständige Typus & Speckle Leitfaden",
+      "subtitle": "Verbinde deine BIM/CAD-Modelle (SketchUp, Revit, Rhino, Archicad, IFC) über Speckle mit Typus. Bette sie in fotorealistische Google 3D-Kacheln ein, steuere Bauteile mit semantischen Regionalen Prompts und erstelle Renderings in Sekundenschnelle."
+    },
+    "metrics": {
+      "renderSpeed": "KI-Renderzeit",
+      "topography": "Reale Umgebung",
+      "groupingsTitle": "5 Gruppierungen",
+      "groupingsSubtitle": "Semantische KI-Masken",
+      "webhookTitle": "Live-Webhook",
+      "webhookSubtitle": "Echtzeit-Synchronisation"
+    },
+    "figures": {
+      "fig1Alt": "Typus Speckle 3D Workstation mit Modellbaum, Standardansichten, Google 3D Tiles und Rendergalerie",
+      "fig1Caption": "Abbildung 1: Die Typus 3D Workstation Oberfläche mit BIM-Modellbaum, fotorealistischer Google 3D-Umgebung am Louvre Paris, Standard-Kameraansichten und Live-Rendergalerie.",
+      "fig2Alt": "Speckle Connector Integrationsseite in Typus mit CAD-Connectoren und aktivem Webhook",
+      "fig2Caption": "Abbildung 2: Die Speckle Connector Schnittstelle mit aktivem Workspace, CAD-Plugins und Webhook-Status.",
+      "fig3Alt": "Typus Global Workspace mit Projektmodellen und direktem Start der 3D-Ansicht",
+      "fig3Caption": "Abbildung 3: Projektübersicht mit synchronisierten Modellen und direktem Start der 3D-Ansicht.",
+      "fig4Alt": "Typus 3D Viewport mit Google 3D Tiles in Paris, Auto Snap und gespeicherten 3D-Ansichten",
+      "fig4Caption": "Abbildung 4: Georeferenzierte Google 3D-Kacheln am Louvre in Paris mit Lage-Steuerung und gespeicherten Ansichten.",
+      "fig5Alt": "Architektur-Texturbibliothek in Typus mit Stein-, Holz-, Beton- und Terrazzo-Mustern neben Regionalen Prompts",
+      "fig5Caption": "Abbildung 5: Die integrierte Architektur-Texturbibliothek mit vorgefertigten Material-Presets und semantischen Bauteil-Regionen."
+    },
+    "intro": {
+      "p1": "Klassische Architekturvisualisierung leidet unter zeitraubenden Engpässen: Umgebungsbauten und Gelände müssen mühsam nachmodelliert werden, UV-Koordinaten entpackt und komplexe Shader-Knoten kalibriert werden. Ändert sich der Entwurf im CAD-System, muss die Render-Szene oft von Grund auf neu aufgebaut werden.",
+      "p2": "Die <strong>Typus 3D View (Speckle 3D Workstation)</strong> löst diesen Flaschenhals komplett auf. Durch die Kombination eines aktiven <strong>Speckle BIM-Connectors</strong> mit gestreamten <strong>Google 3D-Kacheln</strong> und einer <strong>Regionalen KI-Prompt-Engine</strong> visualisieren Architekten rohe Baumassen direkt im Browser in 10 bis 15 Sekunden."
+    },
+    "workflow": {
+      "heading": "Vollständiger Schritt-für-Schritt Ablauf",
+      "step1": {
+        "title": "CAD-Arbeitsbereich über Speckle Connector verbinden",
+        "body": "Klicke in der oberen Menüleiste auf 3D View. Typus bietet eine zentrale Speckle-Schnittstelle, die sich nahtlos mit deinem persönlichen oder Unternehmens-Workspace verbindet. Über offizielle Plugins für Revit, Rhino, Archicad, SketchUp und AutoCAD empfängt Typus Änderungen per Webhook in Echtzeit."
+      },
+      "step2": {
+        "title": "BIM-Modelle wählen oder hochladen (Speckle Streams, IFC, GLB)",
+        "body": "In der Projektübersicht deines Workspaces findest du alle synchronisierten Projekte und Modell-Versionen. Über den Button \"Upload Model\" kannst du auch direkt IFC-, GLB- oder OBJ-Dateien hochladen, oder mit einem Klick auf \"View 3D\" die Workstation starten."
+      },
+      "step3": {
+        "title": "In realer Umgebung verankern (Google 3D Tiles) & Blickwinkel speichern",
+        "intro": "Kein stundenlanges Nachbauen von Nachbarschaften mehr. Aktiviere im linken Menü die 3D-Umgebung und tippe die Adresse deines Bauplatzes ein (z. B. Paris Hôtel de Ville):",
+        "autoSnap": "Erkennt die Geländehöhe und verankert das Fundament bündig im Terrain.",
+        "mapScale": "Drehe und skaliere die Umgebung gradgenau passend zu den Flurstücksgrenzen.",
+        "nudge": "Feinjustierung über das Steuerkreuz um einzelne Meter in alle Himmelsrichtungen.",
+        "saveView": "Klicke auf \"save 3D view\", um exakte Kamerakoordinaten abzuspeichern und später konsistente Varianten zu generieren."
+      },
+      "step4": {
+        "title": "Bauteile segmentieren mit Regionalen Prompts & Gruppierungsstrategien",
+        "p1": "Statt ungenauer globaler Textprompts bietet Typus präzise Bauteilkontrolle. Klicke unter Regional Prompts auf den Extract-Button, um semantische Farbmasken direkt auf das 3D-Modell zu projizieren.",
+        "p2": "Typus bietet 5 Gruppierungsstrategien für jede Phase des Entwurfs:",
+        "g1Title": "1. Struktur (Tiefe 0):",
+        "g1Desc": "Makro-Zonierung nach Geschossen (OG 1, EG, Fundament).",
+        "g2Title": "2. Struktur (Tiefe 1):",
+        "g2Desc": "Unterteilte Architekturzonen (A103, B103, A102) für feingliedrige Fassaden.",
+        "g3Title": "3. Kategorie:",
+        "g3Desc": "BIM-Klassifikationselemente (Möblierung, Wände, Fenster, Decken).",
+        "g4Title": "4. Material:",
+        "g4Desc": "Gruppiert Bereiche anhand der ursprünglichen Materialzuweisungen im Modell (Glas, Beton usw.).",
+        "g5Title": "5. Objektname:",
+        "g5Desc": "Mesh-genaue Segmentierung für bis zu 190+ unabhängige Bauteil-Prompt-Regionen."
+      },
+      "step5": {
+        "title": "Fotorealistische Materialien aus der integrierten Texturbibliothek zuweisen",
+        "body": "Statt lange Beschreibungen manuell einzutippen, klicke bei jedem Bauteil auf \"Pick from Library\". Typus öffnet einen kuratierten Materialkatalog mit Naturstein, Klinker, Holz, Terrazzo, Sichtbeton, Metall und Fliesen. Ein Klick überträgt realistische Materialeigenschaften direkt in den Prompt."
+      },
+      "step6": {
+        "title": "KI-Render-Modell wählen & präsentationsfertige Visualisierungen erstellen",
+        "intro": "Typus verfügt über eine Auswahl spezialisierter KI-Modelle für unterschiedliche Architekturphasen:",
+        "m1Title": "Nano Banana 2 (Empfohlen):",
+        "m1Desc": "Ultraschnelle Iterationen (10–15 Sek.) mit ausgewogenem Tageslicht und präziser Geometrietreue.",
+        "m2Title": "GPT Image 2:",
+        "m2Desc": "Räumliches Verständnis der nächsten Generation, präzise Beschriftungen und detailreiche Materialität.",
+        "m3Title": "FLUX 2 Pro:",
+        "m3Desc": "Professioneller Fotorealismus mit gestochen scharfen Kanten und hoher Strukturtreue.",
+        "m4Title": "Seedream 5 Lite & Imagen 4:",
+        "m4Desc": "Atmosphärische Entwurfsstudien, weiches diffuses Licht und detailreiche Reflexionen.",
+        "outro": "Wähle Seitenverhältnis und Beleuchtung (z. B. Even Daylight), stelle sicher, dass Match Input aktiv ist, und klicke auf \"Generieren\". Deine Renderings erscheinen sofort in der seitlichen Galerie."
+      }
+    },
+    "comparison": {
+      "heading": "Klassische Render-Engines vs. Typus Speckle AI",
+      "colStage": "Arbeitsphase",
+      "colTraditional": "Klassisch (V-Ray, Lumion)",
+      "rowSyncStage": "BIM / CAD Synchronisation",
+      "rowSyncTrad": "Manueller Export bei jeder Änderung",
+      "rowSyncTypus": "Live Speckle Webhook Connector",
+      "rowContextStage": "Umgebungsbebauung",
+      "rowContextTrad": "Stundenlanges Modellieren von Nachbarbauten",
+      "rowContextTypus": "1-Klick Google 3D Tiles weltweit",
+      "rowMaterialStage": "Materialzuweisung",
+      "rowMaterialTrad": "Mühsame UV-Maps & Shader-Netzwerke",
+      "rowMaterialTypus": "5 Regionale Strategien + Texturbibliothek",
+      "rowSpeedStage": "Renderzeit",
+      "rowSpeedTrad": "20 – 60 Minuten pro Bild",
+      "rowSpeedTypus": "10 – 15 Sekunden pro Bild",
+      "rowHardwareStage": "Hardware",
+      "rowHardwareTrad": "3.000 €+ GPU-Workstation",
+      "rowHardwareTypus": "100 % Cloud (läuft auf jedem Laptop)"
+    },
+    "faq": {
+      "heading": "Häufig gestellte Fragen",
+      "items": {
+        "speckle": {
+          "q": "Wie verbindet sich der Speckle Connector mit meiner bestehenden CAD-Software?",
+          "a": "Speckle lässt sich über offizielle Plugins direkt in Revit, Rhino/Grasshopper, Archicad, SketchUp, Blender und AutoCAD einbinden. Änderungen im CAD-Modell sendest du mit einem Klick an deinen Speckle Workspace. Typus empfängt die Geometrie in Echtzeit per Webhook – ohne manuelles Dateiexportieren."
+        },
+        "materials": {
+          "q": "Muss ich vorab Texturen oder Materialien in SketchUp oder Revit vergeben?",
+          "a": "Nein! Selbst untexturierte weiße Baumassen oder rohe Modelle funktionieren hervorragend. Typus analysiert die BIM-Hierarchie, Geschossebenen und Bauteilvolumen. Fotorealistische Materialien weist du über regionale Prompts und die integrierte Texturbibliothek direkt in Typus zu."
+        },
+        "formats": {
+          "q": "Welche Dateiformate werden unterstützt, wenn ich kein Speckle-Plugin nutze?",
+          "a": "Du kannst gängige 3D-Formate wie IFC (IFC 2x3, IFC 4), GLB und OBJ direkt über den 'Upload Model' Button in deiner Projektübersicht hochladen."
+        },
+        "geolocation": {
+          "q": "Wie funktioniert die Google Photorealistic 3D Tiles Geolocation?",
+          "a": "Typus streamt fotorealistische Google 3D-Kacheln direkt in den Viewport. Suche einfach nach einer Adresse oder Stadt weltweit. 'Auto Snap' erkennt Geländehöhen automatisch; mit Skalierung, Drehung und 1-Meter-Feinjustierung passt du das Gebäude exakt in die Parzelle ein."
+        },
+        "models": {
+          "q": "Welches KI-Modell eignet sich am besten für Architektur-Präsentationen?",
+          "a": "Für blitzschnelle Entwurfsvarianten (10–15 Sek.) empfiehlt sich Nano Banana 2. Für finale Wettbewerbsabgaben und Bauherrenpräsentationen mit maximaler Materialtiefe, exakten Fugen und realistischen Reflexionen bieten sich GPT Image 2 und FLUX 2 Pro an."
+        }
+      }
+    },
+    "cta": {
+      "heading": "Bereit, deinen 3D-Architektur-Workflow zu revolutionieren?",
+      "description": "Verbinde deinen Speckle-Account oder lade direkt ein IFC/GLB-Modell hoch. Erlebe reale Google 3D-Kacheln und erstelle überzeugende Visualisierungen in 15 Sekunden.",
+      "launchWorkstation": "3D View Workstation starten",
+      "exploreCreate": "2D Create Modus entdecken"
+    }
+  },
+  "ThreeDIframeShowcase": {
+    "tabs": {
+      "speckleLive": "Live Speckle 3D Engine",
+      "speckleLiveBadge": "Ansichtsmodus",
+      "standalone3d": "3D-Viewport (Client)",
+      "render": "KI-Render-Ergebnis"
+    },
+    "status": {
+      "interactiveViewOnly": "INTERAKTIVER ANSICHTSMODUS",
+      "liveCloudConnected": "LIVE MIT CLOUD VERBUNDEN"
+    },
+    "iframeTitles": {
+      "speckleLive": "TYPUS Live Speckle 3D-Viewport",
+      "standalone": "TYPUS Eigenständiger 3D-Viewport"
+    },
+    "render": {
+      "imageAlt": "Typus AI Fotorealistisches Render-Ergebnis",
+      "caption": "KI-Visualisierung aus gewähltem 3D-Blickwinkel",
+      "meta": "FLUX 2 Pro · 4K-Auflösung · Rechenzeit: 18 Sek."
+    },
+    "pills": {
+      "orbit": {
+        "title": "Freier 3D-Orbit",
+        "desc": "Drehen, Zoomen, Pan & Ansichten"
+      },
+      "tiles": {
+        "desc": "Reale Geodaten am Louvre Paris"
+      },
+      "bim": {
+        "title": "BIM & Ebenen",
+        "desc": "Elemente & Schichten prüfen"
+      },
+      "viewOnly": {
+        "title": "View-Only Schutz",
+        "desc": "Sicher ohne Loginkonflikte"
+      }
+    }
+  },
+  "SoftwareIntegrations": {
+    "badge": "KOMPATIBILITÄT & SCHNITTSTELLEN",
+    "heading": "Arbeitet nahtlos mit Ihrer Architektur-Software.",
+    "description": "Kein mühsames Exportieren, kein Konvertierungsverlust. Verbinden Sie Ihr gewohntes Modellierprogramm mit einem Klick und streamen Sie Ihre Entwürfe direkt in die Typus AI Visualisierungs-Engine.",
+    "filters": {
+      "all": "Alle Integrationen",
+      "bim": "BIM-Software",
+      "cad3d": "3D & Entwurf",
+      "formats": "Dateiformate (IFC/GLB)",
+      "cloud": "Cloud & Geodaten"
+    },
+    "badges": {
+      "revit": "Offizielles Add-in",
+      "archicad": "Natives Add-on",
+      "sketchup": "Live-Erweiterung",
+      "rhino": "Parametrisches Plugin",
+      "grasshopper": "Generatives Design",
+      "blender": "Open Source",
+      "autocad": "CAD-Plugin",
+      "navisworks": "Koordination",
+      "vectorworks": "BIM / CAD",
+      "civil3d": "Infrastruktur",
+      "tekla": "Stahl- & Betonbau",
+      "etabs": "Statikanalyse",
+      "ifc-openbim": "ISO-16739-Standard",
+      "gltf-glb-obj": "3D-Standards",
+      "speckle": "Kern-Engine",
+      "google-3d-tiles": "Geodaten-GIS",
+      "acc": "BIM 360 / ACC",
+      "powerbi": "Analytics & ESG"
+    },
+    "inspect": "Details",
+    "keyCapabilities": "Hauptfunktionen der Schnittstelle:",
+    "quickGuide": {
+      "title": "Schnellstart-Anleitung",
+      "setupTime": "30 Sek. Setup",
+      "step1": "Plugin für {name} installieren oder Modell vorbereiten.",
+      "step2": "Auf \"Send to TYPUS\" klicken. Geometrie und BIM-Daten streamen live in die Cloud.",
+      "step3": "Im Web-Viewport 3D-Kamera ausrichten, Texturen zuweisen und fotorealistisch rendern.",
+      "cta": "Plugin herunterladen & verbinden"
+    }
+  },
+  "ThreeDViewPage": {
+    "hero": {
+      "badge": "TYPUS 3D-VIEW & INTEGRATIONEN",
+      "titlePrefix": "Vom 3D-Modell direkt zur",
+      "titleHighlight": "fotorealistischen KI.",
+      "subtitle": "Modelle aus Revit, Archicad, Rhino und SketchUp mit 1 Klick in den browserbasierten 3D-Viewport streamen. Mit Google 3D Tiles realitätsgetreu in der Umgebung platzieren und in Sekunden publikationsreife Visualisierungen rendern.",
+      "ctaExploreViewport": "3D-Viewport ausprobieren",
+      "ctaViewSoftware": "Software-Schnittstellen ansehen",
+      "ctaBookDemo": "Demo buchen",
+      "ctaStepByStep": "Schritt-für-Schritt-Anleitung",
+      "ctaContextGuide": "3D-Kontext-Anleitung",
+      "trustLiveSync": "1-Klick Live Sync",
+      "trustBimHierarchy": "BIM-Ebenen & Metadaten erhalten",
+      "trustGoogleTiles": "Google 3D Tiles Geodaten",
+      "trustNoGpu": "Keine teure GPU nötig"
+    },
+    "viewport": {
+      "badge": "INTERAKTIVE VORSCHAU IM IFRAME",
+      "heading": "Erleben Sie die 3D-Ansicht direkt in Aktion.",
+      "description": "Drehen Sie das Architekturmodell, testen Sie Kameraperspektiven, schalten Sie Sonnenstände um und prüfen Sie BIM-Elemente. Genau so erleben Sie Typus AI im täglichen Entwurfsprozess."
+    },
+    "finalCta": {
+      "heading": "Bereit, Ihre 3D-Modelle mit KI zum Leben zu erwecken?",
+      "description": "Schließen Sie sich hunderten führenden Architekturbüros an, die Typus AI für Wettbewerbe, Bauherrenpräsentationen und frühe Entwurfsphasen nutzen.",
+      "plansFrom": "3D-Pläne ab 49 €",
+      "startStudio": "Jetzt 3D Studio starten",
+      "scheduleDemo": "Live-Demo für Büro vereinbaren"
+    }
+  },
+  "VideoPlayer": {
+    "defaultTitle": "Video",
+    "play": "Abspielen",
+    "buffering": "Wird gepuffert…"
+  },
+  "AppShowcase": {
+    "badge": "Interaktive App-Vorschau",
+    "heading": "Erleben Sie die Typus AI Plattform live",
+    "description": "Testen Sie unsere KI-gestützten Architektur- und Visualisierungswerkzeuge direkt in der interaktiven Live-App-Vorschau.",
+    "reloadTitle": "App-Vorschau neu laden",
+    "openFullTitle": "App in neuem Tab öffnen",
+    "fullApp": "Vollbild",
+    "liveAppView": "Live-App-Ansicht",
+    "loading": "Lade Typus AI App...",
+    "tabs": {
+      "studio": {
+        "title": "KI Design Studio",
+        "subtitle": "Interaktives Generator-Studio"
+      },
+      "exterior": {
+        "title": "Außenarchitektur",
+        "subtitle": "Fassaden- & Gebäudevisualisierung"
+      },
+      "interior": {
+        "title": "Innenarchitektur",
+        "subtitle": "Raumgestaltung & Material-Rendering"
+      },
+      "catalog": {
+        "title": "3D-Materialkatalog",
+        "subtitle": "Texturen & Möbel-Objekte entdecken"
+      }
+    }
+  },
+  "FloorplanShowcase": {
+    "badge": "INTERAKTIVE LIVE-STUDIO-VORSCHAU",
+    "heading": "Erleben Sie alle KI-Grundriss-Module live",
+    "description": "Wechseln Sie direkt unten zwischen den verschiedenen Grundriss-Bereichen und testen Sie die Benutzeroberfläche in Echtzeit.",
+    "tryCta": "Grundriss-Generator testen",
+    "live": "Live",
+    "reloadFrame": "Ansicht neu laden",
+    "openNewTab": "In neuem Tab öffnen",
+    "open": "Öffnen",
+    "interactiveEnv": "Interaktive App-Umgebung",
+    "loading": "Lade Grundriss-Modul...",
+    "openDirectly": "Direkt öffnen",
+    "active": "Aktiv",
+    "viewAction": "Anzeigen →",
+    "sections": {
+      "main": {
+        "title": "Haupt-Grundriss-Generator",
+        "desc": "Sofortige KI-Grundrisserstellung für Raumlayouts und Pläne.",
+        "badge": "All-in-One Studio"
+      },
+      "house": {
+        "title": "Haus-Grundriss",
+        "desc": "Spezialisierte Layoutplanung für ganze Häuser & Mehrraumarchitekturen.",
+        "badge": "Ganzes Haus Layout"
+      },
+      "visualizer": {
+        "title": "Plan-Visualisierer",
+        "desc": "Visualisieren Sie den Raumfluss mit interaktiven Detailansichten.",
+        "badge": "Raumvorschau"
+      },
+      "create": {
+        "title": "Grundriss erstellen",
+        "desc": "Individuelles Prompting & Schritt-für-Schritt-Raumgestaltung.",
+        "badge": "Eigenes Design"
+      }
+    },
+    "ctaBanner": {
+      "title": "Bereit, eigene KI-Grundrisse zu generieren?",
+      "description": "Entdecken Sie die vollständige KI-Grundriss-Landingpage und alle Funktionen."
+    }
+  },
+  "HeroVideoPlayer": {
+    "heroVideo": "Hero-Video",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "mute": "Stummschalten",
+    "unmute": "Ton einschalten",
+    "volume": "Lautstärke",
+    "playVideo": "Video abspielen"
+  },
+  "TestimonialMontageVideo": {
+    "defaultBadge": "KUNDENSTIMMEN & TESTIMONIALS",
+    "unmuteVideo": "Video-Ton einschalten",
+    "muteVideo": "Video stummschalten",
+    "soundOn": "Ton an",
+    "mute": "Ton aus",
+    "playlistHeading": "Alle Kundenstimmen & Interviews",
+    "previousVideos": "Vorherige Videos",
+    "nextVideos": "Nächste Videos",
+    "nowPlaying": "Aktiv",
+    "watchVideo": "Video abspielen",
+    "playlist": {
+      "montage": {
+        "badge": "Hauptvideo",
+        "role": "Architektur-Experten im Überblick"
+      },
+      "gaeher": {
+        "badge": "Interview",
+        "role": "Architekturbüro & Projektpraxis"
+      },
+      "lohse": {
+        "badge": "Interview",
+        "role": "Visualisierung & KI-Einsatz"
+      },
+      "unnewehr": {
+        "badge": "Interview",
+        "role": "Entwurfsplanung & Variantenvielfalt"
+      },
+      "klaiber": {
+        "badge": "Interview",
+        "role": "Bauherren-Präsentation & Schnelligkeit"
+      }
+    }
+  },
+  "Carousel": {
+    "previousSlide": "Vorherige Folie",
+    "nextSlide": "Nächste Folie"
+  },
+  "StatusModal": {
+    "close": "Schließen",
+    "success": "Erfolg",
+    "error": "Fehler"
+  },
+  "StickyBottomSheet": {
+    "close": "Schließen"
+  },
+  "VideoPanel": {
+    "loading": "Wird geladen..."
+  },
+  "Interactive3DViewport": {
+    "bim": {
+      "elem01Name": "Vorhangfassadensystem – Nordfassade",
+      "elem01Family": "Dreifach verglastes Wärmeschutz-Aluminium 250 mm",
+      "elem01Material": "Sonnenschutzglas 6 mm / Argon",
+      "elem01Level": "Ebene 01 & 02",
+      "elem02Name": "Auskragende Terrassendecke",
+      "elem02Family": "Spannbeton-Stahlbetondecke 300 mm",
+      "elem02Material": "C30/37 Sichtbeton",
+      "elem02Level": "Ebene 02",
+      "elem03Name": "Holzlamellen-Sonnenschutz (Brise-Soleil)",
+      "elem03Family": "Profilierte Thermoesche 40×120 mm",
+      "elem03Material": "Naturgeölte FSC-zertifizierte Esche",
+      "elem03Level": "Ebene 02 Süd",
+      "elem04Name": "Primäre Tragstützen (HEB 300)",
+      "elem04Family": "Breitflanschträger HEB 300, brandschutzbeschichtet",
+      "elem04Material": "Baustahl S355 mit F90-Brandschutzbeschichtung",
+      "elem04Level": "EG bis Dach",
+      "elem05Name": "Extensives Gründach & Attika",
+      "elem05Family": "Sedum-Substrat-Warmdachsystem 380 mm",
+      "elem05Material": "Zink-Stehfalzverkleidung + Sedum",
+      "elem05Level": "Dachebene"
+    },
+    "sunAngleMorning": "Morgen 08:30 (Az: 110°, Höhe: 24°)",
+    "sunAngleNoon": "Mittag 12:45 (Az: 180°, Höhe: 62°)",
+    "sunAngleGolden": "Goldene Stunde 18:15 (Az: 260°, Höhe: 14°)",
+    "sunAngleDusk": "Blaue Stunde / Dämmerung 20:30 (Az: 295°, Höhe: -4°)",
+    "liveSync": "SPECKLE LIVE-SYNC",
+    "tabModel": "3D-Viewport",
+    "tabGeospatial": "Google 3D Tiles",
+    "tabMaterials": "Material & Prompts",
+    "tabRender": "KI-Render-Ausgabe",
+    "bimInspectorTitle": "BIM-Struktur & Eigenschaften umschalten",
+    "bimInspector": "BIM-Inspektor",
+    "renderingProgress": "Rendert {progress} %",
+    "renderWithAI": "Mit KI rendern",
+    "anglesHeading": "Perspektiven",
+    "camPerspective": "Perspektive",
+    "camIso": "Isometrie",
+    "camTop": "Draufsicht / Dach",
+    "camFront": "Vorderfassade",
+    "camStreet": "Augenhöhe (1,7 m)",
+    "shadingHeading": "Darstellung",
+    "shadingClay": "Weißmodell",
+    "shadingWireframe": "Drahtgitter",
+    "shadingBim": "BIM-Farben",
+    "shadingPhotoreal": "Fotorealistisch",
+    "sunAngleHeading": "Sonnenstand",
+    "sun_morning": "Morgen",
+    "sun_noon": "Mittag",
+    "sun_golden": "Abend",
+    "sun_dusk": "Dämmerung",
+    "aiRenderAlt": "Typus AI fotorealistisches 3D-Architektur-Rendering",
+    "aiRenderBadge": "FLUX 2 Pro Architektur-Engine · 4K-Auflösung",
+    "inferenceTime": "Berechnungszeit: 18,2 s",
+    "geometryPreserved": "Geometrietreue: 99,4 %",
+    "northAxis": "▲ NORD",
+    "mainEntrance": "Haupteingang",
+    "cantileverLabel": "AUSKRAGUNG 4,2 m",
+    "residentialSuite": "E02 · WOHNBEREICH",
+    "greenRoofLabel": "SEDUM-GRÜNDACH (+9,20 m)",
+    "dimWidth": "BREITE: 18,50 m",
+    "dimHeight": "H: 9,20 m",
+    "geoTitle": "Google 3D Tiles georeferenziert",
+    "geoLat": "BREITE: 47.3769° N (Zürich, CH)",
+    "geoLng": "LÄNGE: 8.5417° E",
+    "geoElevation": "HÖHE Ü. M.: 492,6 m",
+    "geoTerrainSnap": "GELÄNDE-SNAP: Automatisch fixiert",
+    "geoNudge": "1-Meter-Feinjustierung: Aktiv",
+    "geoCalibrated": "100 % kalibriert",
+    "matTitle": "Regionaler KI-Material-Prompt",
+    "matZone": "Bereich: Fassade",
+    "matTravertine": "Römischer Travertin",
+    "matConcrete": "Sichtbeton",
+    "matTimber": "Thermoesche",
+    "matZinc": "Vorpatiniertes Dunkelzink",
+    "matPromptLabel": "Prompt:",
+    "matPromptText": "fotorealistische Architekturvisualisierung, Fassadenplatten aus {material} mit natürlicher Maserung, klares Nachmittagslicht, dezente Glasreflexionen, 8K-Qualität.",
+    "toggleAutoOrbit": "Auto-Rotation umschalten",
+    "toggleDimensions": "Bemaßung umschalten",
+    "resetCamera": "Kameraausrichtung zurücksetzen",
+    "zoomLabel": "Zoom: {percent} %",
+    "orbitHint": "Klicken & ziehen zum Drehen",
+    "scrollHint": "Scrollen zum Zoomen",
+    "bimTreeTitle": "BIM-Elementstruktur",
+    "closeBimInspector": "BIM-Inspektor schließen",
+    "bimHierarchy": "Erhaltene BIM-Hierarchie (Revit)",
+    "elementParameters": "Elementparameter",
+    "paramCategory": "Kategorie:",
+    "paramMaterial": "Material:",
+    "paramVolume": "Volumen:",
+    "paramElevation": "Ebene:",
+    "renderSelectedAI": "Auswahl mit KI rendern",
+    "webglStatus": "WebGL 2.0 Hardwarebeschleunigt",
+    "polygonsLabel": "Polygone: 184.200",
+    "lightingLabel": "Beleuchtung: {sunAngle}"
+  },
+  "OrderPage": {
+    "previewTitle": "Vertrags- und Bestelldaten bestätigen",
+    "providerTitle": "Anbieter (Provider)",
+    "customerTitle": "Kunde (Customer)",
+    "contractTitle": "Vertragsdetails (Contract Details)",
+    "product": "Produkt",
+    "price": "Preis",
+    "term": "Mindestlaufzeit",
+    "credits": "Enthaltene Credits",
+    "paymentMethod": "Zahlungsart",
+    "stripePayment": "Kreditkarte / SEPA (über Stripe)",
+    "editAddress": "Adresse bearbeiten",
+    "confirmAndPay": "Zahlungspflichtig bestellen",
+    "errorTokenInvalid": "Der Bestätigungslink ist ungültig oder abgelaufen.",
+    "errorVerificationNetwork": "Verifizierung aufgrund eines Netzwerkfehlers fehlgeschlagen.",
+    "errorUnexpected": "Ein unerwarteter Fehler ist aufgetreten",
+    "errorVerificationFailed": "Verifizierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "errorVerifyEmailFailed": "E-Mail-Verifizierung fehlgeschlagen",
+    "redirectingCheckout": "Weiterleitung zur Kasse...",
+    "errorCheckoutSession": "Checkout-Sitzung konnte nicht erstellt werden",
+    "errorNetworkRetry": "Netzwerkfehler. Bitte versuchen Sie es erneut.",
+    "checkingVerification": "E-Mail-Verifizierung wird geprüft...",
+    "backToPricing": "Zurück zur Preisseite",
+    "labelName": "Name:",
+    "labelCompany": "Firma:",
+    "labelEmail": "E-Mail:",
+    "labelPhone": "Tel:",
+    "labelAddress": "Adresse:",
+    "seatSingular": "Zugang",
+    "seatPlural": "Zugänge",
+    "perYearBilledYearly": "Jahr (Jährlich abgerechnet)",
+    "perMonthBilledMonthly": "Monat (Monatlich abgerechnet)",
+    "creditsPerMonth": "{count} Credits / Monat",
+    "defaultTerm": "1 Monat",
+    "trialIncluded": "{days} Tage kostenlose Testphase inklusive",
+    "dueTodayLabel": "Heute fällig:",
+    "dueTodayAmount": "0,00 €",
+    "trialBillingNote": "Die reguläre Abbuchung erfolgt erst nach Ablauf der {days} Tage. Sie können jederzeit vor Ablauf der Testphase ohne Kosten kündigen.",
+    "back": "Zurück",
+    "startTrialAndPay": "{days} Tage kostenlos testen & zahlen",
+    "includesTrialBadge": "Inklusive {days} Tage kostenloser Testphase (Heute: 0,00 €)",
+    "termsLinkText": "AGB",
+    "checkInbox": "Posteingang prüfen",
+    "close": "Schließen"
+  },
+  "NanoBanana3": {
+    "breadcrumbAria": "Brotkrumennavigation"
+  },
+  "LandingComparisons": {
+    "eyebrow": "DETAILS IM FOKUS",
+    "title": "4K STANDARD VS. 8K TYPUS HOCHSKALIERUNG",
+    "subtitle": "Erleben Sie, wie Typus.ai-Skalierungen feinste Details und Materialien organisch verfeinern. Hovern Sie über die Bilder oder tippen Sie darauf, um die hochaufgelöste Detail-Ebene zu enthüllen.",
+    "projectLabel": "Projekt {number}",
+    "badgeEnhanced": "8K Verbessert",
+    "badgeOriginal": "Original 2K",
+    "item1Title": "3D-Modell (Standard)",
+    "item1Desc": "Präzises 3D-Architekturmodell mit realistischer Lichtstimmung und klaren Strukturen.",
+    "item1Alt": "3D-Modell Vergleich",
+    "item2Title": "CAD zu Foto",
+    "item2Desc": "Transformation einer CAD-Skizze in eine fotorealistische Außenansicht mit fein aufbereiteten Fassadendetails.",
+    "item2Alt": "CAD-zu-Foto Vergleich",
+    "item3Title": "Farbkarten-Visualisierung",
+    "item3Desc": "Präzise Veranschaulichung der Materialien. Bereichert Holzmaserungen und Umgebungsdetails mit lebendiger Haptik.",
+    "item3Alt": "Farbkarten-Vergleich",
+    "item4Title": "Konzept zur Realität",
+    "item4Desc": "Architektonische Konzeptvisualisierung mit feinen Materialnuancen und stimmungsvoller Lichtwirkung.",
+    "item4Alt": "Konzept-zur-Realität Vergleich",
+    "blockATitle": "STRUKTUR- UND GEOMETRIETREUE",
+    "blockADesc": "Im Gegensatz zu Standard-Modellen bewahrt Typus.ai die exakte geometrische Struktur Ihrer CAD-Modelle und Skizzen. Kanten, Fensterlinien und Winkel bleiben vollkommen erhalten.",
+    "blockBTitle": "MATERIALVERFEINERUNG STATT VERZERRUNG",
+    "blockBDesc": "Naturstein, Ziegelwerk und Sichtbeton erhalten durch unsere Modelle eine zusätzliche Materialwirkung, statt nur stumpf vergrößert zu werden.",
+    "blockCTitle": "BEREIT FÜR DEN GROSSFORMATDRUCK",
+    "blockCDesc": "Mit echten 8.000 Pixeln Auflösung eignen sich die Visualisierungen hervorragend für großformatige Wettbewerbsplakate, Kataloge und Ausstellungen."
   }
 }

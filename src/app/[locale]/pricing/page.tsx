@@ -105,7 +105,7 @@ function PricingContent() {
                         className="inline-flex items-center text-sm font-bold uppercase tracking-tight text-gray-500 hover:text-black transition-colors group"
                     >
                         <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                        {locale === 'de' ? 'Zurück zur Startseite' : 'Back to Home'}
+                        {t('backToHome')}
                     </Link>
                 </div>
 
@@ -207,7 +207,7 @@ function PricingContent() {
                         <div className='relative aspect-video w-full bg-black'>
                             <iframe
                                 src="https://www.youtube-nocookie.com/embed/yfo80BvvjsI"
-                                title="Typus AI Video"
+                                title={t('videoTitle')}
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
                                 loading="lazy"
@@ -220,8 +220,8 @@ function PricingContent() {
                 {/* Prominent Hero Testimonial Video Showcase */}
                 <div className='max-w-4xl mx-auto px-4 mt-4 mb-6 relative z-20'>
                     <TestimonialMontageVideo
-                        badge={locale === 'de' ? 'KUNDENSTIMMEN' : 'WHAT ARCHITECTS SAY'}
-                        title={locale === 'de' ? 'Warum führende Architekten auf Typus setzen' : 'Why Leading Architects Choose Typus'}
+                        badge={t('testimonialsBadge')}
+                        title={t('testimonialsTitle')}
                     />
                 </div>
 
@@ -365,15 +365,15 @@ function PricingContent() {
           <div className='flex flex-wrap justify-center items-center gap-4 mt-2.5 text-gray-400'>
             <div className='flex items-center gap-1.5'>
               <Check className='w-3 h-3 text-emerald-500' />
-              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>Safe & Secure Checkout</span>
+              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>{t('trustSafeCheckout')}</span>
             </div>
             <div className='flex items-center gap-1.5'>
               <Check className='w-3 h-3 text-emerald-500' />
-              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>Cancel Anytime</span>
+              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>{t('trustCancelAnytime')}</span>
             </div>
             <div className='flex items-center gap-1.5'>
               <Check className='w-3 h-3 text-emerald-500' />
-              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>No Setup Fee</span>
+              <span className='text-[8px] uppercase tracking-wider font-semibold text-gray-400' style={{ fontFamily: 'Arial' }}>{t('trustNoSetupFee')}</span>
             </div>
           </div>
         </div>

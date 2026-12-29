@@ -4,7 +4,6 @@ import { useRef, useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { IconChevronLeft, IconChevronRight, IconBrandLinkedin, IconExternalLink, IconGridDots, IconX } from '@tabler/icons-react'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 
 function LazyLinkedInCard({
   post,
@@ -12,12 +11,20 @@ function LazyLinkedInCard({
   directUrl,
   embedUrl,
   viewOnLinkedin,
+  postLabel,
+  viewLabel,
+  embeddedPostTitle,
+  fallbackLabel,
 }: {
   post: { id: string }
   idx: number
   directUrl: string
   embedUrl: string
   viewOnLinkedin: string
+  postLabel: string
+  viewLabel: string
+  embeddedPostTitle: string
+  fallbackLabel: string
 }) {
   const [isIntersecting, setIsIntersecting] = useState(idx < 2)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -65,7 +72,7 @@ function LazyLinkedInCard({
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block -ml-3" />
             </div>
             <div className="text-[9px] text-neutral-400 dark:text-neutral-500 font-medium">
-              Post {idx + 1}
+              {postLabel}
             </div>
           </div>
         </div>
@@ -78,7 +85,7 @@ function LazyLinkedInCard({
           className="flex items-center gap-0.5 text-[9px] font-bold tracking-wide uppercase text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors"
           title={viewOnLinkedin}
         >
-          <span>VIEW</span>
+          <span>{viewLabel}</span>
           <IconExternalLink size={12} strokeWidth={2.5} />
         </a>
       </div>
@@ -93,12 +100,12 @@ function LazyLinkedInCard({
               style={{ transform: 'scale(0.65)' }}
               allowFullScreen
               loading="lazy"
-              title={`Embedded LinkedIn Post ${idx + 1}`}
+              title={embeddedPostTitle}
             />
           ) : (
             <div className="flex flex-col items-center justify-center gap-2 text-neutral-400 py-12">
               <IconBrandLinkedin size={32} className="text-blue-500/50" />
-              <span className="text-xs font-mono">LinkedIn Post {idx + 1}</span>
+              <span className="text-xs font-mono">{fallbackLabel}</span>
             </div>
           )}
         </div>
@@ -112,24 +119,6 @@ export function LinkedinSlideshow() {
   const title = t('title')
   const subtitle = t('subtitle')
   const viewOnLinkedin = t('viewOnLinkedin')
-
-  const params = useParams()
-  const locale = params?.locale === 'de' ? 'de' : 'en'
-
-  const localT = {
-    en: {
-      seeAll: "See All",
-      close: "Close",
-      wallTitle: "COMMUNITY HUB",
-      wallSubtitle: "Explore all recent LinkedIn posts and community updates in a single wall.",
-    },
-    de: {
-      seeAll: "Alle ansehen",
-      close: "Schließen",
-      wallTitle: "COMMUNITY-HUB",
-      wallSubtitle: "Entdecken Sie alle aktuellen LinkedIn-Beiträge und Community-Updates an einer Wand.",
-    }
-  }[locale]
 
   const posts = [
     { id: '7357043618232115202' },  
@@ -191,14 +180,14 @@ export function LinkedinSlideshow() {
           <button
             onClick={() => scroll('left')}
             className="absolute left-2 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 md:w-16 md:h-16 flex items-center justify-center bg-white/90 dark:bg-neutral-900/90 text-neutral-800 dark:text-neutral-200 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-neutral-200/60 dark:border-neutral-800/60 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black hover:border-black hover:text-white dark:hover:bg-white dark:hover:border-white dark:hover:text-black active:scale-95 cursor-pointer"
-            aria-label="Scroll left"
+            aria-label={t('scrollLeftAria')}
           >
             <IconChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" strokeWidth={2.5} />
           </button>
           <button
             onClick={() => scroll('right')}
             className="absolute right-2 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 md:w-16 md:h-16 flex items-center justify-center bg-white/90 dark:bg-neutral-900/90 text-neutral-800 dark:text-neutral-200 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-neutral-200/60 dark:border-neutral-800/60 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black hover:border-black hover:text-white dark:hover:bg-white dark:hover:border-white dark:hover:text-black active:scale-95 cursor-pointer"
-            aria-label="Scroll right"
+            aria-label={t('scrollRightAria')}
           >
             <IconChevronRight className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" strokeWidth={2.5} />
           </button>
@@ -220,6 +209,10 @@ export function LinkedinSlideshow() {
                   directUrl={directUrl}
                   embedUrl={embedUrl}
                   viewOnLinkedin={viewOnLinkedin}
+                  postLabel={t('postLabel', { number: idx + 1 })}
+                  viewLabel={t('viewButton')}
+                  embeddedPostTitle={t('embeddedPostTitle', { number: idx + 1 })}
+                  fallbackLabel={t('linkedinPostFallback', { number: idx + 1 })}
                 />
               );
             })}
@@ -233,7 +226,7 @@ export function LinkedinSlideshow() {
             className="px-6 py-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs font-bold tracking-widest uppercase rounded-full hover:bg-black hover:border-black hover:text-white dark:hover:bg-white dark:hover:border-white dark:hover:text-black transition-all duration-300 shadow-md cursor-pointer active:scale-95 flex items-center gap-2"
           >
             <IconGridDots size={15} />
-            <span>{localT.seeAll}</span>
+            <span>{t('seeAll')}</span>
           </button>
         </div>
 
@@ -253,20 +246,20 @@ export function LinkedinSlideshow() {
                 className="absolute top-16 right-6 p-3 rounded-full bg-white dark:bg-neutral-900 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-800 transition-all duration-300 shadow-md cursor-pointer active:scale-95 z-50 flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider"
               >
                 <IconX size={16} strokeWidth={2.5} />
-                <span>{localT.close}</span>
+                <span>{t('close')}</span>
               </button>
 
               {/* Modal Header */}
               <div className="max-w-3xl text-center mb-12 mt-8 px-4">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-200 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 text-[10px] font-bold tracking-widest uppercase mb-4">
                   <IconBrandLinkedin size={14} className="text-blue-600 dark:text-blue-500" />
-                  LINKEDIN PORTAL
+                  {t('portalBadge')}
                 </div>
                 <h3 className="text-2xl sm:text-3xl md:text-[34px] font-normal text-black dark:text-white tracking-tight leading-none mb-4">
-                  {localT.wallTitle}
+                  {t('wallTitle')}
                 </h3>
                 <p className="text-neutral-500 dark:text-neutral-400 text-sm sm:text-base font-medium font-sans max-w-xl mx-auto">
-                  {localT.wallSubtitle}
+                  {t('wallSubtitle')}
                 </p>
               </div>
 
@@ -301,7 +294,7 @@ export function LinkedinSlideshow() {
                               LinkedIn
                             </div>
                             <div className="text-[9px] text-neutral-400 dark:text-neutral-500 font-medium">
-                              Post {idx + 1}
+                              {t('postLabel', { number: idx + 1 })}
                             </div>
                           </div>
                         </div>
@@ -314,7 +307,7 @@ export function LinkedinSlideshow() {
                           className="flex items-center gap-0.5 text-[9px] font-bold tracking-wide uppercase text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors"
                           title={viewOnLinkedin}
                         >
-                          <span>VIEW</span>
+                          <span>{t('viewButton')}</span>
                           <IconExternalLink size={12} strokeWidth={2.5} />
                         </a>
                       </div>
@@ -328,7 +321,7 @@ export function LinkedinSlideshow() {
                             style={{ transform: 'scale(0.65)' }}
                             allowFullScreen
                             loading="lazy"
-                            title={`Embedded LinkedIn Grid Post ${idx + 1}`}
+                            title={t('embeddedGridPostTitle', { number: idx + 1 })}
                           ></iframe>
                         </div>
                       </div>

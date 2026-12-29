@@ -1,5 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import { SlideData } from '../types'
 
@@ -16,11 +17,13 @@ const VideoSlide = memo(
     isActive,
     sectionInView,
     loadedVideos,
+    loadingLabel,
   }: {
     slide: SlideData
     isActive: boolean
     sectionInView: boolean
     loadedVideos: Set<string>
+    loadingLabel: string
   }) => (
     <motion.div
       className='absolute inset-0 flex items-center justify-center'
@@ -54,7 +57,7 @@ const VideoSlide = memo(
         </video>
       ) : (
         <div className='w-96 h-96  bg-gray-200 animate-pulse flex items-center justify-center'>
-          <div className='text-gray-500 text-sm'>Loading...</div>
+          <div className='text-gray-500 text-sm'>{loadingLabel}</div>
         </div>
       )}
     </motion.div>
@@ -70,6 +73,7 @@ export const VideoPanel = memo(
     sectionInView,
     loadedVideos,
   }: VideoPanelProps) => {
+    const t = useTranslations('VideoPanel')
     return (
       <div className='flex items-center justify-center py-16 xl:py-0 relative overflow-hidden'>
         <div className='relative w-96 h-96 flex items-center justify-center'>
@@ -80,6 +84,7 @@ export const VideoPanel = memo(
               isActive={slideIndex === currentSlide}
               sectionInView={sectionInView}
               loadedVideos={loadedVideos}
+              loadingLabel={t('loading')}
             />
           ))}
         </div>

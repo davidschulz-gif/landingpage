@@ -30,7 +30,7 @@ export default function ResearchPage() {
     name: '',
     institution: '',
     email: '',
-    project: 'FFplus / Generative AI',
+    project: t('modal.projectOptions.ffplus'),
     message: ''
   })
 
@@ -104,10 +104,8 @@ export default function ResearchPage() {
   const handleOpenPilotModal = () => {
     setFormData(prev => ({
       ...prev,
-      project: isDe ? 'KMU-innovativ / Bauen im Bestand' : 'KMU-innovativ / Existing Building Stock',
-      message: isDe
-        ? 'Wir interessieren uns für eine Teilnahme als Pilotanwender im Forschungsprojekt KMU-innovativ (KI für das Bauen im Bestand).'
-        : 'We are interested in participating as a pilot user in the KMU-innovativ research project (AI for existing building stock).'
+      project: t('modal.projectOptions.kmu'),
+      message: t('modal.pilotDefaultMessage')
     }))
     setFormSubmitted(false)
     setIsModalOpen(true)
@@ -120,7 +118,7 @@ export default function ResearchPage() {
       key: 'efre',
       status: 'approved',
       statusText: t('projects.status.approved'),
-      grantNumber: 'Förderkennzeichen: EFRE-20801562',
+      grantNumber: t('projects.efre.grantNumber'),
       logos: [{ src: '/logo_efre_jtf.png', alt: 'EFRE / JTF NRW 2021–27' }]
     },
     {
@@ -135,28 +133,26 @@ export default function ResearchPage() {
         { src: '/logo_chipsju_hires.png', alt: 'Chips JU' },
         { src: '/logo_eccc_hires.png', alt: 'ECCC' }
       ],
-      fundingText: 'This project has received funding from the European High-Performance Computing Joint Undertaking (JU) under grant agreement No 101163317. The JU receives support from the Digital Europe Programme.',
+      fundingText: t('projects.ffplus.fundingText'),
       thumbnail: {
         src: '/ffplus_typus_study_thumbnail.png',
-        alt: isDe
-          ? 'FFplus Innovationsstudie – Material- und geometriebewusste generative KI'
-          : 'FFplus Innovation Study – Material- and geometry-aware generative AI',
+        alt: t('projects.ffplus.thumbnailAlt'),
         href: 'https://www.ffplus-project.eu/en/experiments-studies/typus-integrating-real-material-manufactures/'
       },
       externalLinks: [
         {
           url: 'https://www.ffplus-project.eu/en/experiments-studies/typus-integrating-real-material-manufactures/',
-          label: isDe ? 'Zur FFplus Innovationsstudie' : 'To the FFplus Innovation Study',
+          label: t('projects.ffplus.linkStudy'),
           primary: true
         },
         {
           url: 'https://www.ffplus-project.eu/en/experiments-studies/?program=studies',
-          label: isDe ? 'FFplus Studien & Experimente' : 'FFplus Studies & Experiments',
+          label: t('projects.ffplus.linkStudies'),
           variant: 'secondary' as const
         },
         {
           url: ffplusNewsUrl,
-          label: isDe ? 'Zur Pressemitteilung' : 'To the official press release',
+          label: t('projects.ffplus.linkPress'),
           variant: 'outline' as const
         }
       ]
@@ -182,7 +178,7 @@ export default function ResearchPage() {
       statusText: t('projects.status.inProgress'),
       logos: [{ src: '/logo_kmu_innovativ.png', alt: 'KMU-innovativ' }],
       actionButton: {
-        label: isDe ? 'Als Pilotanwender bewerben' : 'Apply as Pilot User',
+        label: t('projects.kmu.applyPilot'),
         onClick: handleOpenPilotModal
       }
     }
@@ -202,7 +198,7 @@ export default function ResearchPage() {
     { name: 'RWTH Aachen', role: t('network.partner1Role'), logo: '/logo_rwth_hires.png' },
     { name: 'DFKI', role: t('network.partner2Role'), logo: '/logo_dfki.png' },
     { name: 'Concular', role: t('network.partner3Role'), logo: '/logo_concular.png' },
-    { name: 'Lehrstuhl Bauinformatik', role: t('network.partner4Role'), logo: '/logo_rwth.png' }
+    { name: t('network.partner4Name'), role: t('network.partner4Role'), logo: '/logo_rwth.png' }
   ]
 
   return (
@@ -398,7 +394,7 @@ export default function ResearchPage() {
                             className="object-contain p-2 group-hover/thumb:scale-[1.02] transition-transform duration-300"
                           />
                           <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-neutral-900/80 backdrop-blur-xs text-[11px] font-medium text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center gap-1.5 shadow-xs">
-                            <span>{isDe ? 'Studie öffnen' : 'Open study'}</span>
+                            <span>{t('projects.ffplus.openStudy')}</span>
                             <ExternalLink className="w-3 h-3 text-neutral-300" />
                           </div>
                         </Link>
@@ -584,8 +580,8 @@ export default function ResearchPage() {
               onClick={() => {
                 setFormData(prev => ({
                   ...prev,
-                  project: isDe ? 'Allgemeine Kooperationsanfrage' : 'General Collaboration Inquiry',
-                  message: isDe ? 'Wir möchten gerne eine Forschungskooperation anfragen.' : 'We would like to inquire about a research collaboration.'
+                  project: t('modal.projectOptions.general'),
+                  message: t('modal.generalDefaultMessage')
                 }))
                 setFormSubmitted(false)
                 setIsModalOpen(true)
@@ -627,7 +623,7 @@ export default function ResearchPage() {
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="absolute top-5 right-5 p-1.5 text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition cursor-pointer"
-                aria-label="Close modal"
+                aria-label={t('modal.closeAria')}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -722,14 +718,12 @@ export default function ResearchPage() {
                         onChange={(e) => setFormData({ ...formData, project: e.target.value })}
                         className="w-full px-3.5 py-2 text-xs border border-neutral-300 rounded-lg bg-white focus:outline-hidden focus:border-neutral-900 transition"
                       >
-                        <option value="FFplus / Generative AI">FFplus / Generative AI</option>
-                        <option value="EFRE NRW / BIM & Cloud">EFRE NRW / BIM & Cloud</option>
-                        <option value="IGP BMWE / Nachhaltiges Wohnen">IGP BMWE / Sustainable Living</option>
-                        <option value="Zukunft Bau / Semantische Produktdaten">Zukunft Bau / Semantic Product Data</option>
-                        <option value={isDe ? 'KMU-innovativ / Bauen im Bestand' : 'KMU-innovativ / Existing Building Stock'}>
-                          {isDe ? 'KMU-innovativ / Bauen im Bestand' : 'KMU-innovativ / Existing Building Stock'}
-                        </option>
-                        <option value="Initiativ-Kooperation">{isDe ? 'Initiativ-Kooperation' : 'New Collaboration Proposal'}</option>
+                        <option value={t('modal.projectOptions.ffplus')}>{t('modal.projectOptions.ffplus')}</option>
+                        <option value={t('modal.projectOptions.efre')}>{t('modal.projectOptions.efre')}</option>
+                        <option value={t('modal.projectOptions.igp')}>{t('modal.projectOptions.igp')}</option>
+                        <option value={t('modal.projectOptions.zukunftBau')}>{t('modal.projectOptions.zukunftBau')}</option>
+                        <option value={t('modal.projectOptions.kmu')}>{t('modal.projectOptions.kmu')}</option>
+                        <option value={t('modal.projectOptions.initiative')}>{t('modal.projectOptions.initiative')}</option>
                       </select>
                     </div>
 

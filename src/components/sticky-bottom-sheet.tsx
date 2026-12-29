@@ -1,6 +1,7 @@
 'use client'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { TrustedBySection } from './trusted-by-section'
 
@@ -11,6 +12,7 @@ interface StickyBottomSheetProps {
 export const StickyBottomSheet = ({
   showOnlyInHero = false,
 }: StickyBottomSheetProps) => {
+  const t = useTranslations('StickyBottomSheet')
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
 
@@ -60,7 +62,7 @@ export const StickyBottomSheet = ({
           <div className='relative'>
             <button
               onClick={handleClose}
-              aria-label='Close'
+              aria-label={t('close')}
               className='absolute top-4 right-4 z-10 p-2 bg-white/80 hover:bg-white/90  shadow-sm transition-all duration-200'
             >
               <X className='w-4 h-4 text-gray-600' />

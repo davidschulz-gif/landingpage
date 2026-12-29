@@ -68,10 +68,10 @@ export function SiegristTestimonialSection() {
             </div>
             <div className="space-y-3">
                 {[
-                    { label: locale === 'de' ? 'BAUHERRSCHAFT' : 'CLIENT', value: data.client.split(': ')[1] || data.client },
-                    { label: locale === 'de' ? 'JAHR' : 'YEAR', value: data.year.split(': ')[1] || data.year },
-                    { label: locale === 'de' ? 'TYPOLOGIE' : 'TYPOLOGY', value: data.typology.split(': ')[1] || data.typology },
-                    { label: locale === 'de' ? 'FLÄCHE' : 'SURFACE', value: data.surface.split(': ')[1] || data.surface },
+                    { label: t('dataLabels.client'), value: data.client.split(': ')[1] || data.client },
+                    { label: t('dataLabels.year'), value: data.year.split(': ')[1] || data.year },
+                    { label: t('dataLabels.typology'), value: data.typology.split(': ')[1] || data.typology },
+                    { label: t('dataLabels.surface'), value: data.surface.split(': ')[1] || data.surface },
                 ].map((item, idx) => (
                     <div key={idx} className="flex justify-between items-start gap-4 border-b border-neutral-100 pb-2">
                         <span className="font-bold uppercase text-[8px] text-gray-400 mt-1 whitespace-nowrap">{item.label}</span>
@@ -79,7 +79,7 @@ export function SiegristTestimonialSection() {
                     </div>
                 ))}
                 <div className="flex justify-between items-center pt-2">
-                    <span className="font-bold uppercase text-[9px] text-gray-600">{locale === 'de' ? 'GESAMTKOSTEN' : 'TOTAL COST'}</span>
+                    <span className="font-bold uppercase text-[9px] text-gray-600">{t('dataLabels.totalCost')}</span>
                     <span className="font-black uppercase text-xl text-right leading-none tracking-tighter text-black">
                         {data.cost.split(': ')[1] || data.cost}
                     </span>
@@ -94,7 +94,7 @@ export function SiegristTestimonialSection() {
             {/* Pagination with dots above image */}
             <div className="flex items-center gap-3 mb-3 text-xs font-semibold text-neutral-800 font-rail select-none">
                 <span className="tracking-wide">
-                    {locale === 'de' ? `Bild ${activeSlide + 1} von 2` : `Image ${activeSlide + 1} of 2`}
+                    {t('imageCounter', { current: activeSlide + 1, total: 2 })}
                 </span>
                 <div className="flex gap-1.5 items-center">
                     <span className={`w-[9px] h-[9px] rounded-full transition-colors ${activeSlide === 0 ? 'bg-[#fce400]' : 'bg-[#9c9c9c]'}`}></span>
@@ -108,20 +108,20 @@ export function SiegristTestimonialSection() {
                 {/* Social Icons Overlay (Top Left) */}
                 <div className="absolute top-4 left-4 flex gap-2.5 z-20">
                     <a
-                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://typus.ai/de/siegrist')}`}
+                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://typus.ai/${locale}/siegrist`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-7 h-7 bg-transparent border border-[#e5e7eb] rounded-full flex items-center justify-center text-black hover:bg-black/5 transition-colors"
-                        aria-label="Share on Facebook"
+                        aria-label={t('shareFacebookAria')}
                     >
                         <span className="font-sans text-[13px] font-bold select-none leading-none mt-[-1px]">f</span>
                     </a>
                     <a
-                        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://typus.ai/de/siegrist')}&text=${encodeURIComponent(t('sectionTitle'))}`}
+                        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://typus.ai/${locale}/siegrist`)}&text=${encodeURIComponent(t('sectionTitle'))}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-7 h-7 bg-white rounded-none flex items-center justify-center text-black hover:bg-neutral-100 transition-colors"
-                        aria-label="Share on Twitter"
+                        aria-label={t('shareTwitterAria')}
                     >
                         <span className="font-serif text-[13px] font-black select-none leading-none">t</span>
                     </a>
@@ -132,14 +132,14 @@ export function SiegristTestimonialSection() {
                     <button
                         onClick={(e) => { e.preventDefault(); prevSlide(); }}
                         className="text-white hover:text-gray-300 transition-colors text-3xl font-light leading-none select-none active:scale-95"
-                        aria-label="Previous image"
+                        aria-label={t('prevImageAria')}
                     >
                         &larr;
                     </button>
                     <button
                         onClick={(e) => { e.preventDefault(); nextSlide(); }}
                         className="text-white hover:text-gray-300 transition-colors text-3xl font-light leading-none select-none active:scale-95"
-                        aria-label="Next image"
+                        aria-label={t('nextImageAria')}
                     >
                         &rarr;
                     </button>
@@ -164,11 +164,11 @@ export function SiegristTestimonialSection() {
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent text-white p-5 pt-12 text-[12.5px] leading-relaxed font-rail rounded-none border-0">
                        
                         <div className="text-[10px] text-gray-300 font-bold uppercase tracking-wider mt-1">
-                            {locale === 'de' ? 'Architektur: Siegrist Architectes' : 'Architecture: Siegrist Architectes'}
+                            {t('architectureCredit')}
                         </div>
                          <div>{slides[activeSlide].caption}</div>
                         <div className="text-[10px] text-gray-300 font-bold uppercase tracking-wider mt-1.5">
-                            {locale === 'de' ? `Foto: ${slides[activeSlide].credit}` : `Photo: ${slides[activeSlide].credit}`}
+                            {t('photoCredit', { credit: slides[activeSlide].credit })}
                         </div>
                     </div>
                 </a>
@@ -181,7 +181,7 @@ export function SiegristTestimonialSection() {
     const DataSheetsMarkup = () => (
         <div className="space-y-6">
             <h3 className="font-black text-[10px] uppercase tracking-widest text-neutral-400">
-                {locale === 'de' ? 'PROJEKTDATEN' : 'PROJECT DATA'}
+                {t('projectDataHeading')}
             </h3>
             <ProjectDataSheet data={t.raw('saintAubinData')} />
             <ProjectDataSheet data={t.raw('venthoneData')} />
@@ -192,7 +192,7 @@ export function SiegristTestimonialSection() {
     const AboutOfficeMarkup = () => (
         <div className="space-y-4 font-rail">
             <h3 className="font-black text-[10px] uppercase tracking-widest text-neutral-400">
-                {locale === 'de' ? 'ÜBER DAS BÜRO' : 'ABOUT THE OFFICE'}
+                {t('aboutOfficeHeading')}
             </h3>
             <div className="relative overflow-hidden rounded-none aspect-[4/3] w-full bg-gray-50">
                 <Image 
@@ -253,7 +253,7 @@ export function SiegristTestimonialSection() {
                     </div>
 
                     <h2 className="text-xl md:text-2xl font-bold text-neutral-800 font-rail mb-6">
-                        {locale === 'de' ? 'So nutzt Siegrist Architects KI für Wettbewerbsvisualisierungen' : 'How Siegrist Architects use AI for competition visualizations'}
+                        {t('subtitle')}
                     </h2>
 
                     {/* Lead Paragraph with thick vertical red line */}
@@ -263,7 +263,7 @@ export function SiegristTestimonialSection() {
 
                     {/* Author Credit */}
                     <div className="text-xs font-medium text-neutral-500 font-rail pb-6">
-                        <span>{locale === 'de' ? 'Text: Siegrist Architectes & Typus Redaktion' : 'Text: Siegrist Architectes & Typus Editorial'}</span>
+                        <span>{t('authorCredit')}</span>
                     </div>
 
                     {/* Mobile-only Image Slider */}
@@ -317,7 +317,7 @@ export function SiegristTestimonialSection() {
                         {/* Section 4 / Closing */}
                         <div className="space-y-3 font-rail">
                             <h2 className="text-base font-bold text-neutral-950 font-rail pt-4">
-                                {locale === 'de' ? 'DIE EIGENTLICHE VERÄNDERUNG' : 'THE ACTUAL REVOLUTION'}
+                                {t('closingHeading')}
                             </h2>
                             <p className="whitespace-pre-line text-base text-neutral-700 leading-relaxed text-justify font-rail">
                                 {renderHighlightedText(t('p5'))}
@@ -335,7 +335,7 @@ export function SiegristTestimonialSection() {
                                     ? '/eu-kofinanziert-von-der-europaeischen-union.png'
                                     : '/eu-kofinanziert-von-der-europaeischen-union-en.png'
                             }
-                            alt="EU Co-Funded"
+                            alt={t('euCoFunded')}
                             width={300}
                             height={250}
                             className={`${locale === 'de' ? 'h-[40px]' : 'h-[95px]'} w-auto object-contain`}
@@ -345,9 +345,7 @@ export function SiegristTestimonialSection() {
                                 {t('euCoFunded')}
                             </p>
                             <p className="text-xs text-neutral-400 mt-1 max-w-xs normal-case">
-                                {locale === 'de'
-                                    ? 'Typus wird im Rahmen des EU-geförderten NRW-Programms entwickelt.'
-                                    : 'Typus is developed under the EU-funded NRW program.'}
+                                {t('euCoFundedDesc')}
                             </p>
                         </div>
                     </div>
@@ -358,7 +356,7 @@ export function SiegristTestimonialSection() {
                             href={`/${locale}`}
                             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 font-black text-xs bg-transparent text-black border border-[#e5e7eb] px-12 py-4 uppercase tracking-widest hover:bg-black/5 hover:text-black transition-all active:translate-x-[2px] active:translate-y-[2px] rounded-none"
                         >
-                            {locale === 'de' ? 'APP ANSEHEN' : 'VIEW THE APP'}
+                            {t('viewAppCta')}
                         </Link>
                     </div>
 

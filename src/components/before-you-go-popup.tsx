@@ -218,7 +218,7 @@ export default function BeforeYouGoPopup() {
                   className='relative pointer-events-auto overflow-hidden bg-white rounded-[32px] border border-neutral-100 shadow-2xl transition-all duration-500 w-full max-w-md'
                   onClick={e => e.stopPropagation()}
                 >
-                  <button onClick={handleClose} className='absolute top-5 right-5 p-2 text-neutral-400 hover:text-black transition-all duration-300 hover:rotate-90 hover:scale-110 z-10' aria-label='Close'>
+                  <button onClick={handleClose} className='absolute top-5 right-5 p-2 text-neutral-400 hover:text-black transition-all duration-300 hover:rotate-90 hover:scale-110 z-10' aria-label={t('closeAria')}>
                     <IconX size={18} strokeWidth={1.5} />
                   </button>
 
@@ -247,12 +247,10 @@ export default function BeforeYouGoPopup() {
                     </motion.div>
 
                     <h2 className='text-xl sm:text-2xl leading-snug mb-2 text-black tracking-tight font-sans font-bold'>
-                      {isDe ? 'Kostenloses Erstgespräch vereinbaren' : 'Book a Free Consultation'}
+                      {t('manufacturerTitle')}
                     </h2>
                     <p className='text-xs sm:text-sm leading-relaxed mb-6 text-neutral-500 max-w-xs font-sans'>
-                      {isDe
-                        ? 'Sprechen Sie mit unserem Team und erfahren Sie, wie Sie Ihre Produkte in TYPUS.AI präsentieren.'
-                        : 'Speak with our team and learn how to present your products in TYPUS.AI.'}
+                      {t('manufacturerSubtitle')}
                     </p>
 
                     {/* Direct Booking Link instead of form */}
@@ -265,7 +263,7 @@ export default function BeforeYouGoPopup() {
                         className="flex items-center justify-center gap-2.5 w-full py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 rounded-2xl active:scale-[0.98] bg-black hover:bg-neutral-800 text-white shadow-xl hover:shadow-2xl hover:scale-[1.02] cursor-pointer"
                         style={{ fontFamily: 'Arial' }}
                       >
-                        <span>{isDe ? 'Kostenloses Beratungsgespräch buchen' : 'Book a free consultation'}</span>
+                        <span>{t('manufacturerCta')}</span>
                         <IconArrowRight size={16} strokeWidth={2.5} />
                       </a>
                     </div>
@@ -278,7 +276,7 @@ export default function BeforeYouGoPopup() {
                   className='relative pointer-events-auto overflow-hidden bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-2xl transition-all duration-500 w-full max-w-md'
                   onClick={e => e.stopPropagation()}
                 >
-                  <button onClick={handleClose} className='absolute top-4 right-4 p-2 text-neutral-400 hover:text-black dark:hover:text-white transition-all duration-300 hover:rotate-90 hover:scale-110 z-10' aria-label='Close'>
+                  <button onClick={handleClose} className='absolute top-4 right-4 p-2 text-neutral-400 hover:text-black dark:hover:text-white transition-all duration-300 hover:rotate-90 hover:scale-110 z-10' aria-label={t('closeAria')}>
                     <IconX size={18} strokeWidth={1.5} />
                   </button>
 
@@ -329,7 +327,7 @@ export default function BeforeYouGoPopup() {
                   className='relative pointer-events-auto overflow-hidden bg-white rounded-[32px] border border-neutral-100 shadow-2xl transition-all duration-500 w-full max-w-md'
                   onClick={e => e.stopPropagation()}
                 >
-                  <button onClick={handleClose} className='absolute top-5 right-5 p-2 text-neutral-400 hover:text-black transition-all duration-300 hover:rotate-90 hover:scale-110 z-10' aria-label='Close'>
+                  <button onClick={handleClose} className='absolute top-5 right-5 p-2 text-neutral-400 hover:text-black transition-all duration-300 hover:rotate-90 hover:scale-110 z-10' aria-label={t('closeAria')}>
                     <IconX size={18} strokeWidth={1.5} />
                   </button>
 

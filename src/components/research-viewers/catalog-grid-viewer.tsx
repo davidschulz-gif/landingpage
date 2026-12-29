@@ -60,21 +60,21 @@ export function CatalogGridViewer({ onOpenFlyout }: CatalogGridViewerProps) {
         <div className="flex items-center gap-2 flex-wrap text-xs font-semibold">
           <button className="px-4 py-2 rounded-full bg-white border border-neutral-200 text-neutral-800 flex items-center gap-1.5 shadow-2xs hover:bg-neutral-50">
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>KATALOG</span>
+            <span>{t('catalog.catalogBtn')}</span>
           </button>
           <button className="px-4 py-2 rounded-full bg-white border border-neutral-200 text-neutral-800 flex items-center gap-1.5 shadow-2xs hover:bg-neutral-50">
             <Upload className="w-3.5 h-3.5" />
-            <span>HOCHLADEN</span>
+            <span>{t('catalog.uploadBtn')}</span>
           </button>
           <select className="px-4 py-2 rounded-full bg-white border border-neutral-200 text-neutral-800 outline-none shadow-2xs cursor-pointer">
-            <option>CATEGORY ▾</option>
-            <option>Fassade</option>
-            <option>Naturstein</option>
-            <option>Holz</option>
-            <option>Metall</option>
+            <option>{t('catalog.categorySelect')}</option>
+            <option>{t('catalog.catFacade')}</option>
+            <option>{t('catalog.catNaturalStone')}</option>
+            <option>{t('catalog.catWood')}</option>
+            <option>{t('catalog.catMetal')}</option>
           </select>
           <select className="px-4 py-2 rounded-full bg-white border border-neutral-200 text-neutral-800 outline-none shadow-2xs cursor-pointer">
-            <option>BRAND ▾</option>
+            <option>{t('catalog.brandSelect')}</option>
             <option>KEIM</option>
             <option>TONALITY</option>
             <option>AVALON</option>

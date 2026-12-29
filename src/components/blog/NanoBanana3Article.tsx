@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowRight,
@@ -148,6 +149,7 @@ function PromptCopyCard({
 }
 
 export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
+  const t = useTranslations('NanoBanana3')
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
   const [activeCompareTab, setActiveCompareTab] = useState<'viewport' | 'facade' | 'lighting'>(
     'viewport'
@@ -170,7 +172,7 @@ export function NanoBanana3Article({ locale, faqs }: NanoBanana3ArticleProps) {
         {/* Breadcrumb */}
         <div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
           <nav
-            aria-label='Breadcrumb'
+            aria-label={t('breadcrumbAria')}
             className='mb-8 flex flex-wrap items-center gap-2 text-xs text-neutral-500'
           >
             <Link href='/' className='transition-colors hover:text-black'>

@@ -495,7 +495,7 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
           {isHersteller ? (
             <>
               <Link
-                href={`${appUrl}/provider/login`}
+                href={`${appUrl}/provider/login?language=${locale}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className='font-medium text-gray-700 hover:text-gray-900 whitespace-nowrap text-[13px] transition-colors duration-200 shrink-0'
@@ -523,7 +523,7 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
                 </Link>
               )}
               <Link
-                href={`${appUrl}/login`}
+                href={`${appUrl}/login?language=${locale}`}
                 className='font-medium text-gray-700 hover:text-gray-900 whitespace-nowrap text-[13px] transition-colors duration-200 shrink-0'
               >
                 {t('login')}
@@ -935,7 +935,7 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
               {isDoneForYou ? t('returnToHome') : t('doneForYouService')}
             </NavbarButton> */}
             <NavbarButton
-              href={`${appUrl}/login`}
+              href={`${appUrl}/login?language=${locale}`}
               onClick={() => setIsMobileMenuOpen(false)}
               variant='secondary'
               className='w-full rounded-xl py-3 justify-center text-[14px] font-medium border border-gray-200 bg-white hover:bg-gray-50 tracking-wide'

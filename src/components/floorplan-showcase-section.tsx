@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -17,13 +18,7 @@ import {
 import { appUrl } from '@/lib/constants'
 
 interface FloorPlanSection {
-  id: string
-  titleEn: string
-  titleDe: string
-  descEn: string
-  descDe: string
-  badgeEn: string
-  badgeDe: string
+  id: 'main' | 'house' | 'visualizer' | 'create'
   path: string
   icon: typeof IconLayoutGrid
 }
@@ -31,45 +26,21 @@ interface FloorPlanSection {
 const SECTIONS: FloorPlanSection[] = [
   {
     id: 'main',
-    titleEn: 'Main Floor Plan Generator',
-    titleDe: 'Haupt-Grundriss-Generator',
-    descEn: 'Instant AI floor plan creation for room layouts & floor specs.',
-    descDe: 'Sofortige KI-Grundrisserstellung für Raumlayouts und Pläne.',
-    badgeEn: 'All-in-One Studio',
-    badgeDe: 'All-in-One Studio',
     path: '/floor-plan',
     icon: IconLayoutGrid,
   },
   {
     id: 'house',
-    titleEn: 'House Floor Plan',
-    titleDe: 'Haus-Grundriss',
-    descEn: 'Specialized layout planning for entire house & multi-room architectures.',
-    descDe: 'Spezialisierte Layoutplanung für ganze Häuser & Mehrraumarchitekturen.',
-    badgeEn: 'Whole House Layout',
-    badgeDe: 'Ganzes Haus Layout',
     path: '/floor-plan/house',
     icon: IconHome,
   },
   {
     id: 'visualizer',
-    titleEn: 'Plan Visualizer',
-    titleDe: 'Plan-Visualisierer',
-    descEn: 'Visualize and inspect floor plan spatial flow with interactive details.',
-    descDe: 'Visualisieren Sie den Raumfluss mit interaktiven Detailansichten.',
-    badgeEn: 'Spatial Preview',
-    badgeDe: 'Raumvorschau',
     path: '/floor-plan/plan-visualizer',
     icon: IconEye,
   },
   {
     id: 'create',
-    titleEn: 'Create Floor Plan',
-    titleDe: 'Grundriss Erstellen',
-    descEn: 'Custom prompt & step-by-step room creation studio.',
-    descDe: 'Individuelles Prompting & Schritt-für-Schritt Raumgestaltung.',
-    badgeEn: 'Custom Creator',
-    badgeDe: 'Eigenes Design',
     path: '/floor-plan/create',
     icon: IconSquarePlus,
   },
@@ -79,8 +50,10 @@ interface FloorplanShowcaseSectionProps {
   locale?: string
 }
 
-export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSectionProps) {
-  const isDe = locale === 'de'
+export function FloorplanShowcaseSection({ locale }: FloorplanShowcaseSectionProps) {
+  const hookLocale = useLocale()
+  const activeLocale = locale || hookLocale
+  const t = useTranslations('FloorplanShowcase')
   const [activeTabId, setActiveTabId] = useState<string>('main')
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [iframeKey, setIframeKey] = useState<number>(0)
@@ -110,7 +83,7 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
 
   const activeSection = SECTIONS.find((s) => s.id === activeTabId) || SECTIONS[0]
   const targetUrl = `${appUrl}${activeSection.path}`
-  const floorplanLandingRoute = `/${locale}/ai-floor-plan-generator`
+  const floorplanLandingRoute = `/${activeLocale}/ai-floor-plan-generator`
 
   const handleTabChange = (id: string) => {
     if (id !== activeTabId) {
@@ -135,19 +108,15 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-widest shadow-2xs">
             <IconSparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            {isDe ? 'INTERAKTIVE LIVE STUDIO VORSCHAU' : 'INTERACTIVE LIVE STUDIO PREVIEW'}
+            {t('badge')}
           </div>
 
           <h2 className="heading-primary">
-            {isDe
-              ? 'Erleben Sie alle KI-Grundriss-Module live'
-              : 'Try Our AI Floor Plan Tools Live'}
+            {t('heading')}
           </h2>
 
           <p className="text-neutral-600 dark:text-neutral-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            {isDe
-              ? 'Wechseln Sie direkt unten zwischen den verschiedenen Grundriss-Bereichen und testen Sie die Benutzeroberfläche in Echtzeit.'
-              : 'Switch between different floor plan tools below to experience our generator apps live on the landing page.'}
+            {t('description')}
           </p>
 
           {/* Primary CTA Button to Floor Plan Landing Page */}
@@ -156,7 +125,7 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
               href={floorplanLandingRoute}
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
-              <span>{isDe ? 'Grundriss-Generator testen' : 'Try Floorplan Generator'}</span>
+              <span>{t('tryCta')}</span>
               <IconArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -178,10 +147,10 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
                 }`}
               >
                 <Icon className={`w-4.5 h-4.5 ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-500 dark:text-neutral-400'}`} />
-                <span>{isDe ? sec.titleDe : sec.titleEn}</span>
+                <span>{t(`sections.${sec.id}.title`)}</span>
                 {isActive && (
                   <span className="ml-1 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
-                    Live
+                    {t('live')}
                   </span>
                 )}
               </button>
@@ -216,7 +185,8 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={handleRefresh}
-                title={isDe ? 'Erneuern' : 'Reload frame'}
+                title={t('reloadFrame')}
+                aria-label={t('reloadFrame')}
                 className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
               >
                 <IconRefresh className="w-4 h-4" />
@@ -226,11 +196,11 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
                 href={targetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={isDe ? 'In neuem Tab öffnen' : 'Open in new tab'}
+                title={t('openNewTab')}
                 className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors flex items-center gap-1 text-xs"
               >
                 <IconExternalLink className="w-4 h-4" />
-                <span className="hidden sm:inline">{isDe ? 'Öffnen' : 'Open'}</span>
+                <span className="hidden sm:inline">{t('open')}</span>
               </a>
             </div>
           </div>
@@ -239,14 +209,14 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
           <div className="bg-neutral-50 dark:bg-neutral-900/60 border-b border-neutral-200 dark:border-neutral-800 px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
-                {isDe ? activeSection.badgeDe : activeSection.badgeEn}
+                {t(`sections.${activeSection.id}.badge`)}
               </span>
               <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                {isDe ? activeSection.descDe : activeSection.descEn}
+                {t(`sections.${activeSection.id}.desc`)}
               </span>
             </div>
             <div className="text-neutral-400 dark:text-neutral-500">
-              {isDe ? 'Interaktive App-Umgebung' : 'Interactive App Environment'}
+              {t('interactiveEnv')}
             </div>
           </div>
 
@@ -263,7 +233,7 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
                 >
                   <IconLoader2 className="w-10 h-10 text-emerald-600 animate-spin" />
                   <p className="text-sm font-medium">
-                    {isDe ? 'Lade Grundriss-Modul...' : 'Loading Floor Plan Module...'}
+                    {t('loading')}
                   </p>
                   <p className="text-xs text-neutral-400 font-mono">{targetUrl}</p>
                 </motion.div>
@@ -276,7 +246,7 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
                 key={iframeKey + activeTabId}
                 ref={iframeRef}
                 src={targetUrl}
-                title={isDe ? activeSection.titleDe : activeSection.titleEn}
+                title={t(`sections.${activeSection.id}.title`)}
                 onLoad={() => setIsLoading(false)}
                 className="w-full h-full border-0 bg-white"
                 allow="clipboard-write; camera; microphone; autoplay"
@@ -325,16 +295,16 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors p-1"
-                      title={isDe ? 'Direkt öffnen' : 'Open directly'}
+                      title={t('openDirectly')}
                     >
                       <IconExternalLink className="w-4 h-4" />
                     </a>
                   </div>
                   <h3 className="text-base font-bold text-neutral-900 dark:text-white mb-1.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                    {isDe ? sec.titleDe : sec.titleEn}
+                    {t(`sections.${sec.id}.title`)}
                   </h3>
                   <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                    {isDe ? sec.descDe : sec.descEn}
+                    {t(`sections.${sec.id}.desc`)}
                   </p>
                 </div>
 
@@ -345,7 +315,7 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
                       isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white'
                     }`}
                   >
-                    {isActive ? (isDe ? 'Aktiv' : 'Active') : isDe ? 'Anzeigen →' : 'View →'}
+                    {isActive ? t('active') : t('viewAction')}
                   </span>
                 </div>
               </div>
@@ -357,10 +327,10 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
         <div className="mt-12 text-center p-8 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-left space-y-1">
             <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-              {isDe ? 'Bereit, eigene KI-Grundrisse zu generieren?' : 'Ready to create custom AI Floor Plans?'}
+              {t('ctaBanner.title')}
             </h3>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-              {isDe ? 'Entdecken Sie die vollständige KI-Grundriss-Landingpage und alle Funktionen.' : 'Explore the full AI floor plan generator page with all features and pricing.'}
+              {t('ctaBanner.description')}
             </p>
           </div>
 
@@ -368,7 +338,7 @@ export function FloorplanShowcaseSection({ locale = 'en' }: FloorplanShowcaseSec
             href={floorplanLandingRoute}
             className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:scale-[1.02]"
           >
-            <span>{isDe ? 'Grundriss-Generator testen' : 'Try Floorplan Generator'}</span>
+            <span>{t('tryCta')}</span>
             <IconArrowRight className="w-4 h-4" />
           </Link>
         </div>

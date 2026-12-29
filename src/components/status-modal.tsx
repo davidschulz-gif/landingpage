@@ -1,5 +1,8 @@
+'use client'
+
 import { IconAlertCircle, IconCheck, IconX } from '@tabler/icons-react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 interface StatusModalProps {
@@ -15,6 +18,7 @@ const StatusModal: React.FC<StatusModalProps> = ({
   message,
   onClose,
 }) => {
+  const t = useTranslations('StatusModal')
   if (!open || !type) return null
   return (
     <AnimatePresence>
@@ -38,7 +42,7 @@ const StatusModal: React.FC<StatusModalProps> = ({
         >
           <button
             className='absolute top-2 right-2 text-gray-500 hover:text-black dark:hover:text-white p-1 focus:outline-none'
-            aria-label='Close'
+            aria-label={t('close')}
             onClick={onClose}
             autoFocus
           >
@@ -61,7 +65,7 @@ const StatusModal: React.FC<StatusModalProps> = ({
             id='modal-status-title'
             className='font-bold text-lg mt-2 text-center'
           >
-            {type === 'success' ? 'Success' : 'Error'}
+            {type === 'success' ? t('success') : t('error')}
           </div>
           <div
             id='modal-status-message'

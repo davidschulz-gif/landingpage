@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 
 interface HeroVideoPlayerProps {
@@ -15,9 +16,11 @@ interface HeroVideoPlayerProps {
 export function HeroVideoPlayer({
   src,
   className,
-  ariaLabel = 'Hero video',
+  ariaLabel,
   poster,
 }: HeroVideoPlayerProps) {
+  const t = useTranslations('HeroVideoPlayer')
+  const resolvedAriaLabel = ariaLabel ?? t('heroVideo')
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
@@ -68,7 +71,7 @@ export function HeroVideoPlayer({
         loop
         playsInline
         preload='metadata'
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         poster={poster}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
@@ -91,7 +94,7 @@ export function HeroVideoPlayer({
               <button
                 onClick={togglePlay}
                 className='flex items-center justify-center w-9 h-9 md:w-10 md:h-10 bg-white text-black hover:bg-gray-100 transition-all duration-200 flex-shrink-0'
-                aria-label={isPlaying ? 'Pause' : 'Play'}
+                aria-label={isPlaying ? t('pause') : t('play')}
                 style={{ fontFamily: 'Arial' }}
               >
                 {isPlaying ? (
@@ -112,7 +115,7 @@ export function HeroVideoPlayer({
                 <button
                   onClick={toggleMute}
                   className='flex items-center justify-center w-9 h-9 md:w-10 md:h-10 bg-white text-black hover:bg-gray-100 transition-all duration-200 flex-shrink-0'
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
+                  aria-label={isMuted ? t('unmute') : t('mute')}
                 >
                   {isMuted || volume === 0 ? (
                     <VolumeX className='w-4 h-4 md:w-5 md:h-5' />
@@ -134,7 +137,7 @@ export function HeroVideoPlayer({
                         (isMuted ? 0 : volume) * 100
                       }%, rgba(255,255,255,0.2) ${(isMuted ? 0 : volume) * 100}%, rgba(255,255,255,0.2) 100%)`,
                     }}
-                    aria-label='Volume'
+                    aria-label={t('volume')}
                   />
                 </div>
               </div>
@@ -153,7 +156,7 @@ export function HeroVideoPlayer({
             transition={{ duration: 0.2 }}
             onClick={togglePlay}
             className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 md:w-16 md:h-16 bg-black text-white hover:bg-white hover:text-black transition-all duration-200 flex items-center justify-center shadow-lg pointer-events-auto'
-            aria-label='Play video'
+            aria-label={t('playVideo')}
             style={{ fontFamily: 'Arial' }}
           >
             <Play className='w-6 h-6 md:w-7 md:h-7 ml-1' fill='currentColor' />

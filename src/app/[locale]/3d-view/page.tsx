@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { NavbarDemo } from '@/components/adaptive-navbar-2'
@@ -34,6 +34,7 @@ import {
 export default function ThreeDViewLandingPage() {
   const locale = useLocale()
   const isDe = locale === 'de'
+  const t = useTranslations('ThreeDViewPage')
   const [isClient, setIsClient] = useState(false)
 
   const CALENDAR_URL = 'https://calendar.app.google/DT1AnWNC7GQvDfJk8'
@@ -73,7 +74,7 @@ export default function ThreeDViewLandingPage() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                <span>{isDe ? 'TYPUS 3D-VIEW & INTEGRATIONEN' : 'TYPUS 3D VIEW & CAD/BIM PIPELINE'}</span>
+                <span>{t('hero.badge')}</span>
                 <span className="text-neutral-400">·</span>
                 <span className="text-blue-500 font-mono text-[11px]">Next-Gen WebGL</span>
               </div>
@@ -83,28 +84,15 @@ export default function ThreeDViewLandingPage() {
                 className="max-w-4xl mx-auto text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
                 style={{ fontFamily: 'Arial, sans-serif' }}
               >
-                {isDe ? (
-                  <>
-                    Vom 3D-Modell direkt zur{' '}
-                    <span className="underline decoration-blue-500 underline-offset-8">
-                      fotorealistischen KI.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    From 3D CAD & BIM to{' '}
-                    <span className="underline decoration-blue-500 underline-offset-8">
-                      Photoreal AI.
-                    </span>
-                  </>
-                )}
+                {t('hero.titlePrefix')}{' '}
+                <span className="underline decoration-blue-500 underline-offset-8">
+                  {t('hero.titleHighlight')}
+                </span>
               </h1>
 
               {/* Subtitle */}
               <p className="text-neutral-600 dark:text-neutral-300 text-base sm:text-lg md:text-xl font-normal max-w-3xl mx-auto leading-relaxed">
-                {isDe
-                  ? 'Modelle aus Revit, Archicad, Rhino und SketchUp mit 1 Klick in den browserbasierten 3D-Viewport streamen. Mit Google 3D Tiles realitätsgetreu in der Umgebung platzieren und in Sekunden publikationsreife Visualisierungen rendern.'
-                  : 'Stream models from Revit, Archicad, Rhino, and SketchUp directly into a browser-based 3D viewport. Geolocate with Google 3D Tiles and generate publication-ready architectural visualizations in seconds.'}
+                {t('hero.subtitle')}
               </p>
 
               {/* CTAs */}
@@ -114,7 +102,7 @@ export default function ThreeDViewLandingPage() {
                   className="px-6 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg hover:shadow-xl transition-all cursor-pointer"
                 >
                   <Box className="w-4 h-4" />
-                  <span>{isDe ? '3D-Viewport Ausprobieren' : 'Explore 3D Viewport'}</span>
+                  <span>{t('hero.ctaExploreViewport')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -122,7 +110,7 @@ export default function ThreeDViewLandingPage() {
                   onClick={() => scrollToSection('integrations')}
                   className="px-6 py-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-bold text-sm border border-neutral-300 dark:border-neutral-700 transition cursor-pointer"
                 >
-                  <span>{isDe ? 'Software-Schnittstellen ansehen' : 'View Supported Software'}</span>
+                  <span>{t('hero.ctaViewSoftware')}</span>
                 </button>
 
                 <a
@@ -132,7 +120,7 @@ export default function ThreeDViewLandingPage() {
                   className="px-6 py-3.5 rounded-full bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900 text-neutral-600 dark:text-neutral-400 font-semibold text-sm transition flex items-center gap-2"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>{isDe ? 'Demo buchen' : 'Book a Demo'}</span>
+                  <span>{t('hero.ctaBookDemo')}</span>
                 </a>
 
                 <a
@@ -142,7 +130,7 @@ export default function ThreeDViewLandingPage() {
                   className="px-6 py-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-bold text-sm border border-neutral-300 dark:border-neutral-700 transition flex items-center gap-2"
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>{isDe ? 'Schritt für Schritt Anleitung' : 'Step-by-Step Guide'}</span>
+                  <span>{t('hero.ctaStepByStep')}</span>
                 </a>
 
                 <Link
@@ -150,7 +138,7 @@ export default function ThreeDViewLandingPage() {
                   className="px-6 py-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-bold text-sm border border-neutral-300 dark:border-neutral-700 transition flex items-center gap-2"
                 >
                   <Globe className="w-4 h-4" />
-                  <span>{isDe ? '3D-Kontext Anleitung' : '3D Context Guide'}</span>
+                  <span>{t('hero.ctaContextGuide')}</span>
                 </Link>
               </div>
 
@@ -158,19 +146,19 @@ export default function ThreeDViewLandingPage() {
               <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-400 font-mono border-t border-neutral-200/60 dark:border-neutral-800/80 max-w-3xl mx-auto">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span>{isDe ? '1-Klick Live Sync' : '1-Click Live Sync'}</span>
+                  <span>{t('hero.trustLiveSync')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span>{isDe ? 'BIM-Ebenen & Metadaten erhalten' : 'BIM Hierarchy Preserved'}</span>
+                  <span>{t('hero.trustBimHierarchy')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span>{isDe ? 'Google 3D Tiles Geodaten' : 'Google 3D Tiles GIS'}</span>
+                  <span>{t('hero.trustGoogleTiles')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span>{isDe ? 'Keine teure GPU nötig' : 'Zero Local GPU Needed'}</span>
+                  <span>{t('hero.trustNoGpu')}</span>
                 </div>
               </div>
 
@@ -186,17 +174,13 @@ export default function ThreeDViewLandingPage() {
             <div className="max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                 <Box className="w-4 h-4" />
-                <span>{isDe ? 'INTERAKTIVE VORSCHAU IM IFRAME' : 'LIVE 3D VIEWPORT IN IFRAME'}</span>
+                <span>{t('viewport.badge')}</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900 dark:text-white" style={{ fontFamily: 'Arial, sans-serif' }}>
-                {isDe
-                  ? 'Erleben Sie die 3D-Ansicht direkt in Aktion.'
-                  : 'Experience the 3D Viewport Directly in Action.'}
+                {t('viewport.heading')}
               </h2>
               <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base leading-relaxed">
-                {isDe
-                  ? 'Drehen Sie das Architekturmodell, testen Sie Kameraperspektiven, schalten Sie Sonnenstände um und prüfen Sie BIM-Elemente. Genau so erleben Sie TYPUS im täglichen Entwurfsprozess.'
-                  : 'Orbit the architectural model, test camera angles, simulate sun daylight, and inspect BIM element properties. Exactly how you experience TYPUS in your daily workflow.'}
+                {t('viewport.description')}
               </p>
             </div>
 
@@ -230,15 +214,11 @@ export default function ThreeDViewLandingPage() {
           
           <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight" style={{ fontFamily: 'Arial, sans-serif' }}>
-              {isDe
-                ? 'Bereit, Ihre 3D-Modelle mit KI zum Leben zu erwecken?'
-                : 'Ready to Bring Your 3D CAD & BIM Models to Life with AI?'}
+              {t('finalCta.heading')}
             </h2>
 
             <p className="text-neutral-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              {isDe
-                ? 'Schließen Sie sich hunderten führenden Architekturbüros an, die TYPUS für Wettbewerbe, Bauherrenpräsentationen und frühe Entwurfsphasen nutzen.'
-                : 'Join hundreds of leading architecture firms using TYPUS for competitions, client reviews, and early-stage design exploration.'}
+              {t('finalCta.description')}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -247,7 +227,7 @@ export default function ThreeDViewLandingPage() {
                 className="px-8 py-4 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 font-bold text-sm flex items-center gap-2 shadow-xl hover:shadow-2xl transition"
               >
                 <Box className="w-4 h-4 text-blue-600" />
-                <span>{isDe ? '3D Pläne ab €49' : '3D Plans from €49'}</span>
+                <span>{t('finalCta.plansFrom')}</span>
               </Link>
 
               <a
@@ -256,7 +236,7 @@ export default function ThreeDViewLandingPage() {
                 rel="noopener noreferrer"
                 className="px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center gap-2 shadow-xl hover:shadow-2xl transition"
               >
-                <span>{isDe ? 'Jetzt 3D Studio Starten' : 'Start 3D Studio'}</span>
+                <span>{t('finalCta.startStudio')}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -267,7 +247,7 @@ export default function ThreeDViewLandingPage() {
                 className="px-8 py-4 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold text-sm border border-neutral-700 transition flex items-center gap-2"
               >
                 <Calendar className="w-4 h-4" />
-                <span>{isDe ? 'Live Demo für Büro vereinbaren' : 'Schedule Studio Demo'}</span>
+                <span>{t('finalCta.scheduleDemo')}</span>
               </a>
             </div>
           </div>

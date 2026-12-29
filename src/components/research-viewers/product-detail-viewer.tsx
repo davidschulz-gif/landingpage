@@ -31,40 +31,40 @@ export function ProductDetailViewer() {
   const [saved, setSaved] = useState(false)
 
   const variants = [
-    { id: '9001', name: 'Weiß 9001', grain: 'Körnung 1,5 mm', texture: 'Reibeputz', img: '/keim_variant_9001.jpg', mainImg: '/keim_silanputz_main.jpg' },
-    { id: '9010', name: 'Weiß 9010', grain: 'Körnung 1,5 mm', texture: 'Reibeputz', img: '/keim_variant_9010.jpg', mainImg: '/keim_variant_9010_hq.jpg' },
-    { id: '9002', name: 'Hellgrau 9002', grain: 'Körnung 1,5 mm', texture: 'Reibeputz', img: '/keim_variant_9002.jpg', mainImg: '/keim_variant_9002_hq.jpg' },
-    { id: '9011', name: 'Beige 9011', grain: 'Körnung 1,5 mm', texture: 'Reibeputz', img: '/keim_variant_9011.jpg', mainImg: '/keim_variant_9011_hq.jpg' },
-    { id: '9012', name: 'Sandbeige 9012', grain: 'Körnung 1,5 mm', texture: 'Reibeputz', img: '/keim_variant_9012.jpg', mainImg: '/keim_variant_9012_hq.jpg' },
-    { id: '9004', name: 'Dunkelgrau 9004', grain: 'Körnung 1,5 mm', texture: 'Reibeputz', img: '/keim_variant_9004.jpg', mainImg: '/keim_variant_9004_hq.jpg' },
+    { id: '9001', name: t('pdp.color9001'), grain: t('pdp.grain15'), texture: t('pdp.textureTrowel'), img: '/keim_variant_9001.jpg', mainImg: '/keim_silanputz_main.jpg' },
+    { id: '9010', name: t('pdp.color9010'), grain: t('pdp.grain15'), texture: t('pdp.textureTrowel'), img: '/keim_variant_9010.jpg', mainImg: '/keim_variant_9010_hq.jpg' },
+    { id: '9002', name: t('pdp.color9002'), grain: t('pdp.grain15'), texture: t('pdp.textureTrowel'), img: '/keim_variant_9002.jpg', mainImg: '/keim_variant_9002_hq.jpg' },
+    { id: '9011', name: t('pdp.color9011'), grain: t('pdp.grain15'), texture: t('pdp.textureTrowel'), img: '/keim_variant_9011.jpg', mainImg: '/keim_variant_9011_hq.jpg' },
+    { id: '9012', name: t('pdp.color9012'), grain: t('pdp.grain15'), texture: t('pdp.textureTrowel'), img: '/keim_variant_9012.jpg', mainImg: '/keim_variant_9012_hq.jpg' },
+    { id: '9004', name: t('pdp.color9004'), grain: t('pdp.grain15'), texture: t('pdp.textureTrowel'), img: '/keim_variant_9004.jpg', mainImg: '/keim_variant_9004_hq.jpg' },
   ]
 
   const activeVariant = variants[selectedVariant] || variants[0]
 
   const metadata = [
-    { label: 'PRODUKTGRUPPE', value: 'Putz / Fassade' },
-    { label: 'ANWENDUNG', value: 'Außen & Innen' },
-    { label: 'MATERIALTYP', value: 'Mineralischer Oberputz' },
-    { label: 'KÖRNUMG', value: activeVariant.grain },
-    { label: 'STRUKTUR', value: activeVariant.texture },
-    { label: 'OBERFLÄCHE', value: 'Matt, fein strukturiert' },
-    { label: 'FARBTON', value: activeVariant.name },
-    { label: 'FARBTON-CODE', value: activeVariant.id },
-    { label: 'FARBVARIANTEN', value: 'Über 150 Farbtöne' },
-    { label: 'PHYSICAL SCALE', value: '1000 mm × 1000 mm (Seamless)' },
-    { label: 'ARCHITEXTURES FORMAT', value: 'Seamless JPG, PBR Maps, CAD Hatch' },
-    { label: 'VERARBEITUNG', value: 'Hand- und maschinell' },
-    { label: 'BRANDVERHALTEN', value: 'A1 (nicht brennbar)' },
-    { label: 'WASSERDAMPFDURCHLÄSSIGKEIT', value: 'V1 hoch' },
-    { label: 'WASSERAUFNAHME', value: 'W2 mittel' },
+    { label: t('pdp.metaProductGroup'), value: t('pdp.metaProductGroupVal') },
+    { label: t('pdp.metaApplication'), value: t('pdp.metaApplicationVal') },
+    { label: t('pdp.metaMaterialType'), value: t('pdp.metaMaterialTypeVal') },
+    { label: t('pdp.metaGrain'), value: activeVariant.grain },
+    { label: t('pdp.metaStructure'), value: activeVariant.texture },
+    { label: t('pdp.metaSurface'), value: t('pdp.metaSurfaceVal') },
+    { label: t('pdp.metaColor'), value: activeVariant.name, highlight: true },
+    { label: t('pdp.metaColorCode'), value: activeVariant.id, highlight: true },
+    { label: t('pdp.metaColorVariants'), value: t('pdp.metaColorVariantsVal') },
+    { label: t('pdp.metaPhysicalScale'), value: t('pdp.metaPhysicalScaleVal') },
+    { label: t('pdp.metaFormat'), value: t('pdp.metaFormatVal') },
+    { label: t('pdp.metaProcessing'), value: t('pdp.metaProcessingVal') },
+    { label: t('pdp.metaFireRating'), value: t('pdp.metaFireRatingVal') },
+    { label: t('pdp.metaVaporPermeability'), value: t('pdp.metaVaporPermeabilityVal') },
+    { label: t('pdp.metaWaterAbsorption'), value: t('pdp.metaWaterAbsorptionVal') },
   ]
 
   const documents = [
-    { name: 'Technisches Merkblatt', size: 'PDF · 512 KB' },
-    { name: 'Leistungserklärung', size: 'PDF · 245 KB' },
-    { name: 'EPD', size: 'PDF · 410 KB' },
-    { name: 'Verarbeitungshinweise', size: 'PDF · 1.2 MB' },
-    { name: 'Architextures CAD Hatch & PBR', size: 'ZIP · 4.8 MB' },
+    { name: t('pdp.docTechSheet'), size: 'PDF · 512 KB' },
+    { name: t('pdp.docDeclaration'), size: 'PDF · 245 KB' },
+    { name: t('pdp.docEpd'), size: 'PDF · 410 KB' },
+    { name: t('pdp.docInstructions'), size: 'PDF · 1.2 MB' },
+    { name: t('pdp.docArchitextures'), size: 'ZIP · 4.8 MB' },
   ]
 
   return (
@@ -78,18 +78,18 @@ export function ProductDetailViewer() {
             <span style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>TYPUS</span>
           </div>
           <nav className="hidden lg:flex items-center gap-5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
-            <span className="text-black font-bold border-b-2 border-black pb-0.5">MATERIALS</span>
-            <span className="hover:text-black transition cursor-pointer">BRANDS</span>
-            <span className="hover:text-black transition cursor-pointer">COLLECTIONS</span>
-            <span className="hover:text-black transition cursor-pointer">INSPIRATION</span>
-            <span className="hover:text-black transition cursor-pointer">NEWS</span>
+            <span className="text-black font-bold border-b-2 border-black pb-0.5">{t('pdp.navMaterials')}</span>
+            <span className="hover:text-black transition cursor-pointer">{t('pdp.navBrands')}</span>
+            <span className="hover:text-black transition cursor-pointer">{t('pdp.navCollections')}</span>
+            <span className="hover:text-black transition cursor-pointer">{t('pdp.navInspiration')}</span>
+            <span className="hover:text-black transition cursor-pointer">{t('pdp.navNews')}</span>
           </nav>
         </div>
 
         <div className="flex items-center gap-4 text-neutral-600">
-          <button className="hover:text-black transition"><Search className="w-3.5 h-3.5" /></button>
-          <button className="hover:text-black transition"><Bookmark className="w-3.5 h-3.5" /></button>
-          <button className="hover:text-black transition"><Menu className="w-4 h-4" /></button>
+          <button className="hover:text-black transition" aria-label={t('pdp.searchAria')}><Search className="w-3.5 h-3.5" /></button>
+          <button className="hover:text-black transition" aria-label={t('pdp.bookmarksAria')}><Bookmark className="w-3.5 h-3.5" /></button>
+          <button className="hover:text-black transition" aria-label={t('pdp.menuAria')}><Menu className="w-4 h-4" /></button>
         </div>
       </header>
 
@@ -100,7 +100,7 @@ export function ProductDetailViewer() {
           <span>{t('backToOverview')}</span>
         </div>
         <div className="text-[9px] text-neutral-400 font-mono">
-          ARCHITEXTURES.ORG INTEGRATED MATERIAL SPEC
+          {t('pdp.specBadge')}
         </div>
       </div>
 
@@ -175,7 +175,7 @@ export function ProductDetailViewer() {
                   <span className="col-span-6 font-semibold text-neutral-400 uppercase tracking-wider text-[9px]">
                     {item.label}
                   </span>
-                  <span className={`col-span-6 font-medium ${item.label === 'FARBTON' || item.label === 'FARBTON-CODE' ? 'text-blue-600 font-bold' : 'text-neutral-900'}`}>
+                  <span className={`col-span-6 font-medium ${item.highlight ? 'text-blue-600 font-bold' : 'text-neutral-900'}`}>
                     {item.value}
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export function ProductDetailViewer() {
           {/* Varianten Grid / Carousel with Active Click Handlers */}
           <div className="lg:col-span-8 space-y-2">
             <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold">
-              <span className="text-black">{t('variantsTitle')} (CLICK TO SWITCH)</span>
+              <span className="text-black">{t('variantsTitle')} ({t('pdp.clickToSwitch')})</span>
               <span className="text-neutral-400 font-semibold cursor-pointer hover:text-black transition">{t('allVariants')}</span>
             </div>
 
@@ -288,22 +288,22 @@ export function ProductDetailViewer() {
                 <div className="flex items-center gap-1.5 p-1 rounded-md bg-neutral-50 border border-neutral-200/80 hover:border-neutral-300 transition">
                   <Layers className="w-3 h-3 text-blue-600" />
                   <div>
-                    <div className="font-semibold text-[9px]">Textur (Seamless JPG)</div>
-                    <div className="text-[8px] text-neutral-400">4096 × 4096 · 1000mm Scale</div>
+                    <div className="font-semibold text-[9px]">{t('pdp.pbrTextureTitle')}</div>
+                    <div className="text-[8px] text-neutral-400">{t('pdp.pbrTextureMeta')}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 p-1 rounded-md bg-neutral-50 border border-neutral-200/80 hover:border-neutral-300 transition">
                   <Box className="w-3 h-3 text-emerald-600" />
                   <div>
-                    <div className="font-semibold text-[9px]">Normal Map</div>
-                    <div className="text-[8px] text-neutral-400">4096 × 4096 · Directx & OpenGL</div>
+                    <div className="font-semibold text-[9px]">{t('pdp.pbrNormalTitle')}</div>
+                    <div className="text-[8px] text-neutral-400">{t('pdp.pbrNormalMeta')}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 p-1 rounded-md bg-neutral-50 border border-neutral-200/80 hover:border-neutral-300 transition">
                   <Sparkles className="w-3 h-3 text-purple-600" />
                   <div>
-                    <div className="font-semibold text-[9px]">Bump & Displacement</div>
-                    <div className="text-[8px] text-neutral-400">4096 × 4096 · 16-Bit Grayscale</div>
+                    <div className="font-semibold text-[9px]">{t('pdp.pbrBumpTitle')}</div>
+                    <div className="text-[8px] text-neutral-400">{t('pdp.pbrBumpMeta')}</div>
                   </div>
                 </div>
               </div>
@@ -312,7 +312,7 @@ export function ProductDetailViewer() {
               <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-xl bg-neutral-100 border border-neutral-200/80 relative overflow-hidden flex-shrink-0 shadow-xs">
                 <Image
                   src="/keim_sphere_3d.jpg"
-                  alt="3D Sphere Preview"
+                  alt={t('pdp.spherePreviewAlt')}
                   fill
                   className="object-cover"
                   unoptimized
@@ -325,9 +325,9 @@ export function ProductDetailViewer() {
         {/* Footer Breadcrumb */}
         <div className="pt-2 border-t border-neutral-100 text-[9px] text-neutral-400 font-semibold uppercase tracking-wider flex items-center justify-between">
           <div className="flex items-center gap-1">
-            <span>MATERIALS</span>
+            <span>{t('pdp.navMaterials')}</span>
             <span>›</span>
-            <span>PUTZ / FASSADE</span>
+            <span>{t('pdp.breadcrumbCategory')}</span>
             <span>›</span>
             <span className="text-black font-bold">KEIM SILANPUTZ® {activeVariant.name}</span>
           </div>

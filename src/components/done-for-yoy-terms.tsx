@@ -1,9 +1,10 @@
 import { Linkedin, Instagram } from 'lucide-react';
-import { useLocale } from 'next-intl';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 const DoneForYouTerms = () => {
     const locale = useLocale();
+    const t = useTranslations('DoneForYouTerms');
 
     const ContentDE = () => (
         <div style={{ fontFamily: 'Arial' }} className="md:p-8 space-y-6">
@@ -330,7 +331,7 @@ const DoneForYouTerms = () => {
             </div>
             <div className="flex justify-center">
                 <Link href="/" className="bg-black  px-4 py-2 mb-4 text-white font-semibold">
-                    Back to Home
+                    {t('backToHome')}
                 </Link>
             </div>
 

@@ -1,13 +1,18 @@
+'use client'
+
 import React from 'react'
+import { useTranslations } from 'next-intl'
 
 export function ViewerShowcaseSkeleton() {
+  const t = useTranslations('ResearchPage.viewers')
+
   return (
     <div className="w-full space-y-3 animate-pulse">
       <div className="h-14 rounded-xl bg-neutral-900 border border-neutral-800" />
       <div className="w-full h-[500px] sm:h-[600px] md:h-[650px] lg:h-[700px] xl:h-[730px] rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3 text-neutral-400">
           <div className="w-10 h-10 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white animate-spin" />
-          <span className="text-xs font-mono uppercase tracking-widest">Loading interactive viewer...</span>
+          <span className="text-xs font-mono uppercase tracking-widest">{t('loadingInteractiveViewer')}</span>
         </div>
       </div>
     </div>

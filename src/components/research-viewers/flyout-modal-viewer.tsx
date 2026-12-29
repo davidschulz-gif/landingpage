@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { ExternalLink, Layers, RefreshCw } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 interface FlyoutModalViewerProps {
   isOpen?: boolean
@@ -12,16 +13,17 @@ interface FlyoutModalViewerProps {
 export function FlyoutModalViewer({
   isOpen = true
 }: FlyoutModalViewerProps) {
+  const t = useTranslations('ResearchPage.viewers')
   const [activeTextureId, setActiveTextureId] = useState('5333')
 
   if (!isOpen) return null
 
   const architexturesItems = [
-    { id: '5333', name: 'Oak Veneered MDF' },
-    { id: '799', name: 'Pearl Grey Limestone' },
-    { id: '3010', name: 'Staggered Brick' },
-    { id: '2103', name: 'Terrazzo Tile' },
-    { id: '1218', name: 'Concrete Surface' }
+    { id: '5333', name: t('flyout.item5333') },
+    { id: '799', name: t('flyout.item799') },
+    { id: '3010', name: t('flyout.item3010') },
+    { id: '2103', name: t('flyout.item2103') },
+    { id: '1218', name: t('flyout.item1218') }
   ]
 
   const currentUrl = `https://architextures.org/textures/${activeTextureId}`
@@ -36,7 +38,7 @@ export function FlyoutModalViewer({
             A
           </div>
           <span className="font-bold text-black uppercase tracking-wider font-mono text-[11px]">
-            ARCHITEXTURES.ORG LIVE PRODUCT PAGE
+            {t('flyout.headerTitle')}
           </span>
         </div>
 
@@ -63,7 +65,7 @@ export function FlyoutModalViewer({
           rel="noopener noreferrer"
           className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
         >
-          <span>Open on Architextures</span>
+          <span>{t('flyout.openExternal')}</span>
           <ExternalLink className="w-3 h-3" />
         </a>
       </div>
@@ -74,7 +76,7 @@ export function FlyoutModalViewer({
           src={currentUrl}
           key={activeTextureId}
           className="w-full h-full border-0 bg-white"
-          title={`Architextures.org - Material ${activeTextureId}`}
+          title={t('flyout.iframeTitle', { id: activeTextureId })}
         />
       </div>
 

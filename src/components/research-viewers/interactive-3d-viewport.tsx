@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import {
   RotateCcw,
   Maximize2,
@@ -50,63 +51,64 @@ interface BIMElement {
   color: string
 }
 
-const BIM_ELEMENTS: BIMElement[] = [
-  {
-    id: 'elem-01',
-    name: 'Curtain Wall System - North Facade',
-    category: 'OST_Walls',
-    family: 'Triple Glazed Low-E Aluminium 250mm',
-    material: 'Solar Protective Glass 6mm / Argon',
-    volume: '14.2 m³',
-    level: 'Level 01 & 02',
-    color: '#38bdf8'
-  },
-  {
-    id: 'elem-02',
-    name: 'Cantilever Terrace Slab',
-    category: 'OST_Floors',
-    family: 'Reinforced Concrete Post-Tensioned 300mm',
-    material: 'C30/37 Fair-Faced Architectural Concrete',
-    volume: '28.5 m³',
-    level: 'Level 02',
-    color: '#94a3b8'
-  },
-  {
-    id: 'elem-03',
-    name: 'Timber Louver Brise-Soleil',
-    category: 'OST_CurtainWallPanels',
-    family: 'Fluted Thermally Modified Ash 40x120mm',
-    material: 'Natural Oil Finish FSC-Certified Ash',
-    volume: '3.8 m³',
-    level: 'Level 02 South',
-    color: '#d97706'
-  },
-  {
-    id: 'elem-04',
-    name: 'Primary Structural Columns (HEB 300)',
-    category: 'OST_StructuralColumns',
-    family: 'Steel Wide-Flange HEB 300 Fire-Protected',
-    material: 'S355 Structural Steel w/ F90 Intumescent Coating',
-    volume: '5.6 m³',
-    level: 'Ground to Roof',
-    color: '#64748b'
-  },
-  {
-    id: 'elem-05',
-    name: 'Extensive Green Roof & Parapet',
-    category: 'OST_Roofs',
-    family: 'Sedum Substrate Warm Roof System 380mm',
-    material: 'Zinc Standing Seam Cladding + Sedum',
-    volume: '42.0 m³',
-    level: 'Roof Level',
-    color: '#10b981'
-  }
-]
-
 export function Interactive3DViewport({
   initialMode = 'model',
   isStandalone = false
 }: Interactive3DViewportProps) {
+  const t = useTranslations('Interactive3DViewport')
+
+  const bimElements: BIMElement[] = useMemo(() => [
+    {
+      id: 'elem-01',
+      name: t('bim.elem01Name'),
+      category: 'OST_Walls',
+      family: t('bim.elem01Family'),
+      material: t('bim.elem01Material'),
+      volume: '14.2 m³',
+      level: t('bim.elem01Level'),
+      color: '#38bdf8'
+    },
+    {
+      id: 'elem-02',
+      name: t('bim.elem02Name'),
+      category: 'OST_Floors',
+      family: t('bim.elem02Family'),
+      material: t('bim.elem02Material'),
+      volume: '28.5 m³',
+      level: t('bim.elem02Level'),
+      color: '#94a3b8'
+    },
+    {
+      id: 'elem-03',
+      name: t('bim.elem03Name'),
+      category: 'OST_CurtainWallPanels',
+      family: t('bim.elem03Family'),
+      material: t('bim.elem03Material'),
+      volume: '3.8 m³',
+      level: t('bim.elem03Level'),
+      color: '#d97706'
+    },
+    {
+      id: 'elem-04',
+      name: t('bim.elem04Name'),
+      category: 'OST_StructuralColumns',
+      family: t('bim.elem04Family'),
+      material: t('bim.elem04Material'),
+      volume: '5.6 m³',
+      level: t('bim.elem04Level'),
+      color: '#64748b'
+    },
+    {
+      id: 'elem-05',
+      name: t('bim.elem05Name'),
+      category: 'OST_Roofs',
+      family: t('bim.elem05Family'),
+      material: t('bim.elem05Material'),
+      volume: '42.0 m³',
+      level: t('bim.elem05Level'),
+      color: '#10b981'
+    }
+  ], [t])
   // Navigation & Viewport State
   const [activeTab, setActiveTab] = useState<'model' | 'geospatial' | 'materials' | 'render'>(initialMode)
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('perspective')
@@ -234,7 +236,7 @@ export function Interactive3DViewport({
     }, 200)
   }
 
-  const activeElement = BIM_ELEMENTS.find((e) => e.id === selectedElementId) || BIM_ELEMENTS[0]
+  const activeElement = bimElements.find((e) => e.id === selectedElementId) || bimElements[0]
 
   // Sun lighting variables based on sunTime
   const lightingStyle = useMemo(() => {
@@ -243,32 +245,41 @@ export function Interactive3DViewport({
         return {
           skyBg: 'from-amber-100 via-sky-100 to-sky-200 dark:from-slate-900 dark:via-blue-950 dark:to-neutral-900',
           ambientLight: 'rgba(251, 191, 36, 0.25)',
-          sunAngle: 'Morning 08:30 (Az: 110°, Alt: 24°)',
+          sunAngle: t('sunAngleMorning'),
           shadowColor: 'rgba(30, 41, 59, 0.35)'
         }
       case 'noon':
         return {
           skyBg: 'from-sky-50 via-sky-100 to-sky-200 dark:from-slate-900 dark:via-slate-900 dark:to-neutral-950',
           ambientLight: 'rgba(255, 255, 255, 0.4)',
-          sunAngle: 'Solar Noon 12:45 (Az: 180°, Alt: 62°)',
+          sunAngle: t('sunAngleNoon'),
           shadowColor: 'rgba(15, 23, 42, 0.45)'
         }
       case 'golden':
         return {
           skyBg: 'from-amber-200/80 via-orange-100 to-sky-200 dark:from-amber-950/40 dark:via-slate-900 dark:to-neutral-950',
           ambientLight: 'rgba(245, 158, 11, 0.35)',
-          sunAngle: 'Golden Hour 18:15 (Az: 260°, Alt: 14°)',
+          sunAngle: t('sunAngleGolden'),
           shadowColor: 'rgba(49, 46, 129, 0.4)'
         }
       case 'dusk':
         return {
           skyBg: 'from-indigo-950 via-slate-900 to-neutral-950',
           ambientLight: 'rgba(99, 102, 241, 0.2)',
-          sunAngle: 'Blue Hour / Twilight 20:30 (Az: 295°, Alt: -4°)',
+          sunAngle: t('sunAngleDusk'),
           shadowColor: 'rgba(15, 23, 42, 0.6)'
         }
     }
-  }, [sunTime])
+  }, [sunTime, t])
+
+  const materialsList = useMemo(() => [
+    { id: 'travertine', name: t('matTravertine'), color: '#d6c8b2' },
+    { id: 'concrete', name: t('matConcrete'), color: '#9ca3af' },
+    { id: 'timber', name: t('matTimber'), color: '#b45309' },
+    { id: 'zinc', name: t('matZinc'), color: '#334155' }
+  ], [t])
+
+  const selectedMaterialName = materialsList.find((m) => m.id === selectedMaterial)?.name || selectedMaterial
 
   return (
     <div className={`w-full bg-neutral-950 text-white rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl flex flex-col font-sans select-none ${isStandalone ? 'min-h-screen rounded-none border-0' : 'h-[620px] md:h-[720px]'}`}>
@@ -280,7 +291,7 @@ export function Interactive3DViewport({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-800/90 border border-neutral-700/60 text-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-neutral-200 text-[11px] tracking-wide">SPECKLE LIVE SYNC</span>
+            <span className="font-semibold text-neutral-200 text-[11px] tracking-wide">{t('liveSync')}</span>
           </div>
           
           <div className="hidden sm:flex items-center gap-2 text-xs text-neutral-300">
@@ -304,7 +315,7 @@ export function Interactive3DViewport({
             }`}
           >
             <Box className="w-3.5 h-3.5 text-blue-400" />
-            <span>3D Viewport</span>
+            <span>{t('tabModel')}</span>
           </button>
 
           <button
@@ -316,7 +327,7 @@ export function Interactive3DViewport({
             }`}
           >
             <Globe className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Google 3D Tiles</span>
+            <span>{t('tabGeospatial')}</span>
           </button>
 
           <button
@@ -328,7 +339,7 @@ export function Interactive3DViewport({
             }`}
           >
             <Sliders className="w-3.5 h-3.5 text-amber-400" />
-            <span>Material & Prompts</span>
+            <span>{t('tabMaterials')}</span>
           </button>
 
           <button
@@ -340,7 +351,7 @@ export function Interactive3DViewport({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-purple-200" />
-            <span>AI Render Output</span>
+            <span>{t('tabRender')}</span>
           </button>
         </div>
 
@@ -353,10 +364,10 @@ export function Interactive3DViewport({
                 ? 'bg-blue-600 border-blue-500 text-white'
                 : 'bg-neutral-800/80 border-neutral-700/60 text-neutral-300 hover:text-white'
             }`}
-            title="Toggle BIM Tree & Properties"
+            title={t('bimInspectorTitle')}
           >
             <FolderTree className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">BIM Inspector</span>
+            <span className="hidden md:inline">{t('bimInspector')}</span>
           </button>
 
           <button
@@ -365,7 +376,7 @@ export function Interactive3DViewport({
             className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition cursor-pointer disabled:opacity-50"
           >
             <Sparkles className={`w-3.5 h-3.5 ${isRenderingAI ? 'animate-spin' : ''}`} />
-            <span>{isRenderingAI ? `Rendering ${renderProgress}%` : 'Render with AI'}</span>
+            <span>{isRenderingAI ? t('renderingProgress', { progress: renderProgress }) : t('renderWithAI')}</span>
           </button>
         </div>
       </div>
@@ -379,7 +390,7 @@ export function Interactive3DViewport({
           {/* Camera Presets Dock */}
           <div className="bg-neutral-900/90 backdrop-blur-md border border-neutral-800 p-1.5 rounded-xl shadow-xl flex flex-col gap-1">
             <span className="text-[9px] uppercase font-bold text-neutral-500 px-2 py-0.5 tracking-wider">
-              Angles
+              {t('anglesHeading')}
             </span>
             <button
               onClick={() => applyCameraPreset('perspective')}
@@ -388,7 +399,7 @@ export function Interactive3DViewport({
               }`}
             >
               <Compass className="w-3 h-3" />
-              <span>Perspective</span>
+              <span>{t('camPerspective')}</span>
             </button>
             <button
               onClick={() => applyCameraPreset('iso')}
@@ -397,7 +408,7 @@ export function Interactive3DViewport({
               }`}
             >
               <Box className="w-3 h-3" />
-              <span>Isometric</span>
+              <span>{t('camIso')}</span>
             </button>
             <button
               onClick={() => applyCameraPreset('top')}
@@ -406,7 +417,7 @@ export function Interactive3DViewport({
               }`}
             >
               <Building className="w-3 h-3" />
-              <span>Top / Roof</span>
+              <span>{t('camTop')}</span>
             </button>
             <button
               onClick={() => applyCameraPreset('front')}
@@ -415,7 +426,7 @@ export function Interactive3DViewport({
               }`}
             >
               <Scan className="w-3 h-3" />
-              <span>Front Facade</span>
+              <span>{t('camFront')}</span>
             </button>
             <button
               onClick={() => applyCameraPreset('street')}
@@ -424,14 +435,14 @@ export function Interactive3DViewport({
               }`}
             >
               <Eye className="w-3 h-3" />
-              <span>Eye Level (1.7m)</span>
+              <span>{t('camStreet')}</span>
             </button>
           </div>
 
           {/* Shading Style Dock */}
           <div className="bg-neutral-900/90 backdrop-blur-md border border-neutral-800 p-1.5 rounded-xl shadow-xl flex flex-col gap-1">
             <span className="text-[9px] uppercase font-bold text-neutral-500 px-2 py-0.5 tracking-wider">
-              Shading
+              {t('shadingHeading')}
             </span>
             <div className="grid grid-cols-2 gap-1 text-[10px]">
               <button
@@ -440,7 +451,7 @@ export function Interactive3DViewport({
                   shadingMode === 'clay' ? 'bg-neutral-700 text-white' : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                White Clay
+                {t('shadingClay')}
               </button>
               <button
                 onClick={() => setShadingMode('wireframe')}
@@ -448,7 +459,7 @@ export function Interactive3DViewport({
                   shadingMode === 'wireframe' ? 'bg-neutral-700 text-white' : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                Wireframe
+                {t('shadingWireframe')}
               </button>
               <button
                 onClick={() => setShadingMode('shaded')}
@@ -456,7 +467,7 @@ export function Interactive3DViewport({
                   shadingMode === 'shaded' ? 'bg-neutral-700 text-white' : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                BIM Colors
+                {t('shadingBim')}
               </button>
               <button
                 onClick={() => setShadingMode('ai-render')}
@@ -464,7 +475,7 @@ export function Interactive3DViewport({
                   shadingMode === 'ai-render' ? 'bg-purple-600 text-white' : 'text-purple-300 hover:text-white'
                 }`}
               >
-                Photoreal
+                {t('shadingPhotoreal')}
               </button>
             </div>
           </div>
@@ -474,7 +485,7 @@ export function Interactive3DViewport({
             <div className="flex items-center justify-between px-2 text-[9px] uppercase font-bold text-neutral-400 tracking-wider">
               <span className="flex items-center gap-1">
                 <Sun className="w-2.5 h-2.5 text-amber-400" />
-                <span>Sun Angle</span>
+                <span>{t('sunAngleHeading')}</span>
               </span>
             </div>
             <div className="flex items-center gap-1 p-0.5 bg-neutral-950 rounded-lg text-[10px]">
@@ -482,11 +493,11 @@ export function Interactive3DViewport({
                 <button
                   key={st}
                   onClick={() => setSunTime(st)}
-                  className={`flex-1 py-1 rounded capitalize font-medium transition cursor-pointer ${
+                  className={`flex-1 py-1 rounded font-medium transition cursor-pointer ${
                     sunTime === st ? 'bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
-                  {st}
+                  {t(`sun_${st}` as any)}
                 </button>
               ))}
             </div>
@@ -507,20 +518,20 @@ export function Interactive3DViewport({
               <div className="relative w-full h-full max-w-5xl rounded-xl overflow-hidden border border-neutral-800 shadow-2xl">
                 <Image
                   src="/images/3d-view/typus_3d_render_result.png"
-                  alt="Typus AI 3D Photorealistic Architectural Render"
+                  alt={t('aiRenderAlt')}
                   fill
                   className="object-contain bg-black"
                   priority
                 />
                 <div className="absolute top-4 left-4 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-purple-500/40 text-xs font-semibold text-purple-300 flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                  <span>FLUX 2 Pro Architectural Engine · 4K Resolution</span>
+                  <span>{t('aiRenderBadge')}</span>
                 </div>
 
                 <div className="absolute bottom-4 right-4 bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-neutral-700 text-xs text-neutral-300 flex items-center gap-2">
-                  <span>Inference Time: 18.2s</span>
+                  <span>{t('inferenceTime')}</span>
                   <span className="text-neutral-500">|</span>
-                  <span>Geometry Preserved: 99.4%</span>
+                  <span>{t('geometryPreserved')}</span>
                 </div>
               </div>
             </div>
@@ -553,7 +564,7 @@ export function Interactive3DViewport({
                 >
                   {/* North Compass Axis */}
                   <div className="absolute top-2 left-1/2 -translate-x-1/2 text-[10px] font-mono text-emerald-400 font-bold flex items-center gap-1">
-                    <span>▲ NORTH</span>
+                    <span>{t('northAxis')}</span>
                   </div>
                 </div>
 
@@ -584,7 +595,7 @@ export function Interactive3DViewport({
                     {/* Mullions / Vertical Glazing Grid */}
                     <div className="w-full h-full grid grid-cols-6 divide-x divide-cyan-500/30 p-2">
                       <div className="col-span-2 flex flex-col justify-end p-2">
-                        <span className="text-[10px] font-bold text-neutral-400">Main Entrance</span>
+                        <span className="text-[10px] font-bold text-neutral-400">{t('mainEntrance')}</span>
                       </div>
                       <div className="col-span-4" />
                     </div>
@@ -609,7 +620,7 @@ export function Interactive3DViewport({
                     <div className="w-full h-full flex flex-col justify-between p-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-black/40 text-emerald-300 border border-emerald-500/30">
-                          CANTILEVER 4.2m
+                          {t('cantileverLabel')}
                         </span>
                         <div className="flex gap-1">
                           <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -625,7 +636,7 @@ export function Interactive3DViewport({
                       </div>
 
                       <div className="flex items-center justify-between text-[10px] text-neutral-400 font-mono">
-                        <span>L02 · RESIDENTIAL SUITE</span>
+                        <span>{t('residentialSuite')}</span>
                         <span>240 m²</span>
                       </div>
                     </div>
@@ -642,7 +653,7 @@ export function Interactive3DViewport({
                     onClick={() => { setSelectedElementId('elem-05'); setShowBIMInspector(true) }}
                   >
                     <div className="w-full h-full flex items-center justify-center text-[9px] font-mono tracking-wider">
-                      <span>SEDUM GREEN ROOF (+9.20m)</span>
+                      <span>{t('greenRoofLabel')}</span>
                     </div>
                   </div>
 
@@ -656,7 +667,7 @@ export function Interactive3DViewport({
                       >
                         <span>|</span>
                         <span className="bg-neutral-900/90 px-2 py-0.5 rounded border border-cyan-500/40 font-bold">
-                          DIM: 18.50 m
+                          {t('dimWidth')}
                         </span>
                         <span>|</span>
                       </div>
@@ -668,7 +679,7 @@ export function Interactive3DViewport({
                       >
                         <span>—</span>
                         <span className="bg-neutral-900/90 px-1.5 py-0.5 rounded border border-amber-500/40 font-bold -rotate-90">
-                          H: 9.20 m
+                          {t('dimHeight')}
                         </span>
                         <span>—</span>
                       </div>
@@ -682,17 +693,17 @@ export function Interactive3DViewport({
                 <div className="absolute top-4 right-4 bg-neutral-900/90 backdrop-blur-md border border-emerald-500/40 p-3 rounded-xl shadow-2xl max-w-xs space-y-2 text-xs">
                   <div className="flex items-center gap-2 text-emerald-400 font-bold text-[11px] uppercase tracking-wider">
                     <Globe className="w-4 h-4" />
-                    <span>Google 3D Tiles Georeferenced</span>
+                    <span>{t('geoTitle')}</span>
                   </div>
                   <div className="space-y-1 font-mono text-[11px] text-neutral-300 bg-neutral-950 p-2 rounded-lg border border-neutral-800">
-                    <div>LAT: 47.3769° N (Zurich, CH)</div>
-                    <div>LNG: 8.5417° E</div>
-                    <div className="text-emerald-400">AMSL ELEVATION: 492.6 m</div>
-                    <div className="text-neutral-400">TERRAIN SNAP: Auto-Locked</div>
+                    <div>{t('geoLat')}</div>
+                    <div>{t('geoLng')}</div>
+                    <div className="text-emerald-400">{t('geoElevation')}</div>
+                    <div className="text-neutral-400">{t('geoTerrainSnap')}</div>
                   </div>
                   <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-1">
-                    <span>1-Meter Nudge: Active</span>
-                    <span className="text-emerald-400 font-semibold">100% Calibrated</span>
+                    <span>{t('geoNudge')}</span>
+                    <span className="text-emerald-400 font-semibold">{t('geoCalibrated')}</span>
                   </div>
                 </div>
               )}
@@ -703,18 +714,13 @@ export function Interactive3DViewport({
                   <div className="flex items-center justify-between text-amber-400 font-bold text-[11px] uppercase tracking-wider">
                     <span className="flex items-center gap-1.5">
                       <Sliders className="w-3.5 h-3.5" />
-                      <span>Regional AI Material Prompt</span>
+                      <span>{t('matTitle')}</span>
                     </span>
-                    <span className="text-neutral-400 text-[10px]">Zone: Facade</span>
+                    <span className="text-neutral-400 text-[10px]">{t('matZone')}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                    {[
-                      { id: 'travertine', name: 'Roman Travertine', color: '#d6c8b2' },
-                      { id: 'concrete', name: 'Fair-Faced Concrete', color: '#9ca3af' },
-                      { id: 'timber', name: 'Thermowood Ash', color: '#b45309' },
-                      { id: 'zinc', name: 'Dark Preweathered Zinc', color: '#334155' }
-                    ].map((mat) => (
+                    {materialsList.map((mat) => (
                       <button
                         key={mat.id}
                         onClick={() => setSelectedMaterial(mat.id)}
@@ -731,7 +737,7 @@ export function Interactive3DViewport({
                   </div>
 
                   <div className="bg-neutral-950 p-2 rounded-lg border border-neutral-800 font-mono text-[10px] text-neutral-400 leading-relaxed">
-                    <span className="text-amber-400">Prompt:</span> photorealistic architectural visualization, {selectedMaterial} facade panels with natural vein texture, crisp afternoon sunlight, subtle glass reflections, 8k masterpiece.
+                    <span className="text-amber-400">{t('matPromptLabel')}</span> {t('matPromptText', { material: selectedMaterialName })}
                   </div>
                 </div>
               )}
@@ -745,7 +751,7 @@ export function Interactive3DViewport({
               className={`p-1.5 rounded-lg transition cursor-pointer ${
                 autoRotate ? 'bg-blue-600 text-white' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
               }`}
-              title="Toggle Auto Orbit"
+              title={t('toggleAutoOrbit')}
             >
               <RotateCcw className={`w-3.5 h-3.5 ${autoRotate ? 'animate-spin' : ''}`} />
             </button>
@@ -755,7 +761,7 @@ export function Interactive3DViewport({
               className={`p-1.5 rounded-lg transition cursor-pointer ${
                 showDimensions ? 'bg-neutral-800 text-cyan-400' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
               }`}
-              title="Toggle Measurement Dimensions"
+              title={t('toggleDimensions')}
             >
               <Ruler className="w-3.5 h-3.5" />
             </button>
@@ -763,7 +769,7 @@ export function Interactive3DViewport({
             <button
               onClick={() => applyCameraPreset('perspective')}
               className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition cursor-pointer"
-              title="Reset Camera Orientation"
+              title={t('resetCamera')}
             >
               <Compass className="w-3.5 h-3.5" />
             </button>
@@ -772,15 +778,15 @@ export function Interactive3DViewport({
 
             <div className="text-[10px] font-mono text-neutral-400 flex items-center gap-2">
               <span>FOV: 45°</span>
-              <span>Zoom: {Math.round(zoomLevel * 100)}%</span>
+              <span>{t('zoomLabel', { percent: Math.round(zoomLevel * 100) })}</span>
             </div>
           </div>
 
           {/* Bottom Left Drag Hint */}
           <div className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-2 bg-neutral-900/80 backdrop-blur-sm border border-neutral-800/80 px-2.5 py-1 rounded-lg text-[10px] text-neutral-400 font-mono">
-            <span>🖱️ Click & Drag to Orbit</span>
+            <span>🖱️ {t('orbitHint')}</span>
             <span>·</span>
-            <span>Scroll to Zoom</span>
+            <span>{t('scrollHint')}</span>
           </div>
         </div>
 
@@ -790,11 +796,12 @@ export function Interactive3DViewport({
             <div className="p-3 border-b border-neutral-800 flex items-center justify-between bg-neutral-950/60">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-200">
                 <FolderTree className="w-4 h-4 text-blue-400" />
-                <span>BIM Element Tree</span>
+                <span>{t('bimTreeTitle')}</span>
               </div>
               <button
                 onClick={() => setShowBIMInspector(false)}
                 className="text-neutral-400 hover:text-white text-xs p-1 rounded hover:bg-neutral-800"
+                aria-label={t('closeBimInspector')}
               >
                 ✕
               </button>
@@ -803,9 +810,9 @@ export function Interactive3DViewport({
             {/* Hierarchical Element List */}
             <div className="flex-1 overflow-y-auto p-3 space-y-2 text-xs divide-y divide-neutral-800/60">
               <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider mb-2">
-                Preserved BIM Hierarchy (Revit)
+                {t('bimHierarchy')}
               </div>
-              {BIM_ELEMENTS.map((elem) => (
+              {bimElements.map((elem) => (
                 <div
                   key={elem.id}
                   onClick={() => setSelectedElementId(elem.id)}
@@ -831,24 +838,24 @@ export function Interactive3DViewport({
               <div className="pt-4 space-y-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-blue-400 flex items-center gap-1">
                   <Info className="w-3 h-3" />
-                  <span>Element Parameters</span>
+                  <span>{t('elementParameters')}</span>
                 </div>
 
                 <div className="bg-neutral-950 p-2.5 rounded-xl border border-neutral-800 space-y-1.5 text-[11px] font-mono">
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Category:</span>
+                    <span className="text-neutral-500">{t('paramCategory')}</span>
                     <span className="text-neutral-200 font-semibold">{activeElement.category}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Material:</span>
+                    <span className="text-neutral-500">{t('paramMaterial')}</span>
                     <span className="text-neutral-200 truncate max-w-[150px]">{activeElement.material}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Volume:</span>
+                    <span className="text-neutral-500">{t('paramVolume')}</span>
                     <span className="text-emerald-400">{activeElement.volume}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Elevation:</span>
+                    <span className="text-neutral-500">{t('paramElevation')}</span>
                     <span className="text-neutral-300">{activeElement.level}</span>
                   </div>
                 </div>
@@ -862,7 +869,7 @@ export function Interactive3DViewport({
                 className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center justify-center gap-2 shadow-md transition cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Render Selected with AI</span>
+                <span>{t('renderSelectedAI')}</span>
               </button>
             </div>
           </div>
@@ -874,12 +881,12 @@ export function Interactive3DViewport({
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-            <span>WebGL 2.0 Hardware Accelerated</span>
+            <span>{t('webglStatus')}</span>
           </span>
           <span className="hidden sm:inline text-neutral-600">|</span>
-          <span className="hidden sm:inline">Polygons: 184,200</span>
+          <span className="hidden sm:inline">{t('polygonsLabel')}</span>
           <span className="hidden sm:inline text-neutral-600">|</span>
-          <span className="hidden sm:inline">Lighting: {lightingStyle.sunAngle}</span>
+          <span className="hidden sm:inline">{t('lightingLabel', { sunAngle: lightingStyle.sunAngle })}</span>
         </div>
 
         <div className="flex items-center gap-3">

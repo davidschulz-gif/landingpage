@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
@@ -28,7 +29,9 @@ type Props = {
   shouldPlay?: boolean
 }
 
-export function VideoPlayer({ src, title = "Video", poster, height = "h-[400px]", preload = "metadata", shouldPlay = false }: Props) {
+export function VideoPlayer({ src, title, poster, height = "h-[400px]", preload = "metadata", shouldPlay = false }: Props) {
+  const t = useTranslations("VideoPlayer")
+  const resolvedTitle = title ?? t("defaultTitle")
   const containerRef = React.useRef<HTMLDivElement>(null)
   const videoRef = React.useRef<HTMLVideoElement>(null)
 
@@ -312,7 +315,7 @@ export function VideoPlayer({ src, title = "Video", poster, height = "h-[400px]"
       )}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      aria-label={title}
+      aria-label={resolvedTitle}
     >
       {/* Video */}
       <div className="relative">
@@ -345,7 +348,7 @@ export function VideoPlayer({ src, title = "Video", poster, height = "h-[400px]"
         <AnimatePresence>
           {!isPlaying && !isBuffering && (
             <motion.button
-              aria-label="Play"
+              aria-label={t("play")}
               className="absolute left-1/2 top-1/2 z-[2] -translate-x-1/2 -translate-y-1/2  bg-white/10 p-6 backdrop-blur-md outline-none ring-1 ring-white/20 hover:bg-white/15"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -355,7 +358,7 @@ export function VideoPlayer({ src, title = "Video", poster, height = "h-[400px]"
             >
               <div className="relative">
                 <Play className="h-8 w-8 text-white" />
-                <span className="sr-only">Play</span>
+                <span className="sr-only">{t("play")}</span>
                 <motion.span
                   aria-hidden
                   className="pointer-events-none absolute inset-0 -z-10 "
@@ -382,7 +385,7 @@ export function VideoPlayer({ src, title = "Video", poster, height = "h-[400px]"
             >
               <div className="flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
-                <span>Buffering…</span>
+                <span>{t("buffering")}</span>
               </div>
             </motion.div>
           )}
