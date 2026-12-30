@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import {
   Carousel,
@@ -104,11 +105,13 @@ export const FacadeMaterialSlideshow: React.FC = () => {
                   >
                     <div className="group relative aspect-[4/5] rounded-[28px] overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-sm hover:shadow-[0_30px_60px_-20px_rgba(0,0,0,0.18)] transition-all duration-500">
                       <CornerSquares size="w-1.5 h-1.5" />
-                      <img
+                      <Image
                         src={slide.src}
                         alt={label}
+                        fill
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
                       <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">

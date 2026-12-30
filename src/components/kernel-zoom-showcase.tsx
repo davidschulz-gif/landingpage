@@ -41,12 +41,14 @@ export function KernelZoomShowcase() {
   // Manually defined aspect ratio per image
   const images = [
     {
-      src: '/upscale-images copy/ouput/image-1.png',
+      src: '/upscale-images/kernel-zoom-1.webp',
       aspectRatio: 6144 / 4096
     },
   ]
 
   const [isDesktop, setIsDesktop] = useState(false)
+  const [isNearViewport, setIsNearViewport] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const checkWidth = () => {
@@ -56,6 +58,26 @@ export function KernelZoomShowcase() {
     window.addEventListener('resize', checkWidth, { passive: true })
     return () => window.removeEventListener('resize', checkWidth)
   }, [])
+
+  useEffect(() => {
+    if (!isDesktop || isNearViewport) return
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsNearViewport(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsNearViewport(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '400px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [isDesktop, isNearViewport])
 
   const [activeIndex, setActiveIndex] = useState(0)
   const [mode, setMode] = useState<'presentation' | 'interactive'>('interactive')
@@ -143,7 +165,7 @@ export function KernelZoomShowcase() {
   }
 
   return (
-    <section className="hidden md:block py-10 md:py-16 bg-[#FFFFFF] dark:bg-neutral-950/20 border-y border-neutral-100 dark:border-neutral-900 overflow-hidden relative" id="kernel-zoom-section">
+    <section ref={sectionRef} className="hidden md:block py-10 md:py-16 bg-[#FFFFFF] dark:bg-neutral-950/20 border-y border-neutral-100 dark:border-neutral-900 overflow-hidden relative" id="kernel-zoom-section">
       <div className="max-w-[1600px] mx-auto text-center relative z-10 px-4 sm:px-6 lg:px-8">
         
         {/* Header Block */}
@@ -213,10 +235,13 @@ export function KernelZoomShowcase() {
             <CornerSquares />
             {/* 1. The Background Image (Slightly blurry outside the Focus Box in Interactive mode) */}
             <div className="absolute inset-0 w-full h-full overflow-hidden">
+              {isNearViewport && (
               <AnimatePresence>
                 <motion.img
                   key={activeIndex}
                   src={images[activeIndex].src}
+                  loading="lazy"
+                  decoding="async"
                   initial={{ 
                     scale: mode === 'presentation' ? 1.02 : 1.0, 
                     opacity: 0, 
@@ -249,6 +274,7 @@ export function KernelZoomShowcase() {
                   alt="Typus AI Giga-Resolution Render"
                 />
               </AnimatePresence>
+              )}
             </div>
 
             {/* Immersive Soft Vignette */}
@@ -278,8 +304,11 @@ export function KernelZoomShowcase() {
               >
                 {/* 3. Fully Clear/Sharp Image inside the Focus Box aligned pixel-perfectly with background */}
                 <div className="absolute inset-0 w-full h-full overflow-hidden -z-10 rounded-[22px] sm:rounded-[30px] bg-neutral-900 pointer-events-none">
+                  {isNearViewport && (
                   <motion.img
                     src={images[activeIndex].src}
+                    loading="lazy"
+                    decoding="async"
                     animate={{
                       scale: isZoomed ? 2.2 : 1.0,
                       x: isZoomed ? `${(50 - boxCoords.x) * 1.2}%` : '0%',
@@ -303,6 +332,7 @@ export function KernelZoomShowcase() {
                     className="object-cover select-none pointer-events-none origin-center"
                     alt="Upscaled Details"
                   />
+                  )}
                 </div>
 
                 {/* Top-Left Mode Badge - Solid White Background with Black Bold Text */}

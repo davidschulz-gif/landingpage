@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/carousel'
 import { motion } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { BreathingAnimationText } from './breathing-animation-text'
 import { CornerSquares } from './common/corner-squares'
 
@@ -223,9 +224,13 @@ export function ArticleCarouselSection() {
                         {/* Conditional rendering based on ID instead of source type */}
                         {[1, 3, 4, 5].includes(article.id) ? (
                           <div className='w-full h-full bg-white flex items-center justify-center p-8'>
-                            <img
+                            <Image
                               src={article.image}
                               alt={article.title}
+                              width={300}
+                              height={200}
+                              loading='lazy'
+                              sizes='300px'
                               className='object-contain transition-transform duration-300 hover:scale-105'
                               style={{
                                 width:
@@ -251,9 +256,13 @@ export function ArticleCarouselSection() {
                           </div>
                         ) : [2].includes(article.id) ?  (
                           <div className='w-full h-full bg-white flex items-center justify-center p-8'>
-                            <img
+                            <Image
                               src={article.image}
                               alt={article.title}
+                              width={300}
+                              height={200}
+                              loading='lazy'
+                              sizes='300px'
                               className='object-contain transition-transform duration-300 hover:scale-105 -translate-y-14'
                               style={{
                                 width : 'auto',
@@ -264,10 +273,14 @@ export function ArticleCarouselSection() {
                             />
                           </div>
                         ) : (
-                          <img
+                          <Image
                             src={article.image}
                             alt={article.title}
-                            className='w-full h-full object-cover transition-transform duration-300 hover:scale-105'
+                            fill
+                            loading='lazy'
+                            unoptimized={article.image.endsWith('.gif')}
+                            sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                            className='object-cover transition-transform duration-300 hover:scale-105'
                           />
                         )
                       }
@@ -276,10 +289,13 @@ export function ArticleCarouselSection() {
                         {/* Overlay DAB Online logo on Dr. Dietmar Köring's photo (article ID 0) */}
                         {article.logo  && (
                           <div className='absolute bottom-[16%] left-1/2 -translate-x-1/2 pointer-events-none z-10 w-[55%] max-w-[150px] aspect-square'>
-                            <img
+                            <Image
                               src={article.logo}
                               alt='Logo'
-                              className='w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]'
+                              fill
+                              loading='lazy'
+                              sizes='150px'
+                              className='object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]'
                             />
                           </div>
                         )}

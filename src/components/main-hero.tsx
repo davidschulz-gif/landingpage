@@ -1,33 +1,21 @@
 'use client'
 
-import { ActionButton } from '@/components/action-button'
 import { BreathingAnimationText } from '@/components/breathing-animation-text'
 import { FloatingCollage } from '@/components/done-for-you-hero-images'
-import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
 import { GoogleLogo } from '@/components/icons/google-logo'
 import HeroEmailForm from '@/components/hero-email-form'
 import TypusLogoBlack from './common/typus-logo-black'
-import { CornerSquares } from './common/corner-squares'
 
 export function MainHero() {
   const t = useTranslations('BilderFlatrate')
   const tHero = useTranslations('Hero')
   const locale = useLocale()
-  const [currentIndex, setCurrentIndex] = useState(0)
 
   const titles = t.raw('hero.titles') as string[]
   const subtitles = t.raw('hero.subtitles') as string[]
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % titles.length)
-    }, 5000)
-    return () => clearInterval(timer)
-  }, [titles.length])
 
   return (
     <section
@@ -38,17 +26,8 @@ export function MainHero() {
       <FloatingCollage />
 
       <div className='max-w-4xl mx-auto text-center space-y-8 lg:pt-12 relative z-20'>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' as const }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-            className='mb-14 md:mb-16 flex flex-col items-center justify-center'
-          >
+        <div>
+          <div className='mb-14 md:mb-16 flex flex-col items-center justify-center'>
             <div className='relative p-4 sm:p-6 max-w-xs w-full flex flex-col items-center justify-center'>
               {/* <CornerSquares /> */}
               <TypusLogoBlack className="size-9 mx-auto mb-2" /> 
@@ -67,7 +46,7 @@ export function MainHero() {
                 TYPUS
               </span>
             </div>
-          </motion.div>
+          </div>
           {/* <div className='flex justify-center w-full mt-12 mb-8'>
             <div className='relative inline-flex items-center px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] overflow-hidden font-space-grotesk rounded-none'
               style={{
@@ -83,44 +62,23 @@ export function MainHero() {
 
           <BreathingAnimationText animationType='black-gray'>
             <div className='relative overflow-visible flex items-center justify-center w-full min-h-[90px] sm:min-h-[70px] md:min-h-[120px] lg:min-h-[60px]'>
-              {/* <AnimatePresence mode='wait'> */}
-                <div
-                  key={currentIndex}
-                  // initial={{ opacity: 0, y: 30 }}
-                  // animate={{ opacity: 1, y: 0 }}
-                  // exit={{ opacity: 0, y: -30 }}
-                  // transition={{ duration: 0.6, ease: 'easeOut' }}
-                  className='text-[26px] md:text-[38px] lg:text-[35px] font-normal tracking-tight text-neutral-900 dark:text-white leading-[1.1] w-full px-4'
-                  style={{ fontFamily: 'Arial', fontWeight: 400 }}
-                >
-                  {titles[0]}
-                </div>
-              {/* </AnimatePresence> */}
+              <h1
+                className='text-[26px] md:text-[38px] lg:text-[35px] font-normal tracking-tight text-neutral-900 dark:text-white leading-[1.1] w-full px-4'
+                style={{ fontFamily: 'Arial', fontWeight: 400 }}
+              >
+                {titles[0]}
+              </h1>
             </div>
           </BreathingAnimationText>
 
           <div className='relative overflow-visible flex items-center justify-center w-full min-h-[80px] md:min-h-[100px] mb-10 mt-6 md:mb-0 md:mt-0 lg:min-h-[80px]'>
-            {/* <AnimatePresence mode='wait'> */}
-              <div
-                // key={currentIndex}
-                // initial={{ opacity: 0, x: 20 }}
-                // animate={{ opacity: 1, x: 0 }}
-                // exit={{ opacity: 0, x: -20 }}
-                // transition={{ duration: 0.5, ease: 'easeOut' }}
-                className='text-xl  text-neutral-500 dark:text-neutral-400 leading-relaxed font-normal max-w-2xl w-full px-4'
-              >
-                {subtitles[0]}
-              </div>
-            {/* </AnimatePresence> */}
+            <p className='text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal max-w-2xl w-full px-4'>
+              {subtitles[0]}
+            </p>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' as const }}
-          className='flex flex-col items-center gap-8 w-full'
-        >
+        <div className='flex flex-col items-center gap-8 w-full'>
           <div className="relative z-10 w-full flex flex-col items-center justify-center">
             {/* Google Rating and EU Logo */}
             <div className='flex items-center justify-center gap-6 flex-col md:flex-row w-full mb-6'>
@@ -212,7 +170,7 @@ export function MainHero() {
             {/* Email form with checklist */}
             <HeroEmailForm />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

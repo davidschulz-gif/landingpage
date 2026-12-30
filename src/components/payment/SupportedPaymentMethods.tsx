@@ -29,16 +29,15 @@ const SupportedPaymentMethods = memo(
             <p className='text-xs text-gray-600 mt-1'>{description}</p>
           )}
         </div>
-        <ul className='flex flex-wrap gap-2 justify-start'>
+        <ul className='flex flex-wrap gap-2 justify-start list-none p-0 m-0'>
           {brands.map(brand => (
-            <div 
-              key={brand.label} 
-              title={brand.label} 
-              aria-label={brand.label}
+            <li
+              key={brand.label}
+              title={brand.label}
               className='scale-75 origin-left'
             >
               {brand.icon}
-            </div>
+            </li>
           ))}
         </ul>
       </section>

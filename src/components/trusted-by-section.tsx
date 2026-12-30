@@ -47,11 +47,12 @@ const getTrustedByItems = (
           rel='noopener noreferrer'
           className='relative flex-shrink-0 transition-all duration-300 hover:scale-105 w-16 sm:w-20 md:w-16 lg:w-20 xl:w-28'
         >
-          <img
+          <Image
             src='/logo/revit_logo.png'
             alt='Revit'
             width={96}
             height={48}
+            loading='lazy'
             className='w-full h-auto'
           />
         </a>
@@ -70,11 +71,12 @@ const getTrustedByItems = (
           />
         </a>
         <div className='relative flex-shrink-0 transition-all duration-300 hover:scale-105 w-18 sm:w-22 md:w-16 lg:w-20 xl:w-32'>
-          <img
+          <Image
             src='/logo/archicad_logo.png?v=2'
             alt='ArchiCAD'
             width={96}
             height={48}
+            loading='lazy'
             className='w-full h-auto'
           />
         </div>
@@ -110,8 +112,8 @@ const getTrustedByItems = (
             src='/logo/dab_logo.png'
             alt='DAB Logo'
             width={80}
-            height={48}
-            className='w-full h-auto'
+            height={52}
+            className='w-full h-auto object-contain'
           />
         </a>
         <a
@@ -124,8 +126,8 @@ const getTrustedByItems = (
             src='/logo/80sek_black.png'
             alt='80sek Logo'
             width={80}
-            height={48}
-            className='w-full h-auto'
+            height={42}
+            className='w-full h-auto object-contain'
           />
         </a>
         <div className='relative flex-shrink-0 transition-all duration-300 hover:scale-105 w-18 md:w-12 lg:w-16 xl:w-20'>
@@ -133,8 +135,8 @@ const getTrustedByItems = (
             src='/logo/heinze.png'
             alt='Heinze Logo'
             width={80}
-            height={48}
-            className='w-full h-auto'
+            height={35}
+            className='w-full h-auto object-contain'
           />
         </div>
         <a
@@ -147,8 +149,8 @@ const getTrustedByItems = (
             src='/logo/baunetz-newsletter-logo.png'
             alt='Baunetz Logo'
             width={80}
-            height={48}
-            className='w-full h-auto'
+            height={25}
+            className='w-full h-auto object-contain'
           />
         </a>
         <a
@@ -161,8 +163,8 @@ const getTrustedByItems = (
             src='/logo/konferenzen-logo.png'
             alt='Konferenzen Logo'
             width={80}
-            height={48}
-            className='w-full h-auto'
+            height={21}
+            className='w-full h-auto object-contain'
           />
         </a>
       </div>
@@ -182,8 +184,8 @@ const getTrustedByItems = (
           src='/logo/tic_logo.png'
           alt='TIC Logo'
           width={80}
-          height={40}
-          className='w-full h-auto'
+          height={80}
+          className='w-full h-auto object-contain'
         />
       </a>
     ),

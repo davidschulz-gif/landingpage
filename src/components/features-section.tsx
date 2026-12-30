@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import { BreathingAnimationText } from './breathing-animation-text'
 
@@ -169,10 +170,13 @@ export const FeaturesSection = () => {
            
               {/* Image Section */}
               <div className='relative w-18 md:w-22 h-18 md:h-22 overflow-hidden rounded-t-xl sm:rounded-l-xl sm:rounded-tr-none flex-shrink-0'>
-                <img
+                <Image
                   src={feature.imagePath}
                   alt={t(feature.titleKey)}
-                  className='object-cover w-full h-full transition-all duration-300 group-hover:scale-105'
+                  fill
+                  loading='lazy'
+                  sizes='88px'
+                  className='object-cover transition-all duration-300 group-hover:scale-105'
                 />
               </div>
 

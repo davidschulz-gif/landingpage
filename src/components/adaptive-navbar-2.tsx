@@ -399,16 +399,6 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
 
   const translatedNavItems = getTranslatedNavItems()
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // setIsScrolled(window.scrollY > 50)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -475,7 +465,7 @@ export function NavbarDemo({ className, isSticky = true }: NavbarDemoProps = {})
                               </div>
                             )}
                             <div className='flex-1'>
-                              <h1 className='font-semibold text-[13px]'>{subitem.title}</h1>
+                              <span className='block font-semibold text-[13px]'>{subitem.title}</span>
                               <p className='text-[11px] text-gray-500 leading-tight'>{subitem.description}</p>
                             </div>
                           </div>

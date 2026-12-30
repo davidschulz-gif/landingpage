@@ -52,7 +52,7 @@ export function SolutionSection() {
                     {t('problem.title1')} <br /> {t('problem.title2')}
                   </h2>
 
-                  <div className='space-y-6 text-sm md:text-base text-neutral-500 dark:text-neutral-400'>
+                  <div className='space-y-6 text-sm md:text-base text-neutral-700 dark:text-neutral-400'>
                     <p className='font-medium text-neutral-800 dark:text-neutral-200'>{t('problem.subtitle')}</p>
                     <ul className='space-y-4 mt-6'>
                       {[t('problem.point1'), t('problem.point2'), t('problem.point3')].map((point, i) => (
@@ -60,11 +60,11 @@ export function SolutionSection() {
                           <div className='w-5 h-5 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center flex-shrink-0'>
                             <span className='text-[12px] text-black dark:text-white font-bold'>✕</span>
                           </div>
-                          <span style={{ fontFamily: 'Arial' }} className='font-normal text-neutral-600 dark:text-neutral-300'>{point}</span>
+                          <span style={{ fontFamily: 'Arial' }} className='font-normal text-neutral-700 dark:text-neutral-300'>{point}</span>
                         </li>
                       ))}
                     </ul>
-                    <p className='mt-8 pt-6 border-t text-xl border-neutral-100 dark:border-neutral-900'>
+                    <p className='mt-8 pt-6 border-t text-xl text-neutral-800 border-neutral-100 dark:border-neutral-900'>
                       {t('problem.conclusion')}
                     </p>
                   </div>
@@ -72,7 +72,7 @@ export function SolutionSection() {
 
                 <div className='relative  dark:bg-neutral-900/50 p-8 md:p-12  dark:border-neutral-800 rounded-2xl'>
                   {/* <CornerSquares /> */}
-                  <h3 className='text-xs font-bold uppercase tracking-[0.2em] mb-8 text-neutral-400'>{t('problem.meaningTitle')}</h3>
+                  <h3 className='text-xs font-bold uppercase tracking-[0.2em] mb-8 text-neutral-600'>{t('problem.meaningTitle')}</h3>
                   <div className='space-y-8'>
                     {[
                       { icon: Clock, title: t('problem.meaning1Title'), desc: t('problem.meaning1Desc') },
@@ -85,7 +85,7 @@ export function SolutionSection() {
                         </div>
                         <div>
                           <h4 className='subheading-primary mb-1'>{item.title}</h4>
-                          <p style={{ fontFamily: 'Arial' }} className='text-neutral-500 dark:text-neutral-400 text-md font-normal leading-relaxed'>{item.desc}</p>
+                          <p style={{ fontFamily: 'Arial' }} className='text-neutral-700 dark:text-neutral-400 text-md font-normal leading-relaxed'>{item.desc}</p>
                         </div>
                       </div>
                     ))}

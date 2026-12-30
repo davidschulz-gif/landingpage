@@ -1,7 +1,7 @@
 'use client'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ActionButton } from './action-button'
 import { BreathingAnimationText } from './breathing-animation-text'
 import { CornerSquares } from './common/corner-squares'
@@ -9,14 +9,53 @@ import { CornerSquares } from './common/corner-squares'
 export function ReviewsSection() {
   const t = useTranslations('Reviews')
   const containerRef = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
-  })
+  useEffect(() => {
+    if (isVisible) return
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '200px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [isVisible])
 
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50])
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0])
+  useEffect(() => {
+    if (!isVisible) return
+    const initResize = () => {
+      if (typeof (window as any).iFrameResize === 'function') {
+        ;(window as any).iFrameResize(
+          { log: false, checkOrigin: false },
+          '#testimonialto-b6f883ac-9b79-48ea-b5f2-20cadc234b2b'
+        )
+      }
+    }
+    if (typeof (window as any).iFrameResize === 'function') {
+      initResize()
+      return
+    }
+    const existing = document.querySelector('script[src="https://testimonial.to/js/iframeResizer.min.js"]') as HTMLScriptElement | null
+    if (existing) {
+      existing.addEventListener('load', initResize)
+      return () => existing.removeEventListener('load', initResize)
+    }
+    const script = document.createElement('script')
+    script.src = 'https://testimonial.to/js/iframeResizer.min.js'
+    script.async = true
+    script.onload = initResize
+    document.body.appendChild(script)
+  }, [isVisible])
 
   return (
     <section
@@ -88,26 +127,21 @@ export function ReviewsSection() {
           `}</style>
           <div className='relative w-full mx-auto bg-white border border-neutral-200 dark:border-neutral-800 rounded-2xl p-2 sm:p-4 shadow-sm'>
             <CornerSquares />
-            <div className='rounded-xl overflow-hidden'>
-              <script
-                type='text/javascript'
-                src='https://testimonial.to/js/iframeResizer.min.js'
-                async
-              />
-              <iframe
-                id='testimonialto-b6f883ac-9b79-48ea-b5f2-20cadc234b2b'
-                src='https://embed-v2.testimonial.to/w/yanus?id=b6f883ac-9b79-48ea-b5f2-20cadc234b2b&columns=3'
-                aria-label='Reviews'
-                width='100%'
-                height='600px'
-                className='overflow-hidden'
-              ></iframe>
-              <script
-                type='text/javascript'
-                dangerouslySetInnerHTML={{
-                  __html: `iFrameResize({log: false, checkOrigin: false}, '#testimonialto-b6f883ac-9b79-48ea-b5f2-20cadc234b2b');`,
-                }}
-              />
+            <div className='rounded-xl overflow-hidden min-h-[600px]'>
+              {isVisible ? (
+                <iframe
+                  id='testimonialto-b6f883ac-9b79-48ea-b5f2-20cadc234b2b'
+                  src='https://embed-v2.testimonial.to/w/yanus?id=b6f883ac-9b79-48ea-b5f2-20cadc234b2b&columns=3'
+                  title='Typus AI Customer Reviews'
+                  aria-label='Reviews'
+                  width='100%'
+                  height='600px'
+                  loading='lazy'
+                  className='overflow-hidden'
+                ></iframe>
+              ) : (
+                <div className='w-full h-[600px] bg-neutral-50 animate-pulse rounded-xl' />
+              )}
             </div>
           </div>
         </motion.div>

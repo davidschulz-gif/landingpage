@@ -113,11 +113,11 @@ export const FloatingCollage = () => {
           return (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0.9, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{
-                duration: 1.5,
-                delay: isDesktop ? img.desktop.delay : i * 0.1,
+                duration: 0.5,
+                delay: Math.min(isDesktop ? img.desktop.delay * 0.25 : i * 0.05, 0.15),
                 ease: [0.16, 1, 0.3, 1]
               }}
               style={style}
@@ -127,8 +127,9 @@ export const FloatingCollage = () => {
                 src={img.src}
                 alt={`Hero display ${i}`}
                 fill
+                priority={i < 2}
                 className="object-cover transition-all duration-700 hover:scale-110"
-                sizes="(max-width: 768px) 200px, (max-width: 1200px) 400px, 600px"
+                sizes="320px"
               />
             </motion.div>
           )

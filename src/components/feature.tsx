@@ -1,10 +1,63 @@
 'use client'
 
 import { useTranslations } from 'next-intl';
-import React from 'react';
+import Image from 'next/image';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { ExternalLink, Layers, Maximize, Play, Video, Zap } from 'lucide-react';
+
+const LazyFeatureVideo: React.FC<{ src: string; poster: string; label: string }> = ({ src, poster, label }) => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [shouldLoad, setShouldLoad] = useState(false);
+
+    useEffect(() => {
+        if (shouldLoad) return;
+        const el = containerRef.current;
+        if (!el || typeof IntersectionObserver === 'undefined') {
+            setShouldLoad(true);
+            return;
+        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0]?.isIntersecting) {
+                    setShouldLoad(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: '200px' }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [shouldLoad]);
+
+    return (
+        <div ref={containerRef} className="absolute inset-0 w-full h-full">
+            {shouldLoad ? (
+                <video
+                    src={src}
+                    poster={poster}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="none"
+                    aria-label={label}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+            ) : (
+                <Image
+                    src={poster}
+                    alt={label}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 66vw"
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+            )}
+        </div>
+    );
+};
 
 export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disableHeading = false }) => {
     const t = useTranslations('FeatureShowcase');
@@ -92,15 +145,10 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                         >
                             <div className="relative h-full min-h-[350px] overflow-hidden">
                                 {feature.videoSrc ? (
-                                    <video
+                                    <LazyFeatureVideo
                                         src={feature.videoSrc}
-                                        autoPlay
-                                        loop
-                                        muted
-                                        playsInline
-                                        preload="auto"
-                                        aria-label={feature.title}
-                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                                        poster="/videos/edit-regions-preview-poster.webp"
+                                        label={feature.title}
                                     />
                                 ) : feature.animatedVideo ? (
                                     <>
@@ -137,11 +185,13 @@ export const FeatureShowcase: React.FC<{ disableHeading?: boolean }> = ({ disabl
                                         />
                                     </>
                                 ) : (
-                                    <img
+                                    <Image
                                         src={feature.image || ''}
                                         alt={feature.title}
+                                        fill
                                         loading='lazy'
-                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                        sizes={feature.className?.includes('col-span-2') ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
+                                        className="object-cover transition-transform duration-1000 group-hover:scale-110"
                                     />
                                 )}
 

@@ -66,12 +66,9 @@ export function AppShowcaseSection({ locale: _locale }: AppShowcaseSectionProps)
     if (!el) return
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setIsInViewport(true)
-          observer.disconnect()
-        }
+        setIsInViewport(Boolean(entries[0]?.isIntersecting))
       },
-      { rootMargin: '300px' }
+      { rootMargin: '150px' }
     )
     observer.observe(el)
     return () => observer.disconnect()

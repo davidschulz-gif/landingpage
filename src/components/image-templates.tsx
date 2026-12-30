@@ -1,7 +1,8 @@
 'use client'
 import { apiUrl, MediaBucketUrl } from '@/lib/constants';
 import { useLocale, useTranslations } from 'next-intl';
-import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import React from 'react';
 import { CornerSquares } from './common/corner-squares';
 
 export const ImageTemplates: React.FC = () => {
@@ -157,10 +158,13 @@ export const ImageTemplates: React.FC = () => {
                             className={`group relative rounded-[32px] overflow-hidden border border-gray-100 bg-white transition-all duration-700 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] hover:-translate-y-1 ${spanClasses}`}
                         >
                             <CornerSquares size="w-1.5 h-1.5" />
-                            <img
+                            <Image
                                 src={template.thumbnail || ''}
                                 alt={template.title}
-                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                fill
+                                loading="lazy"
+                                sizes={index === 0 ? "(max-width: 768px) 100vw, 50vw" : index === 1 || index === 2 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-110"
                             />
                             {/* Glassmorphism Overlay */}
                             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">

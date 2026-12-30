@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Play, Instagram } from 'lucide-react'
 import { appUrl } from '@/lib/constants'
 import {
   Carousel,
@@ -59,6 +59,7 @@ const CATEGORY_ORDER: ReelCategory[] = [
 export function AcademyReelsSection() {
   const t = useTranslations('AcademyReels')
   const [activeCategory, setActiveCategory] = useState<ReelCategory>('all')
+  const [loadedReels, setLoadedReels] = useState<Record<string, boolean>>({})
 
   const visibleReels =
     activeCategory === 'all'
@@ -112,24 +113,49 @@ export function AcademyReelsSection() {
                 <CarouselItem key={reel.id} className='pl-4 basis-[236px]'>
                   <div className='space-y-2.5' style={{ width: CARD_WIDTH }}>
                     <div
-                      className='rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-white'
+                      className='rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-white relative'
                       style={{ width: CARD_WIDTH, height: CARD_HEIGHT }}
                     >
-                      <iframe
-                        src={`https://www.instagram.com/reel/${reel.id}/embed/`}
-                        title={title}
-                        className='border-0 block'
-                        style={{
-                          width: INSTAGRAM_EMBED_WIDTH,
-                          height: INSTAGRAM_EMBED_HEIGHT,
-                          transform: `scale(${CARD_SCALE})`,
-                          transformOrigin: 'top left',
-                        }}
-                        scrolling='no'
-                        allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
-                        allowFullScreen
-                        loading='lazy'
-                      />
+                      {loadedReels[reel.id] ? (
+                        <iframe
+                          src={`https://www.instagram.com/reel/${reel.id}/embed/`}
+                          title={title}
+                          className='border-0 block'
+                          style={{
+                            width: INSTAGRAM_EMBED_WIDTH,
+                            height: INSTAGRAM_EMBED_HEIGHT,
+                            transform: `scale(${CARD_SCALE})`,
+                            transformOrigin: 'top left',
+                          }}
+                          scrolling='no'
+                          allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
+                          allowFullScreen
+                          loading='lazy'
+                        />
+                      ) : (
+                        <button
+                          type='button'
+                          onClick={() => setLoadedReels(prev => ({ ...prev, [reel.id]: true }))}
+                          aria-label={title}
+                          className='w-full h-full relative flex flex-col items-center justify-between p-4 bg-gradient-to-b from-neutral-900 via-neutral-800 to-neutral-950 text-white cursor-pointer group/reel text-left'
+                        >
+                          <div className='w-full flex items-center justify-between'>
+                            <span className='inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/80'>
+                              <Instagram className='w-3.5 h-3.5' />
+                              @typus.ai
+                            </span>
+                            <span className='text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-white/90'>
+                              Reel
+                            </span>
+                          </div>
+                          <div className='w-12 h-12 rounded-full bg-white/90 text-black flex items-center justify-center transition-transform duration-300 group-hover/reel:scale-110'>
+                            <Play className='w-5 h-5 ml-0.5 fill-current' />
+                          </div>
+                          <p className='w-full text-xs font-medium text-white/90 line-clamp-3 leading-snug'>
+                            {title}
+                          </p>
+                        </button>
+                      )}
                     </div>
                     <div className='px-0.5 space-y-1'>
                       <span className='inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-neutral-300 text-neutral-600 bg-white'>

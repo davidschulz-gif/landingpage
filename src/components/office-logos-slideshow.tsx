@@ -1,6 +1,7 @@
 'use client'
 
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
 
 interface OfficeLogo {
   src: string
@@ -17,7 +18,7 @@ const OFFICE_LOGOS: OfficeLogo[] = [
   { src: '/logo/offices/kraft.png', alt: 'KRAFT:WERK', className: 'h-7 sm:h-8' },
   { src: '/logo/offices/gaeher.png', alt: 'gäher architektur', className: 'h-10 sm:h-12' },
   { src: '/logo/offices/lohse.png', alt: 'Lohse Architekten', className: 'h-8 sm:h-9' },
-  { src: '/logo/offices/KLAIBER%20OETTLE%20Architektenlogo.png', alt: 'Klaiber + Oettle Architekten Ingenieure', className: 'h-10 sm:h-12' },
+  { src: '/logo/offices/KLAIBER OETTLE Architektenlogo.png', alt: 'Klaiber + Oettle Architekten Ingenieure', className: 'h-10 sm:h-12' },
   { src: '/logo/offices/mp.png', alt: 'm+p meier+partner architekten', className: 'h-12 sm:h-14' },
   { src: '/logo/offices/schober.png', alt: 'Eidenhardt + Schober Architektur PartGmbB', className: 'h-12 sm:h-14' },
   { src: '/logo/offices/sra.png', alt: 'SRA Schiffers Roelofs Architekten', className: 'h-9 sm:h-11' },
@@ -59,10 +60,13 @@ export function OfficeLogosSlideshow({ className = '' }: { className?: string })
               key={`${logo.alt}-${idx}`}
               className='flex items-center justify-center shrink-0 px-1'
             >
-              <img
+              <Image
                 src={logo.src}
                 alt={logo.alt}
+                width={230}
+                height={64}
                 loading='lazy'
+                sizes='230px'
                 className={`${logo.className || 'h-10 sm:h-12'} w-auto max-w-[230px] object-contain mix-blend-multiply opacity-85 hover:opacity-100 transition-opacity duration-200`}
               />
             </div>

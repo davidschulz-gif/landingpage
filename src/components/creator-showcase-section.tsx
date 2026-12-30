@@ -116,8 +116,12 @@ export function CreatorShowcaseSection({
                                             <CardContent className='p-0 relative'>
                                                 <div className='aspect-[9/16] relative overflow-hidden'>
                                                     <img
-                                                        src={video.src}
+                                                        src={`${video.src}&w=400&output=webp&q=75`}
                                                         alt={`Creator Video ${video.id}`}
+                                                        loading='lazy'
+                                                        decoding='async'
+                                                        width={260}
+                                                        height={462}
                                                         className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100'
                                                     />
 

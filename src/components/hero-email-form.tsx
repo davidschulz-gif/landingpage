@@ -93,9 +93,7 @@ export default function HeroEmailForm({ showFeatures = true, onSuccess }: HeroEm
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+    <div
       className={`w-full max-w-5xl mx-auto ${showFeatures ? 'mt-4 px-4' : 'mt-2 px-0'}`}
     >
       <div className='w-full max-w-md mx-auto'>
@@ -199,6 +197,6 @@ export default function HeroEmailForm({ showFeatures = true, onSuccess }: HeroEm
           ))}
         </div>
       )}
-    </motion.div>
+    </div>
   )
 }

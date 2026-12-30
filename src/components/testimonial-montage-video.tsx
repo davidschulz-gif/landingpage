@@ -30,6 +30,7 @@ export const TESTIMONIAL_PLAYLIST: TestimonialVideoItem[] = [
     badgeDe: 'Hauptvideo',
     badgeEn: 'Main Video',
     url: TESTIMONIAL_MONTAGE_URL,
+    thumbnail: '/testimonials/montage-poster.webp',
   },
   {
     id: 'gaeher',
@@ -39,7 +40,7 @@ export const TESTIMONIAL_PLAYLIST: TestimonialVideoItem[] = [
     badgeDe: 'Interview',
     badgeEn: 'Interview',
     url: 'https://typus-ai.s3.eu-central-1.amazonaws.com/landingpage/public/video/testimonials/g%C3%A4her.mp4',
-    thumbnail: '/testimonials/gaeher.png',
+    thumbnail: '/testimonials/gaeher.webp',
   },
   {
     id: 'lohse',
@@ -49,7 +50,7 @@ export const TESTIMONIAL_PLAYLIST: TestimonialVideoItem[] = [
     badgeDe: 'Interview',
     badgeEn: 'Interview',
     url: 'https://typus-ai.s3.eu-central-1.amazonaws.com/landingpage/public/video/testimonials/lohse.mp4',
-    thumbnail: '/testimonials/lohse.png',
+    thumbnail: '/testimonials/lohse.webp',
   },
   {
     id: 'unnewehr',
@@ -59,7 +60,7 @@ export const TESTIMONIAL_PLAYLIST: TestimonialVideoItem[] = [
     badgeDe: 'Interview',
     badgeEn: 'Interview',
     url: 'https://typus-ai.s3.eu-central-1.amazonaws.com/landingpage/public/video/testimonials/unnewehr.mp4',
-    thumbnail: '/testimonials/unnewehr.png',
+    thumbnail: '/testimonials/unnewehr.webp',
   },
   {
     id: 'klaiber',
@@ -69,7 +70,7 @@ export const TESTIMONIAL_PLAYLIST: TestimonialVideoItem[] = [
     badgeDe: 'Interview',
     badgeEn: 'Interview',
     url: 'https://typus-ai.s3.eu-central-1.amazonaws.com/landingpage/public/video/testimonials/Klaiber.mp4',
-    thumbnail: '/testimonials/klaiber.png',
+    thumbnail: '/testimonials/klaiber.webp',
   },
 ]
 
@@ -105,7 +106,8 @@ export function TestimonialMontageVideo({
   const mainContainerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const sliderRef = useRef<HTMLDivElement>(null)
-  const [isMuted, setIsMuted] = useState(true)
+  const [isMuted, setIsMuted] = useState(false)
+  const [isPlayerActive, setIsPlayerActive] = useState(false)
   const [activeVideoId, setActiveVideoId] = useState<string>('montage')
   const [selectedTab, setSelectedTab] = useState(0)
 
@@ -135,6 +137,7 @@ export function TestimonialMontageVideo({
 
   const handleSelectVideo = (item: TestimonialVideoItem) => {
     setActiveVideoId(item.id)
+    setIsPlayerActive(true)
     if (videoRef.current) {
       videoRef.current.src = item.url
       videoRef.current.load()
@@ -157,13 +160,13 @@ export function TestimonialMontageVideo({
 
   // Reload and play when activeVideoUrl changes (via tabs or external prop)
   useEffect(() => {
-    if (videoRef.current && (tabs || videoUrl)) {
+    if (isPlayerActive && videoRef.current && (tabs || videoUrl)) {
       videoRef.current.load()
       if (autoPlay) {
         videoRef.current.play().catch(() => {})
       }
     }
-  }, [activeVideoUrl, autoPlay, tabs, videoUrl])
+  }, [activeVideoUrl, autoPlay, tabs, videoUrl, isPlayerActive])
 
   return (
     <div ref={mainContainerRef} className={cn('w-full flex flex-col items-center', className)}>
@@ -182,12 +185,12 @@ export function TestimonialMontageVideo({
             </div>
           )}
           {title && (
-            <h3
+            <h2
               className="text-lg sm:text-xl md:text-2xl font-normal text-neutral-900 dark:text-white leading-tight"
               style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
             >
               {title}
-            </h3>
+            </h2>
           )}
           {subtitle && (
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
@@ -226,51 +229,76 @@ export function TestimonialMontageVideo({
         <CornerSquares />
 
         <div className="relative aspect-video w-full bg-black">
-          <video
-            ref={videoRef}
-            src={activeVideoUrl}
-            poster={currentItem.thumbnail}
-            autoPlay={autoPlay}
-            loop
-            muted={isMuted}
-            playsInline
-            controls
-            preload="metadata"
-            onVolumeChange={handleVolumeChange}
-            className="w-full h-full object-cover rounded-2xl md:rounded-3xl"
-          />
+          {isPlayerActive ? (
+            <>
+              <video
+                ref={videoRef}
+                src={activeVideoUrl}
+                poster={currentItem.thumbnail}
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                controls
+                preload="metadata"
+                onVolumeChange={handleVolumeChange}
+                className="w-full h-full object-cover rounded-2xl md:rounded-3xl"
+              />
 
-          {/* Floating Sound Toggle Pill */}
-          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 pointer-events-auto">
+              {/* Floating Sound Toggle Pill */}
+              <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 pointer-events-auto">
+                <button
+                  onClick={toggleMute}
+                  type="button"
+                  className={cn(
+                    'flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full backdrop-blur-md transition-all duration-300 shadow-lg text-xs font-semibold uppercase tracking-wider cursor-pointer border',
+                    isMuted
+                      ? 'bg-black/80 hover:bg-black text-white border-white/20 animate-pulse'
+                      : 'bg-white/90 hover:bg-white text-black border-black/10'
+                  )}
+                  style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
+                  aria-label={isMuted ? t('unmuteVideo') : t('muteVideo')}
+                >
+                  {isMuted ? (
+                    <>
+                      <VolumeX className="w-4 h-4 text-red-400" />
+                      <span className="inline">
+                        {t('soundOn')}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="w-4 h-4 text-emerald-500" />
+                      <span className="inline">
+                        {t('mute')}
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </>
+          ) : (
             <button
-              onClick={toggleMute}
               type="button"
-              className={cn(
-                'flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full backdrop-blur-md transition-all duration-300 shadow-lg text-xs font-semibold uppercase tracking-wider cursor-pointer border',
-                isMuted
-                  ? 'bg-black/80 hover:bg-black text-white border-white/20 animate-pulse'
-                  : 'bg-white/90 hover:bg-white text-black border-black/10'
-              )}
-              style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
-              aria-label={isMuted ? t('unmuteVideo') : t('muteVideo')}
+              onClick={() => setIsPlayerActive(true)}
+              aria-label={title || currentItem.name}
+              className="relative w-full h-full block cursor-pointer group/poster text-left"
             >
-              {isMuted ? (
-                <>
-                  <VolumeX className="w-4 h-4 text-red-400" />
-                  <span className="inline">
-                    {t('soundOn')}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Volume2 className="w-4 h-4 text-emerald-500" />
-                  <span className="inline">
-                    {t('mute')}
-                  </span>
-                </>
-              )}
+              <Image
+                src={currentItem.thumbnail || '/testimonials/montage-poster.webp'}
+                alt={title || currentItem.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover transition-transform duration-500 group-hover/poster:scale-[1.02]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 text-black flex items-center justify-center transition-transform duration-300 group-hover/poster:scale-110">
+                  <Play className="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" />
+                </span>
+              </div>
             </button>
-          </div>
+          )}
         </div>
       </div>
 
@@ -384,7 +412,7 @@ export function TestimonialMontageVideo({
                   {/* Card Details */}
                   <div className="p-3 sm:p-3.5 flex flex-col justify-between flex-1">
                     <div>
-                      <h4
+                      <h3
                         className={cn(
                           'text-xs sm:text-sm font-semibold truncate',
                           isActive ? 'text-black dark:text-white' : 'text-neutral-800 dark:text-neutral-200'
@@ -392,7 +420,7 @@ export function TestimonialMontageVideo({
                         style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
                       >
                         {item.name}
-                      </h4>
+                      </h3>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">
                         {t(`playlist.${item.id}.role`)}
                       </p>

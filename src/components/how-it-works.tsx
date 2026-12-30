@@ -1,15 +1,33 @@
 'use client';
 import { Clock, FileText, Image as ImageIcon, Sparkles, Type, Upload, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import React, { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 
 import { CornerSquares } from '@/components/common/corner-squares';
 
 const PromptTypewriter: React.FC<{ text: string }> = ({ text }) => {
-    const [typedText, setTypedText] = useState('');
+    const [typedText, setTypedText] = useState(text);
+    const [isVisible, setIsVisible] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
+        const el = ref.current;
+        if (!el || typeof IntersectionObserver === 'undefined') {
+            setIsVisible(true);
+            return;
+        }
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsVisible(entry.isIntersecting),
+            { rootMargin: '100px' }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
+        if (!isVisible) return;
         let index = 0;
         let timeout: NodeJS.Timeout;
 
@@ -29,10 +47,10 @@ const PromptTypewriter: React.FC<{ text: string }> = ({ text }) => {
         type();
 
         return () => clearTimeout(timeout);
-    }, [text]);
+    }, [text, isVisible]);
 
     return (
-        <div className="bg-[#F7F7F7] rounded-xl p-4 min-h-[100px] text-sm text-gray-600 font-mono leading-relaxed">
+        <div ref={ref} className="bg-[#F7F7F7] rounded-xl p-4 min-h-[100px] text-sm text-gray-600 font-mono leading-relaxed">
             {typedText}
             <span className="inline-block w-1.5 h-4 bg-black ml-1 animate-pulse" />
         </div>
@@ -96,10 +114,13 @@ const HowItWorksWithoutOptimization: React.FC = () => {
                         <div className="relative z-10 bg-white rounded-3xl p-3 sm:p-4 shadow-xl border border-neutral-200 dark:border-neutral-800 group">
                             {/* <CornerSquares /> */}
                             <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
-                                <img
+                                <Image
                                     src={'https://prai-vision.s3.eu-central-1.amazonaws.com/templates/modern-coastal-green-facade.jpg'}
                                     alt="How it works visualization"
-                                    className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
+                                    fill
+                                    loading="lazy"
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-cover transition-transform duration-[2000ms] group-hover:scale-110"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-transparent opacity-60" />
 

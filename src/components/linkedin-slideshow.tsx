@@ -26,7 +26,7 @@ function LazyLinkedInCard({
   embeddedPostTitle: string
   fallbackLabel: string
 }) {
-  const [isIntersecting, setIsIntersecting] = useState(idx < 2)
+  const [isIntersecting, setIsIntersecting] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -43,7 +43,7 @@ function LazyLinkedInCard({
           observer.disconnect()
         }
       },
-      { rootMargin: '300px' }
+      { rootMargin: '150px' }
     )
     observer.observe(el)
     return () => observer.disconnect()

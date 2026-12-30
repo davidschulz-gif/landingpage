@@ -6,7 +6,7 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-} from 'motion/react'
+} from 'framer-motion'
 
 import { Link } from '@/i18n/navigation'
 import React, { useRef, useState } from 'react'
