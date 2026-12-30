@@ -102,7 +102,7 @@ export default function Home({
       />
 
       {/* Main Content - Always Rendered */}
-      <div className='relative w-full bg-[#FFFFFF]' style={{ backgroundColor: '#FFFFFF' }}>
+      <div className='relative w-full overflow-x-clip bg-[#FFFFFF]' style={{ backgroundColor: '#FFFFFF' }}>
         {/* Navbar */}
         <NavbarDemo />
 

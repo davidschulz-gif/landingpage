@@ -147,18 +147,18 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className='antialiased max-md:overflow-x-hidden'
+      className='antialiased overflow-x-clip'
       suppressHydrationWarning
     >
       <head>
         <link rel='dns-prefetch' href='https://app.typus.ai' />
-        <link rel='dns-prefetch' href='https://typus-ai.s3.eu-central-1.amazonaws.com' />
-        <link rel='dns-prefetch' href='https://prai-vision.s3.eu-central-1.amazonaws.com' />
+        <link rel='preconnect' href='https://prai-vision.s3.eu-central-1.amazonaws.com' crossOrigin='anonymous' />
+        <link rel='preconnect' href='https://typus-ai.s3.eu-central-1.amazonaws.com' crossOrigin='anonymous' />
         <meta name='theme-color' content='#ff3636' />
         <meta name='msapplication-TileColor' content='#ff3636' />
       </head>
       <body
-        className='bg-[#FFFFFF] text-gray-900 transition-colors duration-300 max-md:overflow-x-hidden'
+        className='bg-[#FFFFFF] text-gray-900 transition-colors duration-300 overflow-x-clip'
         /* suppressHydrationWarning is needed because browser extensions (like ColorZilla) 
            inject attributes that cause Next.js hydration mismatches. */
         suppressHydrationWarning

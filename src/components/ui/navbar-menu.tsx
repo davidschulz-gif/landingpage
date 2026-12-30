@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import React, { useEffect, useRef } from 'react'
 import { Link } from '@/i18n/navigation'
 
@@ -68,12 +67,11 @@ export const MenuItem = ({
   }, [])
 
   const content = (
-    <motion.p
-      transition={{ duration: 0.3 }}
+    <p
       className='cursor-pointer text-sm font-medium text-zinc-600 transition duration-200 hover:text-zinc-800 dark:text-white whitespace-nowrap shrink-0'
     >
       {item}
-    </motion.p>
+    </p>
   )
 
   return (
@@ -90,27 +88,23 @@ export const MenuItem = ({
         content
       )}
       {children && active !== null && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-        >
+        <div className='transition-all duration-200'>
           {active === item && (
             <div
               className='absolute top-[calc(100%_+_1.2rem)] left-1/2 transform -translate-x-1/2 pt-4'
               onMouseEnter={handleTooltipMouseEnter}
               onMouseLeave={handleTooltipMouseLeave}
             >
-              <motion.div
-                layoutId='active'
-                className='bg-white dark:bg-black backdrop-blur-sm  overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl'
+              <div
+                className='bg-white dark:bg-black backdrop-blur-sm overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl'
               >
-                <motion.div layout className='w-max h-full p-4'>
+                <div className='w-max h-full p-4'>
                   {children}
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             </div>
           )}
-        </motion.div>
+        </div>
       )}
     </div>
   )

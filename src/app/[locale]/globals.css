@@ -710,3 +710,16 @@ a[class*="bg-black"] svg {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+@keyframes cta-pulse {
+  0%, 57%, 100% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.015);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-pulse 7s ease-in-out infinite;
+}

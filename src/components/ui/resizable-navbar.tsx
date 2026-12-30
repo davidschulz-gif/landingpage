@@ -1,7 +1,6 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { IconMenu2, IconX } from '@tabler/icons-react'
-import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
 
 import React, { useEffect, useRef, useState } from 'react'
 
@@ -46,20 +45,16 @@ interface MobileNavMenuProps {
 
 export const Navbar = ({ children, className, isScrolled }: NavbarProps) => {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollY } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
   const [visible, setVisible] = useState<boolean>(false)
 
-  useMotionValueEvent(scrollY, 'change', latest => {
-    if (latest > 50) {
-      // Reduced from 100
-      setVisible(true)
-    } else {
-      setVisible(false)
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 50)
     }
-  })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (typeof isScrolled === 'boolean') {
@@ -106,7 +101,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
   const [hovered, setHovered] = useState<number | null>(null)
 
   return (
-    <motion.div
+    <div
       onMouseLeave={() => setHovered(null)}
       className={cn(
         'absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium text-zinc-600 transition duration-200 hover:text-zinc-800 lg:flex lg:space-x-2',
@@ -122,16 +117,14 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
         >
           {hovered === idx && (
-            <motion.div
-              layoutId='hovered'
-              className='absolute inset-0 h-full w-full  bg-gray-100 dark:bg-neutral-800'
-              transition={{ duration: 0.2 }} // Added transition
+            <div
+              className='absolute inset-0 h-full w-full bg-gray-100 dark:bg-neutral-800 transition-opacity duration-200'
             />
           )}
           <span className='relative z-20'>{item.name}</span>
         </a>
       ))}
-    </motion.div>
+    </div>
   )
 }
 

@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic'
 import React, { useEffect, useRef, useState } from 'react'
-import Reveal from '@/components/common/Reveal'
+
+const Reveal = dynamic(() => import('@/components/common/Reveal'), { ssr: false })
 
 const LinkedinSlideshow = dynamic(
   () => import('@/components/linkedin-slideshow').then(mod => mod.LinkedinSlideshow),

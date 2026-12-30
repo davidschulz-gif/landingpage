@@ -1,15 +1,8 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { IconMenu2, IconX } from '@tabler/icons-react'
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from 'framer-motion'
-
 import { Link } from '@/i18n/navigation'
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 interface NavbarProps {
   children: React.ReactNode
@@ -56,32 +49,26 @@ export const Navbar = ({
   setDoNotShowMegaMenu,
 }: NavbarProps) => {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollY } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
   const [visible, setVisible] = useState<boolean>(false)
 
-  useMotionValueEvent(scrollY, 'change', latest => {
-    if (latest > 100) {
+  useEffect(() => {
+    const onScroll = () => {
+      const scrolled = window.scrollY > 100
+      setVisible(scrolled)
       if (setDoNotShowMegaMenu) {
-        setDoNotShowMegaMenu(true)
+        setDoNotShowMegaMenu(scrolled)
       }
-      setVisible(true)
-    } else {
-      if (setDoNotShowMegaMenu) {
-        setDoNotShowMegaMenu(false)
-      }
-      setVisible(false)
     }
-  })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [setDoNotShowMegaMenu])
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      // IMPORTANT: Change this to class of `fixed` if you want the navbar to be fixed
       className={cn(
-        'sticky inset-x-0 top-2 z-[1000] w-full px-4',
+        'sticky inset-x-0 top-2 z-[1000] w-full px-4 transition-all duration-300',
         {
           '-top-4': !visible,
         },
@@ -91,64 +78,28 @@ export const Navbar = ({
       {React.Children.map(children, child =>
         React.isValidElement(child) ? React.cloneElement(child) : child
       )}
-    </motion.div>
+    </div>
   )
 }
 
 export const NavBody = ({ children, className, visible }: NavBodyProps) => {
   return (
-    <motion.div
-      animate={{
+    <div
+      style={{
         backdropFilter: visible
           ? 'blur(20px) saturate(180%)'
           : 'blur(12px) saturate(180%)',
-        boxShadow: 'none',
-        width: visible ? '98%' : '100%',
-        y: visible ? 20 : 0,
-        borderRadius: '9999px',
-        borderWidth: '0px',
-        borderColor: 'transparent',
-        height: 'auto',
-      }}
-      transition={{
-        backdropFilter: {
-          duration: 0.4,
-          ease: [0.16, 1, 0.3, 1],
-        },
-        boxShadow: {
-          duration: 0.4,
-          ease: [0.16, 1, 0.3, 1],
-        },
-        width: {
-          duration: 0.4,
-          ease: [0.16, 1, 0.3, 1],
-        },
-        y: {
-          duration: 0.4,
-          ease: [0.16, 1, 0.3, 1],
-        },
-        borderRadius: {
-          duration: 0.4,
-          ease: [0.16, 1, 0.3, 1],
-        },
-        height: {
-          duration: 0.4,
-          ease: [0.16, 1, 0.3, 1],
-        },
-      }}
-      layout
-      style={{
-        minWidth: '800px',
+        transform: visible ? 'translateY(20px)' : 'translateY(0px)',
       }}
       className={cn(
-        'relative z-[60] mx-auto hidden w-full max-w-[98%] 2xl:max-w-[1700px] flex-row items-center justify-between bg-white/70 dark:bg-neutral-950/70 lg:flex rounded-full ',
-        'transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]',
-        'border-none px-6 xl:px-8 py-2.5',
+        'relative z-[60] mx-auto hidden w-full max-w-[98%] 2xl:max-w-[1700px] flex-row items-center justify-between bg-white/70 dark:bg-neutral-950/70 lg:flex rounded-full',
+        'transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
+        'border-none px-4 xl:px-8 py-2.5',
         className
       )}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -156,7 +107,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
   const [hovered, setHovered] = useState<number | null>(null)
 
   return (
-    <motion.div
+    <div
       onMouseLeave={() => setHovered(null)}
       className={cn(
         ' hidden flex-1 space-x-1 xl:space-x-2 text-sm font-medium text-zinc-600 transition duration-200 hover:text-zinc-800 lg:flex whitespace-nowrap shrink-0',
@@ -172,45 +123,32 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
         >
           {hovered === idx && (
-            <motion.div
-              layoutId='hovered'
-              className='absolute inset-0 h-full w-full  bg-gray-100 dark:bg-neutral-800'
+            <div
+              className='absolute inset-0 h-full w-full bg-gray-100 dark:bg-neutral-800 transition-opacity duration-200'
             />
           )}
           <span className='relative z-20 uppercase whitespace-nowrap'>{item.name}</span>
         </Link>
       ))}
-    </motion.div>
+    </div>
   )
 }
 
 export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
   return (
-    <motion.div
-      animate={{
+    <div
+      style={{
         backdropFilter: visible ? 'blur(10px)' : 'none',
-        boxShadow: visible
-          ? '0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05)'
-          : 'none',
-        width: visible ? '90%' : '100%',
-        paddingRight: visible ? '12px' : '0px',
-        paddingLeft: visible ? '12px' : '0px',
-        borderRadius: '1.5rem',
-        y: visible ? 20 : 0,
-      }}
-      transition={{
-        type: 'spring',
-        stiffness: 200,
-        damping: 50,
+        transform: visible ? 'translateY(20px)' : 'translateY(0px)',
       }}
       className={cn(
-        'relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-transparent px-0 py-2 lg:hidden',
-        visible && 'bg-white/80 dark:bg-neutral-950/80',
+        'relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-transparent px-0 py-2 rounded-3xl transition-all duration-300 lg:hidden',
+        visible && 'w-[90%] px-3 bg-white/80 dark:bg-neutral-950/80',
         className
       )}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -236,23 +174,16 @@ export const MobileNavMenu = ({
   isOpen,
   onClose,
 }: MobileNavMenuProps) => {
+  if (!isOpen) return null
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className={cn(
-            'absolute right-0 top-16 z-50 flex w-full max-w-sm flex-col items-start justify-start gap-4  bg-white px-4 py-8 shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset] dark:bg-neutral-950',
-            className
-          )}
-        >
-          {children}
-        </motion.div>
+    <div
+      className={cn(
+        'absolute right-0 top-16 z-50 flex w-full max-w-sm flex-col items-start justify-start gap-4 bg-white px-4 py-8 shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset] dark:bg-neutral-950 transition-all duration-200',
+        className
       )}
-    </AnimatePresence>
+    >
+      {children}
+    </div>
   )
 }
 
