@@ -906,6 +906,7 @@ export function ManyChatPricingSection({
       const cycleUpper = String(selectedPlanForModal.billingCycle || '').toUpperCase();
       const planOffersTrial =
         !selectedPlanForModal.isEducational &&
+        !selectedPlanForModal.eligiblePromoCode &&
         cycleUpper !== 'MONTHLY' &&
         !selectedPlanForModal.isFloorPlan &&
         !selectedPlanForModal.is3D;
@@ -2373,6 +2374,10 @@ const threeDStaticData: Record<string, { description: string; features: string[]
 
           {/* Promo Code Input on Page */}
           <div className='w-full max-w-md mx-auto mt-8 mb-10'>
+            <div className='mb-3 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-left text-xs sm:text-sm font-medium text-amber-900 shadow-xs'>
+              <IconAlertCircle className='h-4 w-4 shrink-0 mt-0.5 text-amber-600' />
+              <span>{tModal('promoSkipsTrialNotice')}</span>
+            </div>
             <div className='flex flex-col sm:flex-row gap-2 min-h-[50px]'>
               <input
                 id='prof-promo-code-input'
@@ -3163,7 +3168,7 @@ function PricingCard({
   const activeCycle = plan.billingCycle || (isYearly ? 'yearly' : 'monthly');
   const isEducationalCard = !isProfessional || Boolean(plan.fetchedData?.isEducational);
   const isMonthlyCycle = String(activeCycle).toLowerCase() === 'monthly';
-  const hasTrial = !isEducationalCard && !isMonthlyCycle && plan.planType !== 'TEST' && plan.id !== 'enterprise';
+  const hasTrial = !isEligibleForPromo && !isEducationalCard && !isMonthlyCycle && plan.planType !== 'TEST' && plan.id !== 'enterprise';
 
   if (plan.id === 'test' && plan.billingCycle === 'yearly') {
     return null

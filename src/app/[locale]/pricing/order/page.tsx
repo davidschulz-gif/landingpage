@@ -97,7 +97,7 @@ function OrderContent() {
   const [trialAlreadyUsed, setTrialAlreadyUsed] = useState(false)
   const [showTrialUsedPopup, setShowTrialUsedPopup] = useState(false)
   const [pendingTrialConfirm, setPendingTrialConfirm] = useState<{ onboardingData: any; email?: string } | null>(null)
-  const isEligibleForTrial = !isEducationalParam && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam && !trialAlreadyUsed
+  const isEligibleForTrial = !isEducationalParam && !promoDiscount && !promoCode?.trim() && billingParam.toLowerCase() !== 'monthly' && !isFloorPlanParam && !isThreeDParam && !trialAlreadyUsed
 
   useEffect(() => {
     fetchPlans()
@@ -148,7 +148,7 @@ function OrderContent() {
           }
           
           setShowOnboarding(false)
-          const tokenOffersTrial = !tokenIsEdu && tokenBilling.toLowerCase() !== 'monthly' && !tokenIsFP && !isThreeDParam
+          const tokenOffersTrial = !tokenIsEdu && !resData.promoCode && !promoCode?.trim() && tokenBilling.toLowerCase() !== 'monthly' && !tokenIsFP && !isThreeDParam
           if (resData.hasUsedTrial && tokenOffersTrial) {
             setTrialAlreadyUsed(true)
             setPendingTrialConfirm({ onboardingData: resData.data || {}, email: resData.email })
