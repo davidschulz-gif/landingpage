@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import FormPhoneInput from './form/FormPhoneInput'
 import { apiUrl } from '@/lib/constants'
+import { generateEventId, pushGenerateLead } from '@/lib/gtmTracking'
 
 interface BookingDemoClassFormProps {
   className?: string
@@ -122,6 +123,8 @@ export default function BookingDemoClassForm({ className, showTitle = true }: Bo
       ? (formData.phoneNumber.startsWith('+') ? formData.phoneNumber : `+${formData.phoneNumber}`)
       : ''
 
+    const leadEventId = generateEventId('lead')
+
     try {
       const response = await fetch(
         `${apiUrl}/api/hubspot`,
@@ -138,7 +141,9 @@ export default function BookingDemoClassForm({ className, showTitle = true }: Bo
             email: formData.email,
             ...(formData.companyName && { company: formData.companyName }),
             ...(formData.phoneNumber && { phone: formattedPhoneNumber }),
-            marketingConsent: formData.newsletter
+            marketingConsent: formData.newsletter,
+            eventId: leadEventId,
+            formName: 'book_demo_call',
           }),
           signal: controller.signal,
         }
@@ -161,17 +166,16 @@ export default function BookingDemoClassForm({ className, showTitle = true }: Bo
       setSuccessMessage(t('success'))
       setIsSubmitted(true)
 
-      // GTM: fire generate_lead conversion event (picked up by Google Ads & Meta tags in GTM)
-      if (typeof window !== 'undefined' && (window as any).dataLayer) {
-        (window as any).dataLayer.push({
-          event: 'generate_lead',
-          form_name: 'book_demo_call',
-          lead_email: formData.email,
-          lead_name: `${formData.firstName} ${formData.lastName}`.trim(),
-          lead_company: formData.companyName,
-          lead_phone: formattedPhoneNumber,
-        })
-      }
+      // GTM: fire generate_lead conversion event with matching event_id (no value/currency)
+      pushGenerateLead({
+        eventId: leadEventId,
+        formName: 'book_demo_call',
+        email: formData.email,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        company: formData.companyName,
+        phone: formattedPhoneNumber,
+      })
       setFormData({
         firstName: '',
         lastName: '',

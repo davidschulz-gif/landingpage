@@ -7,25 +7,13 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { appUrl, apiUrl, landingPageUrl } from '@/lib/constants'
+import {
+  normalizeCurrency,
+  fromStripeMinorUnits,
+  hasTrackedEvent,
+  markTrackedEvent,
+} from '@/lib/gtmTracking'
 import Script from 'next/script'
-
-const ZERO_DECIMAL_CURRENCIES = new Set([
-  'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA',
-  'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF',
-]);
-
-function normalizeCurrency(currency?: string | null): string | null {
-  if (!currency || typeof currency !== 'string') return null;
-  const upper = currency.trim().toUpperCase();
-  return /^[A-Z]{3}$/.test(upper) ? upper : null;
-}
-
-function fromStripeMinorUnits(minorAmount: number, currency?: string | null): number {
-  if (!Number.isFinite(minorAmount)) return 0;
-  const norm = normalizeCurrency(currency);
-  if (norm && ZERO_DECIMAL_CURRENCIES.has(norm)) return Math.round(minorAmount);
-  return Number((minorAmount / 100).toFixed(2));
-}
 
 function ThankYouContent() {
   const t = useTranslations('ThankYou')
@@ -75,6 +63,9 @@ function ThankYouContent() {
           is_trial: isTrial,
           id: sessionId,
           transaction_id: transactionId,
+          subscription_id: s?.subscription_id || null,
+          purchase_event_id: s?.purchase_event_id || `purchase_${transactionId}`,
+          subscribe_event_id: s?.subscribe_event_id || (s?.subscription_id ? `subscribe_${s.subscription_id}` : null),
           amount: paidAmount,
           conversion_amount: conversionAmount,
           paid_amount: paidAmount,
@@ -113,28 +104,25 @@ function ThankYouContent() {
 
       const executePush = () => {
         if (hasPushedPurchaseRef.current) return;
+        hasPushedPurchaseRef.current = true;
 
-        const payload = {
-          event: 'purchase',
-          value: data?.conversion_amount,
-          currency: normalizedCurrency,
-          user_data: {
-            first_name: data?.onboardingData?.firstName,
-            last_name: data?.onboardingData?.lastName,
-            email: data?.email,
-            phone: data?.onboardingData?.phone,
-            city: data?.onboardingData?.city,
-            country: data?.onboardingData?.country,
-            postal_code: data?.onboardingData?.postalCode
-          },
-          ecommerce: {
-            transaction_id: data?.transaction_id || data?.id,
-            transactionValue: data?.conversion_amount,
-            value: data?.conversion_amount,
-            currency: normalizedCurrency,
-            items: [data?.item]
-          },
-          // Attribution Data
+        const transactionId = data?.transaction_id || data?.id;
+        const subscriptionId = data?.subscription_id || null;
+        const purchaseEventId = data?.purchase_event_id || `purchase_${transactionId}`;
+        const subscribeEventId = data?.subscribe_event_id || (subscriptionId ? `subscribe_${subscriptionId}` : null);
+        const conversionAmount = Number(data?.conversion_amount);
+
+        const sharedUserData = {
+          first_name: data?.onboardingData?.firstName,
+          last_name: data?.onboardingData?.lastName,
+          email: data?.email,
+          phone: data?.onboardingData?.phone,
+          city: data?.onboardingData?.city,
+          country: data?.onboardingData?.country,
+          postal_code: data?.onboardingData?.postalCode
+        };
+
+        const sharedAttribution = {
           ...data?.metadata?.gclid && { gclid: data?.metadata?.gclid },
           ...data?.metadata?.utm_source && { utm_source: data?.metadata?.utm_source },
           ...data?.metadata?.utm_medium && { utm_medium: data?.metadata?.utm_medium },
@@ -147,14 +135,62 @@ function ThankYouContent() {
           ...data?.metadata?.bi && { bi: data?.metadata?.bi }
         };
 
-        console.log("GTM PAYLOAD", payload);
+        if (typeof window === 'undefined') return;
+        (window as any).dataLayer = (window as any).dataLayer || [];
 
-        if (typeof window !== 'undefined' && (window as any).dataLayer) {
-          hasPushedPurchaseRef.current = true;
-          (window as any).dataLayer.push(payload);
-          console.log('✅ GTM Purchase Event Pushed with User Data');
+        const purchaseStorageKey = `typus_gtm_${purchaseEventId}`;
+        if (!hasTrackedEvent(purchaseStorageKey, true)) {
+          const purchasePayload = {
+            event: 'purchase',
+            event_id: purchaseEventId,
+            transaction_id: transactionId,
+            value: conversionAmount,
+            currency: normalizedCurrency,
+            user_data: sharedUserData,
+            ecommerce: {
+              transaction_id: transactionId,
+              transactionValue: conversionAmount,
+              value: conversionAmount,
+              currency: normalizedCurrency,
+              items: [data?.item]
+            },
+            ...sharedAttribution
+          };
+
+          markTrackedEvent(purchaseStorageKey, true);
+          (window as any).dataLayer.push(purchasePayload);
+          console.log('✅ GTM Purchase Event Pushed with User Data', purchasePayload);
         } else {
-          console.warn('❌ dataLayer not found');
+          console.log('ℹ️ Purchase already tracked for this transaction, skipping reload duplicate:', transactionId);
+        }
+
+        // Paid subscription event: only emitted for verified paid subscriptions (never trials/zero-amount/one-time top-ups)
+        if (subscriptionId && subscribeEventId) {
+          const subscribeStorageKey = `typus_gtm_${subscribeEventId}`;
+          if (!hasTrackedEvent(subscribeStorageKey, true)) {
+            const subscribePayload = {
+              event: 'subscribe',
+              event_id: subscribeEventId,
+              transaction_id: subscriptionId,
+              value: conversionAmount,
+              currency: normalizedCurrency,
+              user_data: sharedUserData,
+              ecommerce: {
+                transaction_id: subscriptionId,
+                transactionValue: conversionAmount,
+                value: conversionAmount,
+                currency: normalizedCurrency,
+                items: [data?.item]
+              },
+              ...sharedAttribution
+            };
+
+            markTrackedEvent(subscribeStorageKey, true);
+            (window as any).dataLayer.push(subscribePayload);
+            console.log('✅ GTM Paid Subscribe Event Pushed', subscribePayload);
+          } else {
+            console.log('ℹ️ Subscribe already tracked for this subscription, skipping reload duplicate:', subscriptionId);
+          }
         }
       };
 

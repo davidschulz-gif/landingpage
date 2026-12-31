@@ -12,6 +12,7 @@ import {
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { apiUrl } from '@/lib/constants'
+import { pushGenerateLead } from '@/lib/gtmTracking'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { MailIcon } from 'lucide-react'
@@ -124,16 +125,20 @@ export default function BeforeYouGoPopup() {
     const tid = setTimeout(() => ctrl.abort(), 10000)
     const trimmedEmail = email.trim()
     try {
-      await fetch(`${apiUrl}/api/bigmailer/add-lead`, {
+      const response = await fetch(`${apiUrl}/api/bigmailer/add-lead`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: trimmedEmail }),
         signal: ctrl.signal,
       })
       if (typeof window !== 'undefined') {
-        localStorage.setItem('typus_email_provided', '1');
-        (window as any).dataLayer = (window as any).dataLayer || [];
-        (window as any).dataLayer.push({ event: 'subscribe', user_data: { email: trimmedEmail } })
+        localStorage.setItem('typus_email_provided', '1')
+        if (response.ok) {
+          pushGenerateLead({
+            formName: 'before_you_go_popup',
+            email: trimmedEmail,
+          })
+        }
       }
     } catch (_) {
     } finally {

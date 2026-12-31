@@ -1,4 +1,5 @@
 import { apiUrl } from '@/lib/constants'
+import { pushGenerateLead } from '@/lib/gtmTracking'
 import {
   IconAlertCircle,
   IconCheck,
@@ -63,14 +64,13 @@ export default function HeroEmailForm({ showFeatures = true, onSuccess }: HeroEm
       )
 
       if (typeof window !== 'undefined') {
-        localStorage.setItem('typus_email_provided', '1');
-        (window as any).dataLayer = (window as any).dataLayer || [];
-        (window as any).dataLayer.push({
-          event: 'subscribe',
-          user_data: {
+        localStorage.setItem('typus_email_provided', '1')
+        if (response.ok) {
+          pushGenerateLead({
+            formName: 'hero_email_form',
             email: trimmedEmail,
-          },
-        })
+          })
+        }
       }
 
       setEmail('')

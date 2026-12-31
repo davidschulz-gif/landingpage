@@ -16,6 +16,7 @@ import {
   ExternalLink
 } from 'lucide-react'
 import { apiUrl } from '@/lib/constants'
+import { generateEventId, pushGenerateLead } from '@/lib/gtmTracking'
 
 export default function ResearchPage() {
   const locale = useLocale()
@@ -38,9 +39,11 @@ export default function ResearchPage() {
     e.preventDefault()
     setIsSubmitting(true)
 
+    const leadEventId = generateEventId('lead')
+
     // 1. Send data to backend API / HubSpot
     try {
-      await fetch(`${apiUrl}/api/hubspot`, {
+      const response = await fetch(`${apiUrl}/api/hubspot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -49,9 +52,20 @@ export default function ResearchPage() {
           company: formData.institution,
           message: `[Forschungskooperation - ${formData.project}] ${formData.message}`,
           recipient: 'hello@typus.ai',
-          type: 'research_cooperation'
+          type: 'research_cooperation',
+          eventId: leadEventId,
+          formName: 'research_cooperation',
         })
-      }).catch(() => {})
+      }).catch(() => null)
+      if (response?.ok) {
+        pushGenerateLead({
+          eventId: leadEventId,
+          formName: 'research_cooperation',
+          email: formData.email,
+          name: formData.name,
+          company: formData.institution,
+        })
+      }
     } catch (err) {
       console.error(err)
     }

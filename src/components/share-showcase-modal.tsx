@@ -11,6 +11,7 @@ import {
   IconMail,
 } from '@tabler/icons-react'
 import { apiUrl } from '@/lib/constants'
+import { pushGenerateLead } from '@/lib/gtmTracking'
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import { MailIcon, PhoneCall } from 'lucide-react'
@@ -123,19 +124,14 @@ export function ShareShowcaseModal({ isOpen, onClose, url, locale }: ShareShowca
         throw new Error('Request failed')
       }
 
-      // Push event to dataLayer
-      if (typeof window !== 'undefined') {
-        ;(window as any).dataLayer = (window as any).dataLayer || []
-        ;(window as any).dataLayer.push({
-          event: 'subscribe',
-          user_data: {
-            email: trimmed,
-            phone: trimmedPhone,
-            firstName: trimmedFirstName,
-            lastName: trimmedLastName,
-          },
-        })
-      }
+      // Push generate_lead event to dataLayer (no value/currency, deduplicated)
+      pushGenerateLead({
+        formName: 'share_showcase_modal',
+        email: trimmed,
+        phone: cleanPhone,
+        firstName: trimmedFirstName,
+        lastName: trimmedLastName,
+      })
 
       setSubmitted(true)
     } catch (error: any) {
