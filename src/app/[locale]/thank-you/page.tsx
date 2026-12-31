@@ -9,6 +9,24 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { appUrl, apiUrl, landingPageUrl } from '@/lib/constants'
 import Script from 'next/script'
 
+const ZERO_DECIMAL_CURRENCIES = new Set([
+  'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA',
+  'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF',
+]);
+
+function normalizeCurrency(currency?: string | null): string | null {
+  if (!currency || typeof currency !== 'string') return null;
+  const upper = currency.trim().toUpperCase();
+  return /^[A-Z]{3}$/.test(upper) ? upper : null;
+}
+
+function fromStripeMinorUnits(minorAmount: number, currency?: string | null): number {
+  if (!Number.isFinite(minorAmount)) return 0;
+  const norm = normalizeCurrency(currency);
+  if (norm && ZERO_DECIMAL_CURRENCIES.has(norm)) return Math.round(minorAmount);
+  return Number((minorAmount / 100).toFixed(2));
+}
+
 function ThankYouContent() {
   const t = useTranslations('ThankYou')
   const searchParams = useSearchParams()
@@ -42,11 +60,12 @@ function ThankYouContent() {
       const data = await res.json();
       if (data && data.session_details) {
         const s = data.session_details;
-        const paidAmount = (s?.paid_amount ?? s?.item?.paid_price ?? s?.item?.price ?? 0) / 100;
+        const itemCurrency = normalizeCurrency(s?.currency || s?.item?.currency);
+        const paidAmountMinor = s?.paid_amount ?? s?.item?.paid_price ?? s?.item?.price ?? 0;
+        const paidAmount = fromStripeMinorUnits(paidAmountMinor, itemCurrency);
         const isTrial = Boolean(s?.is_trial || paidAmount <= 0);
-        const conversionAmount = isTrial ? 0 : (s?.conversion_value ?? paidAmount * 100) / 100;
+        const conversionAmount = isTrial ? 0 : fromStripeMinorUnits(s?.conversion_value ?? paidAmountMinor, itemCurrency);
         const transactionId = s?.transaction_id || s?.subscription_id || sessionId;
-        const itemCurrency = (s?.currency || s?.item?.currency || 'EUR').toUpperCase();
         setUser({
           name: s?.customer_details?.name,
           email: s?.customer_details?.email,
@@ -84,9 +103,10 @@ function ThankYouContent() {
 
   const pushPurchaseToDataLayer = (data: any) => {
     try {
-      if (!data || data?.payment_status !== 'paid' || data?.is_trial || (data?.conversion_amount ?? 0) <= 0 || hasPushedPurchaseRef.current) {
-        if (data?.is_trial || (data?.conversion_amount ?? 0) <= 0) {
-          console.log('Free trial or zero amount purchase, skipping conversion tracking');
+      const normalizedCurrency = normalizeCurrency(data?.currency);
+      if (!data || data?.payment_status !== 'paid' || data?.is_trial || !normalizedCurrency || (data?.conversion_amount ?? 0) <= 0 || hasPushedPurchaseRef.current) {
+        if (data?.is_trial || (data?.conversion_amount ?? 0) <= 0 || !normalizedCurrency) {
+          console.log('Free trial, zero amount, or missing currency purchase, skipping conversion tracking');
         }
         return;
       }
@@ -96,6 +116,8 @@ function ThankYouContent() {
 
         const payload = {
           event: 'purchase',
+          value: data?.conversion_amount,
+          currency: normalizedCurrency,
           user_data: {
             first_name: data?.onboardingData?.firstName,
             last_name: data?.onboardingData?.lastName,
@@ -109,7 +131,7 @@ function ThankYouContent() {
             transaction_id: data?.transaction_id || data?.id,
             transactionValue: data?.conversion_amount,
             value: data?.conversion_amount,
-            currency: data?.currency?.toUpperCase() || 'EUR',
+            currency: normalizedCurrency,
             items: [data?.item]
           },
           // Attribution Data
