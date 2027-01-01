@@ -109,8 +109,8 @@ export default async function ForManufacturersPage({
           >
             <span>
               {isDe
-                ? 'Kostenloses Beratungsgespräch buchen'
-                : 'Book a free consultation'}
+                ? 'Beratungsgespräch buchen'
+                : 'Book a consultation'}
             </span>
             <ArrowRight className="w-4 h-4" />
           </Link>

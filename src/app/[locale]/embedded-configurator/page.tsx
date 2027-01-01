@@ -138,6 +138,11 @@ export default function EmbeddedConfiguratorLandingPage() {
     // Pricing
     pricingLabel:   isDe ? 'Transparente Konditionen' : 'Transparent conditions',
     pricingTitle:   isDe ? 'Dynamische Produktlistung' : 'Dynamic Product Listing',
+    pricingPrice:   isDe ? '5.000 €' : '€5,000',
+    pricingVat:     isDe ? 'netto zzgl. USt. · Für die gesamte Produktpalette' : 'net plus VAT · For the entire product range',
+    pricingBonus:   isDe
+      ? 'Bonus inklusive: Integration in das EU-geförderte FFplus KI-Modell'
+      : 'Bonus included: Integration into the EU-funded FFplus AI model',
     pricingDesc:    isDe
       ? 'Ihre Produkte werden automatisch und kontextbezogen bei passenden Material- und Produktanfragen von Architekturbüros innerhalb des KI-gestützten Visualisierungsprozesses vorgeschlagen.'
       : 'Your products are automatically and contextually recommended for matching material and product queries from architecture firms within the AI-assisted visualization process.',
@@ -368,6 +373,17 @@ export default function EmbeddedConfiguratorLandingPage() {
               <h2 className="heading-primary">
                 {t.pricingTitle}
               </h2>
+              <div className="pt-1 space-y-1">
+                <div className="text-3xl font-bold text-black tracking-tight">
+                  {t.pricingPrice}
+                </div>
+                <p className="text-xs text-neutral-500 font-medium">
+                  {t.pricingVat}
+                </p>
+                <p className="text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded-md px-2.5 py-1.5 font-semibold inline-block mt-1">
+                  {t.pricingBonus}
+                </p>
+              </div>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
                 {t.pricingDesc}
               </p>
@@ -467,7 +483,7 @@ export default function EmbeddedConfiguratorLandingPage() {
         <section className="relative mx-auto max-w-6xl px-6 md:px-10 py-8 text-center space-y-4">
           <CornerSquares />
           <p className="text-xs tracking-widest uppercase text-neutral-500 font-medium">
-            {isDe ? 'Jetzt kostenlos testen' : 'Test now for free'}
+            {isDe ? 'Jetzt starten' : 'Get started now'}
           </p>
           <h2 className="heading-primary">
             {isDe

@@ -46,7 +46,7 @@ export function HeroSection({ locale, t }: HeroSectionProps) {
             className="py-3.5 px-8 sm:px-10 rounded-full bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 inline-flex items-center justify-center gap-2.5 border border-neutral-800 dark:border-neutral-200 cursor-pointer"
             style={{ fontFamily: 'Arial' }}
           >
-            <span>{locale === 'de' ? 'Kostenloses Beratungsgespräch buchen' : 'Book a free consultation'}</span>
+            <span>{locale === 'de' ? 'Beratungsgespräch buchen' : 'Book a consultation'}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

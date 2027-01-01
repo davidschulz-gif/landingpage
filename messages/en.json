@@ -3388,18 +3388,18 @@
       "card2Desc": "Processing, integration, and technical connection of data to our platform and AI model.",
       "card3Title": "Material Database Integration",
       "card3List": [
-        "Free platform listing",
+        "Product listing on the platform",
         "Company logo on our website"
       ],
-      "card4Title": "For one-time processing and",
-      "card4Desc": "product data integration, a setup fee applies.",
+      "card4Title": "Product Listing (€5,000 net)",
+      "card4Desc": "One-time fee for listing your entire product range — incl. FFplus AI model integration as a bonus.",
       "card5Title": "Succeeding Together",
       "card5Desc": "Boost your brand's digital visibility and shape the future of architectural visualization with us."
     },
     "slide12": {
-      "title": "Performance Package – Manufacturer Presence on Typus.ai",
+      "title": "Product Listing on Typus.ai",
       "recommendedBadge": "RECOMMENDED",
-      "mainTitle": "Performance Package – Manufacturer Presence on Typus.ai",
+      "mainTitle": "Product Listing – Entire Product Range on Typus.ai",
       "mainPrice": "€5,000",
       "mainVat": "net plus VAT",
       "mainScope": "FOR THE ENTIRE PRODUCT RANGE",
@@ -3409,8 +3409,8 @@
         "Performance Monitoring: Transparent metrics on visibility, reach, and actual product usage.",
         "Lead Generation: Insights into architecture firms using your products, including available contact data for direct business opportunities."
       ],
-      "bonusTitle": "INCLUDED: INTEGRATION INTO AN EU-COMPLIANT AI MODEL",
-      "bonusDesc": "Data preparation & integration for application-specific AI model",
+      "bonusTitle": "BONUS INCLUDED: FFPLUS AI MODEL INTEGRATION",
+      "bonusDesc": "Data preparation & integration into the EU-funded FFplus application-specific AI model (trained on the JUPITER supercomputer) – included as a bonus.",
       "mainCta": "REQUEST PROJECT INTEGRATION",
       "altBadge": "ALTERNATIVE",
       "altTitle": "SINGLE PRODUCT",
@@ -3553,7 +3553,7 @@
       "days": "days",
       "selfServe": "Self serve",
       "included": "Included",
-      "getStarted": "TEST NOW FOR FREE",
+      "getStarted": "GET STARTED",
       "contactSales": "SPEAK TO SALES",
       "tryIt": "TRY IT",
       "formats": {
@@ -3615,9 +3615,9 @@
     },
     "providerBox": {
       "badge": "For Manufacturers & Material Providers",
-      "title": "Free Account for Material Providers",
-      "desc": "Create a free account today and showcase your materials directly to architects and designers.",
-      "createAccount": "Create Free Account",
+      "title": "Manufacturer Account for Material Providers",
+      "desc": "Create your manufacturer account today and showcase your materials directly to architects and designers.",
+      "createAccount": "Create Account",
       "providerLogin": "Provider Login"
     }
   },
@@ -3899,9 +3899,9 @@
     "hero": {
       "programmeBadge": "EU FFPLUS RESEARCH PROGRAMME • DIGITAL MATERIAL & TEXTURE INITIATIVE",
       "providerBadge": "For Manufacturers & Material Providers",
-      "providerTitle": "Free Account for Material Providers",
-      "providerDesc": "Create a free account today and present your materials directly to architects and designers.",
-      "createAccountBtn": "Create Free Account",
+      "providerTitle": "Manufacturer Account for Material Providers",
+      "providerDesc": "Create your manufacturer account today and present your materials directly to architects and designers.",
+      "createAccountBtn": "Create Account",
       "providerLoginBtn": "Provider Login",
       "activeUsers": "has more than 2,500 active architects and architecture firms across the DACH region."
     },
@@ -4026,7 +4026,7 @@
       "step7Title": "Your Products are Live",
       "step7Desc": "Integrated products are available in the TYPUS.AI Material Library for AI-powered architectural visualization.",
       "step7CardTitle": "Your Products on TYPUS.AI",
-      "step7Benefit1": "Permanently free basic listing",
+      "step7Benefit1": "Product listing for your entire range (€5,000 net) incl. FFplus AI model bonus",
       "step7Benefit2": "Optional: paid packages for enhanced visibility (after platform rollout)",
       "step7LiveBadge": "Live in TYPUS Catalog",
       "bannerTag": "READY TO GET STARTED?",
@@ -4343,7 +4343,7 @@
       "title": "Contract & Billing",
       "subtitle": "Information about your current provider plan and booked extensions.",
       "currentPlan": "Current Plan",
-      "planName": "Basic Listing (Permanently Free)",
+      "planName": "Product Listing (€5,000 net)",
       "active": "Active",
       "earlyAccessPartner": "Early Access Partner",
       "invoices": "Invoice History",

@@ -3388,18 +3388,18 @@
       "card2Desc": "Aufbereitung, Integration und technische Anbindung der Daten an unsere Plattform und das KI-Modell.",
       "card3Title": "Integration Materialdatenbank",
       "card3List": [
-        "Kostenlose Listung auf der Plattform",
+        "Produktlistung auf der Plattform",
         "Firmenlogo auf unserer Website"
       ],
-      "card4Title": "Für die einmalige Aufbereitung und",
-      "card4Desc": "Integration der Produktdaten fällt eine Setup-Gebühr an.",
+      "card4Title": "Produktlistung (5.000 € netto)",
+      "card4Desc": "Einmalige Gebühr für die Listung Ihrer gesamten Produktpalette – inkl. FFplus KI-Modell-Integration als Bonus.",
       "card5Title": "Gemeinsam zum Erfolg",
       "card5Desc": "Stärken Sie die digitale Sichtbarkeit Ihrer Marke und gestalten Sie mit uns die Zukunft der Architekturvisualisierung."
     },
     "slide12": {
-      "title": "Performance Paket – Herstellerpräsenz auf Typus.ai",
+      "title": "Produktlistung auf Typus.ai",
       "recommendedBadge": "EMPFEHLUNG",
-      "mainTitle": "Performance Paket – Herstellerpräsenz auf Typus.ai",
+      "mainTitle": "Produktlistung – Gesamte Produktpalette auf Typus.ai",
       "mainPrice": "5.000 €",
       "mainVat": "netto zzgl. USt.",
       "mainScope": "FÜR DIE GESAMTE PRODUKTPALETTE",
@@ -3409,8 +3409,8 @@
         "Performance-Monitoring: Transparente Kennzahlen zu Sichtbarkeit, Reichweite und tatsächlicher Produktnutzung.",
         "Leadgenerierung: Einblick in die Architekturbüros, die Ihre Produkte verwenden, inklusive verfügbarer Kontaktdaten zur direkten Geschäftsanbahnung."
       ],
-      "bonusTitle": "INKLUSIVE: INTEGRATION IN EIN EU-KONFORMES KI-MODELL",
-      "bonusDesc": "Vorbereitung und Integration der Daten für das anwendungsspezifische KI-Modell",
+      "bonusTitle": "BONUS INKLUSIVE: FFPLUS KI-MODELL-INTEGRATION",
+      "bonusDesc": "Aufbereitung und Integration Ihrer Produktdaten in das EU-geförderte FFplus KI-Modell (trainiert auf dem JUPITER-Supercomputer) – als Bonus enthalten.",
       "mainCta": "JETZT PROJEKT ANFRAGEN",
       "altBadge": "ALTERNATIVE",
       "altTitle": "EINZELPRODUKT",
@@ -3553,7 +3553,7 @@
       "days": "Tage",
       "selfServe": "Self-Service",
       "included": "Inklusive",
-      "getStarted": "JETZT KOSTENLOS TESTEN",
+      "getStarted": "JETZT STARTEN",
       "contactSales": "VERTRIEB KONTAKTIEREN",
       "tryIt": "JETZT TESTEN",
       "formats": {
@@ -3615,9 +3615,9 @@
     },
     "providerBox": {
       "badge": "Für Hersteller & Materialanbieter",
-      "title": "Kostenloses Konto für Materialanbieter",
-      "desc": "Erstellen Sie noch heute ein kostenloses Konto und präsentieren Sie Ihre Materialien direkt Architekten und Planern.",
-      "createAccount": "Kostenlos Konto erstellen",
+      "title": "Herstellerkonto für Materialanbieter",
+      "desc": "Erstellen Sie noch heute Ihr Herstellerkonto und präsentieren Sie Ihre Materialien direkt Architekten und Planern.",
+      "createAccount": "Konto erstellen",
       "providerLogin": "Anbieter-Login"
     }
   },
@@ -3899,9 +3899,9 @@
     "hero": {
       "programmeBadge": "EU FFPLUS RESEARCH PROGRAMME • DIGITALE MATERIAL- & TEXTURFÖRDERUNG",
       "providerBadge": "Für Hersteller & Materialanbieter",
-      "providerTitle": "Kostenloses Konto für Materialanbieter",
-      "providerDesc": "Erstellen Sie noch heute ein kostenloses Konto und präsentieren Sie Ihre Materialien direkt Architekten und Planern.",
-      "createAccountBtn": "Kostenlos Konto erstellen",
+      "providerTitle": "Herstellerkonto für Materialanbieter",
+      "providerDesc": "Erstellen Sie noch heute Ihr Herstellerkonto und präsentieren Sie Ihre Materialien direkt Architekten und Planern.",
+      "createAccountBtn": "Konto erstellen",
       "providerLoginBtn": "Anbieter-Login",
       "activeUsers": "hat mehr als 2.500 Architektinnen, Architekten und Architekturbüros im DACH-Raum als aktive Nutzer."
     },
@@ -4026,7 +4026,7 @@
       "step7Title": "Ihre Produkte sind live",
       "step7Desc": "Die integrierten Produkte stehen in der TYPUS.AI Materialbibliothek für die KI-gestützte Architekturvisualisierung zur Verfügung.",
       "step7CardTitle": "Ihre Produkte auf TYPUS.AI",
-      "step7Benefit1": "Dauerhaft kostenfreie Basis-Listung",
+      "step7Benefit1": "Produktlistung Ihrer gesamten Produktpalette (5.000 € netto) inkl. FFplus KI-Modell-Bonus",
       "step7Benefit2": "Optional: kostenpflichtige Pakete für erhöhte Sichtbarkeit (nach Plattform-Rollout)",
       "step7LiveBadge": "Live im TYPUS Katalog",
       "bannerTag": "BEREIT LOSZULEGEN?",
@@ -4343,7 +4343,7 @@
       "title": "Vertrag & Abrechnung",
       "subtitle": "Informationen zu Ihrem aktuellen Hersteller-Plan und gebuchten Erweiterungen.",
       "currentPlan": "Aktueller Tarif",
-      "planName": "Basis-Listing (Dauerhaft kostenlos)",
+      "planName": "Produktlistung (5.000 € netto)",
       "active": "Aktiv",
       "earlyAccessPartner": "Early Access Partner",
       "invoices": "Rechnungshistorie",
